@@ -1,0 +1,14 @@
+{
+  "repositoryName": "navigate-2027",
+  "routes": [
+    {
+      "type": "page",
+      "uid": "home",
+      "path": "/"
+    },
+    {
+      "type": "page",
+      "path": "/:uid"
+    }
+  ]
+}

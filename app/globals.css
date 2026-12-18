@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/*
+ * Placeholder design tokens from Jason's brief (01-Start, Art direction).
+ * The designer owns the final tokens; replace these when they're approved.
+ */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #101c32;
+  --color-paper: #fafbf8;
+
+  /* Audience accents: use sparingly, on actions and pathways. */
+  --color-colleges: #006554;
+  --color-schools: #2146b7;
+  --color-councils: #643497;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-paper);
+    font-size: 100%;
+  }
+  body {
+    /* Body 18/28 per the brief. */
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .prose-navigate h2 {
+    @apply text-4xl font-semibold tracking-tight text-balance md:text-5xl;
+  }
+  .prose-navigate h3 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  .prose-navigate a {
+    @apply underline decoration-1 underline-offset-4;
+  }
+  .prose-navigate ul {
+    @apply list-disc pl-6;
+  }
+  .prose-navigate ol {
+    @apply list-decimal pl-6;
+  }
+}
