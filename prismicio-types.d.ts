@@ -46,7 +46,7 @@ type ContentRelationshipFieldWithData<
 		>
 }[Exclude<TCustomType[number], string>["id"]];
 
-type PageDocumentDataSlicesSlice = HeroSlice | TextSlice
+type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | AudienceChoiceSlice
 
 /**
  * Content for Page documents
@@ -107,6 +107,99 @@ interface PageDocumentData {
 export type PageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
 
 export type AllDocumentTypes = PageDocument;
+
+/**
+ * Item in *AudienceChoice → Default → Primary → Routes*
+ */
+export interface AudienceChoiceSliceDefaultPrimaryRoutesItem {
+	/**
+	 * Audience field in *AudienceChoice → Default → Primary → Routes*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.default.primary.routes[].audience
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	audience: prismic.SelectField<"colleges" | "schools" | "councils">;
+	
+	/**
+	 * Label field in *AudienceChoice → Default → Primary → Routes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.default.primary.routes[].label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
+	
+	/**
+	 * Description field in *AudienceChoice → Default → Primary → Routes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.default.primary.routes[].description
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	description: prismic.KeyTextField;
+	
+	/**
+	 * Link field in *AudienceChoice → Default → Primary → Routes*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.default.primary.routes[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *AudienceChoice → Default → Primary*
+ */
+export interface AudienceChoiceSliceDefaultPrimary {
+	/**
+	 * Heading (for screen readers) field in *AudienceChoice → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Choose your route
+	 * - **API ID Path**: audience_choice.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+	
+	/**
+	 * Routes field in *AudienceChoice → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.default.primary.routes[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	routes: prismic.GroupField<Simplify<AudienceChoiceSliceDefaultPrimaryRoutesItem>>;
+}
+
+/**
+ * Default variation for AudienceChoice Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AudienceChoiceSliceDefault = prismic.SharedSliceVariation<"default", Simplify<AudienceChoiceSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *AudienceChoice*
+ */
+type AudienceChoiceSliceVariation = AudienceChoiceSliceDefault
+
+/**
+ * AudienceChoice Shared Slice
+ *
+ * - **API ID**: `audience_choice`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AudienceChoiceSlice = prismic.SharedSlice<"audience_choice", AudienceChoiceSliceVariation>;
 
 /**
  * Primary content in *Hero → Default → Primary*
@@ -243,6 +336,11 @@ declare module "@prismicio/client" {
 			PageDocumentData,
 			PageDocumentDataSlicesSlice,
 			AllDocumentTypes,
+			AudienceChoiceSlice,
+			AudienceChoiceSliceDefaultPrimaryRoutesItem,
+			AudienceChoiceSliceDefaultPrimary,
+			AudienceChoiceSliceVariation,
+			AudienceChoiceSliceDefault,
 			HeroSlice,
 			HeroSliceDefaultPrimary,
 			HeroSliceVariation,

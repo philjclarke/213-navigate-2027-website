@@ -17,6 +17,9 @@
             },
             "text": {
               "type": "SharedSlice"
+            },
+            "audience_choice": {
+              "type": "SharedSlice"
             }
           }
         },

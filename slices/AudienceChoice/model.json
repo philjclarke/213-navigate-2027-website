@@ -1,0 +1,62 @@
+{
+  "id": "audience_choice",
+  "name": "AudienceChoice",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading (for screen readers)",
+            "placeholder": "Choose your route"
+          },
+          "type": "Text"
+        },
+        "routes": {
+          "config": {
+            "fields": {
+              "audience": {
+                "config": {
+                  "label": "Audience",
+                  "options": [
+                    "colleges",
+                    "schools",
+                    "councils"
+                  ]
+                },
+                "type": "Select"
+              },
+              "label": {
+                "config": {
+                  "label": "Label"
+                },
+                "type": "Text"
+              },
+              "description": {
+                "config": {
+                  "label": "Description"
+                },
+                "type": "Text"
+              },
+              "link": {
+                "config": {
+                  "allowTargetBlank": true,
+                  "label": "Link"
+                },
+                "type": "Link"
+              }
+            },
+            "label": "Routes"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}
