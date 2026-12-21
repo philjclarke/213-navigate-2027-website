@@ -6,7 +6,8 @@ import { PrismicText } from "@prismicio/react";
 import { getCourses } from "@/lib/get-page";
 import { duration, upcomingSessions } from "@/lib/sessions";
 import { SessionList } from "@/components/SessionList";
-import { buttonPrimary, buttonSecondary } from "@/components/styles";
+import { buttonPrimary, buttonSecondary, card, cardLink, cardTitle } from "@/components/styles";
+import { ArrowMark } from "@/components/ArrowMark";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 /*
@@ -55,37 +56,39 @@ export default async function AcademyPage() {
 				</div>
 			</header>
 
-			<section aria-labelledby="courses-title" className="mx-auto max-w-7xl px-5 pb-16 md:px-6">
-				<h2 id="courses-title" className="sr-only">
-					Courses
-				</h2>
-				{courses.length > 0 ? (
-					<ul className="grid gap-x-6 gap-y-10 border-t border-ink/10 pt-10 sm:grid-cols-2 lg:grid-cols-3">
-						{courses.map((course) => (
-							<li key={course.id} className="group relative">
-								<h3 className="text-xl leading-7 font-semibold">
-									<Link
-										href={course.url ?? `/academy/${course.uid}`}
-										className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ink"
-									>
-										<PrismicText field={course.data.title} />
-									</Link>
-								</h3>
-								<p className="mt-1 text-sm leading-[1.3125rem] text-ink/70">
-									{[duration(course.data.duration), course.data.access_level === "Navigate customers" ? "For Navigate customers" : null]
-										.filter(Boolean)
-										.join(" · ")}
-								</p>
-								<p className="mt-2 text-ink/80">
-									<PrismicText field={course.data.summary} />
-								</p>
-							</li>
-						))}
-					</ul>
-				) : null}
+			<section aria-labelledby="courses-title" className="bg-mist">
+				<div className="mx-auto max-w-7xl px-5 pt-10 pb-16 md:px-6 md:pt-14 md:pb-20">
+					<h2 id="courses-title" className="sr-only">
+						Courses
+					</h2>
+					{courses.length > 0 ? (
+						<ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+							{courses.map((course) => (
+								<li key={course.id}>
+									<article className={card}>
+										<h3 className={cardTitle}>
+											<Link href={course.url ?? `/academy/${course.uid}`} className={cardLink}>
+												<PrismicText field={course.data.title} />
+											</Link>
+										</h3>
+										<p className="mt-3 text-ink/80">
+											<PrismicText field={course.data.summary} />
+										</p>
+										<p className="mt-auto flex items-center justify-between gap-4 pt-6 text-sm leading-[1.3125rem] text-ink/70">
+											{[duration(course.data.duration), course.data.access_level === "Navigate customers" ? "For Navigate customers" : null]
+												.filter(Boolean)
+												.join(" · ")}
+											<ArrowMark className="h-3.5! text-accent" />
+										</p>
+									</article>
+								</li>
+							))}
+						</ul>
+					) : null}
+				</div>
 			</section>
 
-			<section id="dates" aria-labelledby="dates-title" className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-20 md:px-6">
+			<section id="dates" aria-labelledby="dates-title" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 md:px-6 md:py-20">
 				<h2 id="dates-title" className="mb-8 type-heading">
 					Live dates
 				</h2>

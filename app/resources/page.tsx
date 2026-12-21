@@ -20,20 +20,27 @@ export default async function ResourcesPage() {
 	const resources = await getResources(ref);
 
 	return (
-		<div className="mx-auto max-w-7xl px-5 pt-6 pb-20 md:px-6">
-			<Breadcrumbs current="Resources" contained={false} className="mb-12 md:mb-20" />
-			<h1 className="type-display">Resources</h1>
-			{resources.length > 0 ? (
-				<ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-					{resources.map((resource) => (
-						<li key={resource.id}>
-							<ResourceCard resource={resource} />
-						</li>
-					))}
-				</ul>
-			) : (
-				<p className="mt-8 text-ink/80">No resources are published yet.</p>
-			)}
-		</div>
+		<>
+			<Breadcrumbs current="Resources" />
+			<header className="mx-auto max-w-7xl px-5 pt-12 pb-12 md:px-6 md:pt-20 md:pb-16">
+				<h1 className="type-display">Resources</h1>
+			</header>
+			{/* Results sit on the mist band, so the white cards read as a set. */}
+			<section aria-label="All resources" className="bg-mist">
+				<div className="mx-auto max-w-7xl px-5 pt-10 pb-20 md:px-6 md:pt-14">
+					{resources.length > 0 ? (
+						<ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+							{resources.map((resource) => (
+								<li key={resource.id}>
+									<ResourceCard resource={resource} />
+								</li>
+							))}
+						</ul>
+					) : (
+						<p className="text-ink/80">No resources are published yet.</p>
+					)}
+				</div>
+			</section>
+		</>
 	);
 }
