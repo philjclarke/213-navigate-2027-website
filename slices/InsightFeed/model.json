@@ -1,0 +1,49 @@
+{
+  "id": "insight_feed",
+  "name": "Insight feed",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "The latest Insights articles, optionally in one topic, with pinned articles first",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": { "label": "Heading", "single": "heading2" },
+          "type": "StructuredText"
+        },
+        "category": {
+          "config": {
+            "label": "Topic",
+            "placeholder": "Any topic",
+            "options": ["Compliance", "Schools", "Local authorities", "Progression"]
+          },
+          "type": "Select"
+        },
+        "limit": {
+          "config": { "label": "Number of articles", "placeholder": "3" },
+          "type": "Number"
+        },
+        "pins": {
+          "config": {
+            "fields": {
+              "article": {
+                "config": {
+                  "label": "Article",
+                  "select": "document",
+                  "customtypes": ["article"]
+                },
+                "type": "Link"
+              }
+            },
+            "label": "Pinned articles (shown first)"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

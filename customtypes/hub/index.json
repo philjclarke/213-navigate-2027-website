@@ -44,6 +44,9 @@
             },
             "figure": {
               "type": "SharedSlice"
+            },
+            "insight_feed": {
+              "type": "SharedSlice"
             }
           }
         },
