@@ -7,7 +7,7 @@
  * text and white-on-teal buttons. Contrast on paper is noted for each.
  */
 @theme {
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
 
   --color-ink: #101c32; /* 16.4:1 */
   --color-paper: #fafbf8;

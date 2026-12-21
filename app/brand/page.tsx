@@ -140,7 +140,7 @@ export default function BrandPage() {
 			<Section
 				id="type"
 				title="Type"
-				intro="Figtree, as in the Navigate product, served from this site. Tabular figures throughout, so numbers line up."
+				intro="Lexend, the typeface of the wordmark, served from this site. Lexend has no tabular figures, so numbers stacked in a column don’t line up exactly. Right-align them in tables and panels."
 			>
 				<div className="divide-y divide-ink/10 border-y border-ink/10">
 					<TypeRow spec="H1 · 44–84px · bold · 1.05">
@@ -165,7 +165,7 @@ export default function BrandPage() {
 					<TypeRow spec="Caption · 14/21">
 						<p className="text-sm leading-[1.3125rem] text-ink/70">Concept · Illustrative data</p>
 					</TypeRow>
-					<TypeRow spec="Tabular figures">
+					<TypeRow spec="Figures · proportional">
 						<p className="text-2xl font-semibold">
 							<span className="block">1,111 hours</span>
 							<span className="block">8,040 hours</span>

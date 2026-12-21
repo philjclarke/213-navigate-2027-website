@@ -69,7 +69,7 @@ function Header({
 	return (
 		<header data-audience={current?.audience} onKeyDown={closeOnEscape} className="text-ink">
 			<div className="border-b border-ink/10 bg-white">
-				<div className="mx-auto flex max-w-7xl items-center gap-6 px-5 py-3 md:px-6 lg:py-4">
+				<div className="mx-auto flex max-w-7xl items-center gap-4 lg:gap-6 px-5 py-3 md:px-6 lg:py-4">
 					<Link href="/" className={`shrink-0 ${focusRing}`}>
 						<NavigateLogo className="h-7 w-auto lg:h-8" title="Navigate home" />
 					</Link>
@@ -124,7 +124,7 @@ function Header({
 						{nav.demo && demoHref && (
 							<Link
 								href={demoHref}
-								className="rounded-md bg-accent px-3 py-2 text-[0.9375rem] font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink lg:px-4"
+								className="whitespace-nowrap rounded-md bg-accent px-3 py-2 text-[0.9375rem] font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink lg:px-4"
 							>
 								{nav.demo.label}
 							</Link>
@@ -179,7 +179,7 @@ function AudienceBar({
 				href={withAudience(section.href, audience.audience, audience.hubHref)}
 				aria-current={section === here ? "page" : undefined}
 				onClick={() => setOpen(false)}
-				className={`block py-2 hover:text-ink lg:py-1 ${focusRing} ${
+				className={`block py-2 hover:text-ink xl:py-1 ${focusRing} ${
 					section === here
 						? "font-semibold text-ink shadow-[inset_0_-2px] shadow-ink"
 						: "text-ink/75"
@@ -199,7 +199,7 @@ function AudienceBar({
 			className="border-t-[3px] border-b border-t-accent border-b-ink/10 bg-white"
 		>
 			<div className="mx-auto max-w-7xl px-5 md:px-6">
-				<div className="flex items-center gap-8 py-2.5 lg:py-3">
+				<div className="flex items-center gap-8 py-2.5 xl:py-3">
 					<Link
 						href={audience.hubHref}
 						aria-current={onHub ? "page" : undefined}
@@ -208,9 +208,9 @@ function AudienceBar({
 						{audience.name}
 					</Link>
 					{here && (
-						<span className="truncate text-ink/60 lg:hidden">· {here.label}</span>
+						<span className="truncate text-ink/60 xl:hidden">· {here.label}</span>
 					)}
-					<ul className="hidden flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] lg:flex">
+					<ul className="hidden flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] xl:flex">
 						{sectionLinks}
 					</ul>
 					<button
@@ -218,14 +218,14 @@ function AudienceBar({
 						aria-expanded={open}
 						aria-controls={listId}
 						onClick={() => setOpen((o) => !o)}
-						className={`ml-auto flex shrink-0 items-center gap-1 py-1 text-[0.9375rem] font-semibold lg:hidden ${focusRing}`}
+						className={`ml-auto flex shrink-0 items-center gap-1 py-1 text-[0.9375rem] font-semibold xl:hidden ${focusRing}`}
 					>
 						Sections
 						<Chevron open={open} />
 					</button>
 				</div>
 				{open && (
-					<ul id={listId} className="border-t border-ink/10 py-2 lg:hidden">
+					<ul id={listId} className="border-t border-ink/10 py-2 xl:hidden">
 						{sectionLinks}
 					</ul>
 				)}
