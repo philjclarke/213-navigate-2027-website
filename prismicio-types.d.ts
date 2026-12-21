@@ -402,7 +402,18 @@ interface PageDocumentData {
 	nav_label: prismic.KeyTextField;
 	
 	/**
-	 * Parent field in *Page*
+	 * Audience hub field in *Page*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page.hub
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	hub: ContentRelationshipFieldWithData<[{"id":"hub","fields":["audience","audience_name"]}]>;
+	
+	/**
+	 * Parent page field in *Page*
 	 *
 	 * - **Field Type**: Content Relationship
 	 * - **Placeholder**: *None*
@@ -410,7 +421,7 @@ interface PageDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
 	 */
-	parent: prismic.ContentRelationshipField<"hub"> | prismic.ContentRelationshipField<"page">;
+	parent: ContentRelationshipFieldWithData<[{"id":"page","fields":["nav_label"]}]>;
 	
 	/**
 	 * Slice Zone field in *Page*

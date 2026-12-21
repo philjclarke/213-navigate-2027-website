@@ -16,14 +16,34 @@
           "placeholder": "Short name for breadcrumbs and links, e.g. Industry placements"
         }
       },
+      "hub": {
+        "type": "Link",
+        "config": {
+          "label": "Audience hub",
+          "select": "document",
+          "customtypes": [
+            {
+              "id": "hub",
+              "fields": [
+                "audience",
+                "audience_name"
+              ]
+            }
+          ]
+        }
+      },
       "parent": {
         "type": "Link",
         "config": {
-          "label": "Parent",
+          "label": "Parent page",
           "select": "document",
           "customtypes": [
-            "hub",
-            "page"
+            {
+              "id": "page",
+              "fields": [
+                "nav_label"
+              ]
+            }
           ]
         }
       },
