@@ -265,6 +265,144 @@ interface ArticleDocumentData {
  */
 export type ArticleDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ArticleDocumentData>, "article", Lang>;
 
+/**
+ * Item in *Assessment → Questions (asked in this order: the common ones, then the setting's)*
+ */
+export interface AssessmentDocumentDataQuestionsItem {
+	/**
+	 * Asked of field in *Assessment → Questions (asked in this order: the common ones, then the setting's)*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: Every setting
+	 * - **API ID Path**: assessment.questions[].setting
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	setting: prismic.SelectField<"Every setting" | "College" | "School" | "Council", "filled">;
+	
+	/**
+	 * Question field in *Assessment → Questions (asked in this order: the common ones, then the setting's)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: assessment.questions[].question
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	question: prismic.KeyTextField;
+	
+	/**
+	 * Action for a weak answer field in *Assessment → Questions (asked in this order: the common ones, then the setting's)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: assessment.questions[].action
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	action: prismic.KeyTextField;
+	
+	/**
+	 * Always list this action first when the answer is weak (access controls, pre-start checks) field in *Assessment → Questions (asked in this order: the common ones, then the setting's)*
+	 *
+	 * - **Field Type**: Boolean
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: false
+	 * - **API ID Path**: assessment.questions[].elevate
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 */
+	elevate: prismic.BooleanField;
+}
+
+/**
+ * Content for Assessment documents
+ */
+interface AssessmentDocumentData {
+	/**
+	 * Heading field in *Assessment*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: assessment.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Introduction field in *Assessment*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: assessment.intro
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	intro: prismic.RichTextField;
+	
+	/**
+	 * Version (change it whenever a question, action or option changes; it appears on every result) field in *Assessment*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: assessment.version
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	version: prismic.KeyTextField;
+	
+	/**
+	 * Questions (asked in this order: the common ones, then the setting's) field in *Assessment*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: assessment.questions[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	questions: prismic.GroupField<Simplify<AssessmentDocumentDataQuestionsItem>>;/**
+	 * Meta Title field in *Assessment*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: assessment.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Assessment*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: assessment.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Assessment*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: assessment.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Assessment document from Prismic
+ *
+ * - **API ID**: `assessment`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type AssessmentDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<AssessmentDocumentData>, "assessment", Lang>;
+
 type CampaignDocumentDataSlicesSlice = TextSlice | SampleTaskSlice | OutcomesSlice | StepsSlice | ProofStripSlice | FigureSlice | FaqListSlice | RelatedLinksSlice | InsightFeedSlice | NamedContactSlice | CallToActionSlice | ResourceCardsSlice | TrainingCalendarSlice
 
 /**
@@ -1234,7 +1372,7 @@ interface SiteSettingsDocumentData {
  */
 export type SiteSettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SiteSettingsDocumentData>, "site_settings", Lang>;
 
-export type AllDocumentTypes = ArticleDocument | CampaignDocument | CourseDocument | HubDocument | PageDocument | PersonDocument | ResourceDocument | SiteSettingsDocument;
+export type AllDocumentTypes = ArticleDocument | AssessmentDocument | CampaignDocument | CourseDocument | HubDocument | PageDocument | PersonDocument | ResourceDocument | SiteSettingsDocument;
 
 /**
  * Item in *AudienceChoice → Default → Primary → Routes*
@@ -2493,6 +2631,9 @@ declare module "@prismicio/client" {
 			ArticleDocumentData,
 			ArticleDocumentDataSourcesItem,
 			ArticleDocumentDataSlicesSlice,
+			AssessmentDocument,
+			AssessmentDocumentData,
+			AssessmentDocumentDataQuestionsItem,
 			CampaignDocument,
 			CampaignDocumentData,
 			CampaignDocumentDataSlicesSlice,
