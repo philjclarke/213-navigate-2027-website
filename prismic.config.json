@@ -18,6 +18,10 @@
       "path": "/academy/:uid"
     },
     {
+      "type": "assessment",
+      "path": "/:uid"
+    },
+    {
       "type": "hub",
       "path": "/:uid"
     },
