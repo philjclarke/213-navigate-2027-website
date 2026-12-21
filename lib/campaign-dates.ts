@@ -17,3 +17,13 @@ export async function campaignState(launch: string | null, expiry: string | null
 	if (expiry && today >= expiry) return "expired";
 	return "live";
 }
+
+/** Whether a YYYY-MM-DD date is before today in the UK. Cached for an hour, like campaignState. */
+export async function dateHasPassed(date: string | null): Promise<boolean> {
+	"use cache";
+	cacheLife("hours");
+
+	if (!date) return false;
+	const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+	return date < today;
+}
