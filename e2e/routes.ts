@@ -26,6 +26,8 @@ export const routes = [
 	"/book?audience=schools&intent=tour",
 	"/contact",
 	"/business-case",
+	"/search",
+	"/search?q=placement",
 	"/tour/principal",
 	"/tour/school",
 	"/tour/student",

@@ -1063,6 +1063,153 @@ interface PersonDocumentData {
 export type PersonDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PersonDocumentData>, "person", Lang>;
 
 /**
+ * Content for Policy documents
+ */
+interface PolicyDocumentData {
+	/**
+	 * Title field in *Policy*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: policy.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Notice above the text (for example, that this is a dated record awaiting review) field in *Policy*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: policy.notice
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	notice: prismic.KeyTextField;
+	
+	/**
+	 * Jurisdiction field in *Policy*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: United Kingdom
+	 * - **API ID Path**: policy.jurisdiction
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	jurisdiction: prismic.SelectField<"United Kingdom" | "England" | "Scotland" | "Wales" | "Northern Ireland" | "International", "filled">;
+	
+	/**
+	 * Policy owner (role) field in *Policy*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: policy.owner
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	owner: prismic.KeyTextField;
+	
+	/**
+	 * In effect from field in *Policy*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: policy.effective_from
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	effective_from: prismic.DateField;
+	
+	/**
+	 * In effect until (leave empty while current) field in *Policy*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: policy.effective_to
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	effective_to: prismic.DateField;
+	
+	/**
+	 * Approved text field in *Policy*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: policy.body
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	body: prismic.RichTextField;
+	
+	/**
+	 * Authoritative source field in *Policy*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: policy.source
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	source: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Previous version field in *Policy*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: policy.previous_version
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	previous_version: prismic.ContentRelationshipField<"policy">;/**
+	 * Meta Title field in *Policy*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: policy.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Policy*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: policy.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Policy*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: policy.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Policy document from Prismic
+ *
+ * - **API ID**: `policy`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type PolicyDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PolicyDocumentData>, "policy", Lang>;
+
+/**
  * Item in *Resource → Related insights*
  */
 export interface ResourceDocumentDataRelatedInsightsItem {
@@ -1372,7 +1519,7 @@ interface SiteSettingsDocumentData {
  */
 export type SiteSettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SiteSettingsDocumentData>, "site_settings", Lang>;
 
-export type AllDocumentTypes = ArticleDocument | AssessmentDocument | CampaignDocument | CourseDocument | HubDocument | PageDocument | PersonDocument | ResourceDocument | SiteSettingsDocument;
+export type AllDocumentTypes = ArticleDocument | AssessmentDocument | CampaignDocument | CourseDocument | HubDocument | PageDocument | PersonDocument | PolicyDocument | ResourceDocument | SiteSettingsDocument;
 
 /**
  * Item in *AudienceChoice → Default → Primary → Routes*
@@ -2649,6 +2796,8 @@ declare module "@prismicio/client" {
 			PageDocumentDataSlicesSlice,
 			PersonDocument,
 			PersonDocumentData,
+			PolicyDocument,
+			PolicyDocumentData,
 			ResourceDocument,
 			ResourceDocumentData,
 			ResourceDocumentDataRelatedInsightsItem,

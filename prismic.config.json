@@ -22,6 +22,10 @@
       "path": "/:uid"
     },
     {
+      "type": "policy",
+      "path": "/:uid"
+    },
+    {
       "type": "hub",
       "path": "/:uid"
     },

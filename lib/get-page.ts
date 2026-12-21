@@ -107,6 +107,22 @@ export async function getCourse(uid: string, ref?: string) {
 	}
 }
 
+/** A policy by UID: privacy-policy, accessibility-statement or cookies. */
+export async function getPolicy(uid: string, ref?: string) {
+	"use cache";
+	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
+
+	try {
+		const policy = await createClient().getByUID("policy", uid, { ref });
+		cacheTagPrismicPages([policy]);
+		return policy;
+	} catch (error) {
+		if (isMissing(error)) return null;
+		throw error;
+	}
+}
+
 /** An assessment by UID, such as the health check's questions. */
 export async function getAssessment(uid: string, ref?: string) {
 	"use cache";
