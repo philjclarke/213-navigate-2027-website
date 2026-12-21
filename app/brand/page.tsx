@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { NavigateLogo } from "@/components/NavigateLogo";
 import { Photo } from "@/components/Photo";
+import { textLink } from "@/components/styles";
+import Link from "next/link";
 
 /*
  * Brand reference for the 2027 site. Lives in code, not Prismic, and is
@@ -193,6 +195,13 @@ export default function BrandPage() {
 			</Section>
 
 			<Section id="components" title="Components" intro="Actions take the current audience’s colour. Focus is always visible.">
+				<p className="-mt-4 mb-8 max-w-[65ch] text-ink/80">
+					Pages are built from slices in Prismic. See{" "}
+					<Link href="/brand/slices" className={textLink}>
+						every slice with published content
+					</Link>
+					.
+				</p>
 				<div className="grid gap-4 md:grid-cols-2">
 					<Panel label="Primary action, by audience">
 						<div className="flex flex-wrap gap-3">
