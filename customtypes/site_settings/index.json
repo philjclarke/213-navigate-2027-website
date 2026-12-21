@@ -1,0 +1,93 @@
+{
+  "format": "custom",
+  "id": "site_settings",
+  "json": {
+    "Main": {
+      "audience_routes": {
+        "config": {
+          "fields": {
+            "audience": {
+              "config": {
+                "label": "Audience",
+                "options": [
+                  "colleges",
+                  "schools",
+                  "councils"
+                ]
+              },
+              "type": "Select"
+            },
+            "link": {
+              "config": {
+                "allowTargetBlank": true,
+                "allowText": true,
+                "label": "Link (to the hub)"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Audience routes (header and footer)"
+        },
+        "type": "Group"
+      },
+      "main_links": {
+        "config": {
+          "fields": {
+            "link": {
+              "config": {
+                "allowTargetBlank": true,
+                "allowText": true,
+                "label": "Link"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Main links (Insights, Academy, About)"
+        },
+        "type": "Group"
+      },
+      "login_link": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "Log in link"
+        },
+        "type": "Link"
+      },
+      "demo_link": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "Book a demo link (audience is added automatically)"
+        },
+        "type": "Link"
+      },
+      "footer_links": {
+        "config": {
+          "fields": {
+            "link": {
+              "config": {
+                "allowTargetBlank": true,
+                "allowText": true,
+                "label": "Link"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Footer links (Trust, Privacy, Cookies, Accessibility, Contact)"
+        },
+        "type": "Group"
+      },
+      "company_details": {
+        "config": {
+          "label": "Company details (footer)",
+          "multi": "paragraph,hyperlink"
+        },
+        "type": "StructuredText"
+      }
+    }
+  },
+  "label": "Site settings",
+  "repeatable": false,
+  "status": true
+}

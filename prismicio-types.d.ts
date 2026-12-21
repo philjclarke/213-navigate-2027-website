@@ -225,7 +225,144 @@ interface PageDocumentData {
  */
 export type PageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
 
-export type AllDocumentTypes = HubDocument | PageDocument;
+/**
+ * Item in *Site settings → Audience routes (header and footer)*
+ */
+export interface SiteSettingsDocumentDataAudienceRoutesItem {
+	/**
+	 * Audience field in *Site settings → Audience routes (header and footer)*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.audience_routes[].audience
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	audience: prismic.SelectField<"colleges" | "schools" | "councils">;
+	
+	/**
+	 * Link (to the hub) field in *Site settings → Audience routes (header and footer)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.audience_routes[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Item in *Site settings → Main links (Insights, Academy, About)*
+ */
+export interface SiteSettingsDocumentDataMainLinksItem {
+	/**
+	 * Link field in *Site settings → Main links (Insights, Academy, About)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.main_links[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Item in *Site settings → Footer links (Trust, Privacy, Cookies, Accessibility, Contact)*
+ */
+export interface SiteSettingsDocumentDataFooterLinksItem {
+	/**
+	 * Link field in *Site settings → Footer links (Trust, Privacy, Cookies, Accessibility, Contact)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.footer_links[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Content for Site settings documents
+ */
+interface SiteSettingsDocumentData {
+	/**
+	 * Audience routes (header and footer) field in *Site settings*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.audience_routes[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	audience_routes: prismic.GroupField<Simplify<SiteSettingsDocumentDataAudienceRoutesItem>>;
+	
+	/**
+	 * Main links (Insights, Academy, About) field in *Site settings*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.main_links[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	main_links: prismic.GroupField<Simplify<SiteSettingsDocumentDataMainLinksItem>>;
+	
+	/**
+	 * Log in link field in *Site settings*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.login_link
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	login_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Book a demo link (audience is added automatically) field in *Site settings*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.demo_link
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	demo_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Footer links (Trust, Privacy, Cookies, Accessibility, Contact) field in *Site settings*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.footer_links[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	footer_links: prismic.GroupField<Simplify<SiteSettingsDocumentDataFooterLinksItem>>;
+	
+	/**
+	 * Company details (footer) field in *Site settings*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.company_details
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	company_details: prismic.RichTextField;
+}
+
+/**
+ * Site settings document from Prismic
+ *
+ * - **API ID**: `site_settings`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type SiteSettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SiteSettingsDocumentData>, "site_settings", Lang>;
+
+export type AllDocumentTypes = HubDocument | PageDocument | SiteSettingsDocument;
 
 /**
  * Item in *AudienceChoice → Default → Primary → Routes*
@@ -672,6 +809,11 @@ declare module "@prismicio/client" {
 			PageDocument,
 			PageDocumentData,
 			PageDocumentDataSlicesSlice,
+			SiteSettingsDocument,
+			SiteSettingsDocumentData,
+			SiteSettingsDocumentDataAudienceRoutesItem,
+			SiteSettingsDocumentDataMainLinksItem,
+			SiteSettingsDocumentDataFooterLinksItem,
 			AllDocumentTypes,
 			AudienceChoiceSlice,
 			AudienceChoiceSliceDefaultPrimaryRoutesItem,
