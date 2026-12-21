@@ -1,0 +1,171 @@
+{
+  "format": "page",
+  "id": "campaign",
+  "label": "Campaign",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "UID"
+        }
+      },
+      "title": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Proposition (the page heading)",
+          "single": "heading1"
+        }
+      },
+      "problem": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Problem (shown under the heading)",
+          "multi": "paragraph,strong,em,hyperlink"
+        }
+      },
+      "worked_example": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Worked example",
+          "multi": "paragraph,strong,em,hyperlink,list-item"
+        }
+      },
+      "action": {
+        "type": "Link",
+        "config": {
+          "label": "Primary action",
+          "allowText": true,
+          "allowTargetBlank": false,
+          "placeholder": "Button text and destination"
+        }
+      },
+      "hub": {
+        "type": "Link",
+        "config": {
+          "label": "Audience hub (sets the colour and the link back)",
+          "select": "document",
+          "customtypes": [
+            {
+              "id": "hub",
+              "fields": [
+                "audience",
+                "audience_name"
+              ]
+            }
+          ]
+        }
+      },
+      "jurisdiction": {
+        "type": "Select",
+        "config": {
+          "label": "Jurisdiction (shown when it isn't UK-wide)",
+          "placeholder": "UK-wide",
+          "options": [
+            "UK-wide",
+            "England",
+            "Scotland",
+            "Wales",
+            "Northern Ireland",
+            "International"
+          ]
+        }
+      },
+      "campaign_key": {
+        "type": "Text",
+        "config": {
+          "label": "Campaign key (for reporting; leave empty to use the UID)"
+        }
+      },
+      "launch": {
+        "type": "Date",
+        "config": {
+          "label": "Launch date (hidden before this)"
+        }
+      },
+      "expiry": {
+        "type": "Date",
+        "config": {
+          "label": "Expiry date (redirects from this date)"
+        }
+      },
+      "fallback": {
+        "type": "Link",
+        "config": {
+          "label": "After expiry, send visitors to",
+          "allowText": false
+        }
+      },
+      "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
+        "config": {
+          "choices": {
+            "text": {
+              "type": "SharedSlice"
+            },
+            "sample_task": {
+              "type": "SharedSlice"
+            },
+            "outcomes": {
+              "type": "SharedSlice"
+            },
+            "steps": {
+              "type": "SharedSlice"
+            },
+            "proof_strip": {
+              "type": "SharedSlice"
+            },
+            "figure": {
+              "type": "SharedSlice"
+            },
+            "faq_list": {
+              "type": "SharedSlice"
+            },
+            "related_links": {
+              "type": "SharedSlice"
+            },
+            "insight_feed": {
+              "type": "SharedSlice"
+            },
+            "named_contact": {
+              "type": "SharedSlice"
+            },
+            "call_to_action": {
+              "type": "SharedSlice"
+            }
+          }
+        }
+      }
+    },
+    "SEO & Metadata": {
+      "meta_title": {
+        "config": {
+          "label": "Meta Title",
+          "placeholder": "A title of the page used for social media and search engines"
+        },
+        "type": "Text"
+      },
+      "meta_description": {
+        "config": {
+          "label": "Meta Description",
+          "placeholder": "A brief summary of the page"
+        },
+        "type": "Text"
+      },
+      "meta_image": {
+        "config": {
+          "constraint": {
+            "height": 1260,
+            "width": 2400
+          },
+          "label": "Meta Image",
+          "thumbnails": []
+        },
+        "type": "Image"
+      }
+    }
+  }
+}

@@ -41,6 +41,22 @@ export async function getHub(uid: string, ref?: string) {
 	}
 }
 
+/** As getPage, for campaigns. The audience hub's fields come with it. */
+export async function getCampaign(uid: string, ref?: string) {
+	"use cache";
+	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
+
+	try {
+		const campaign = await createClient().getByUID("campaign", uid, { ref });
+		cacheTagPrismicPages([campaign]);
+		return campaign;
+	} catch (error) {
+		if (isMissing(error)) return null;
+		throw error;
+	}
+}
+
 /** As getPage, for Insights articles, with the author's name, role and portrait. */
 export async function getArticle(uid: string, ref?: string) {
 	"use cache";
