@@ -76,9 +76,10 @@ test("internal links resolve", async ({ page, request }) => {
 	const broken: string[] = [];
 	for (const [path, from] of found) {
 		const response = await request.get(path);
-		// Only the not-found page carries a noindex robots tag.
-		const missing =
-			response.status() >= 400 || /<meta name="robots" content="[^"]*noindex/.test(await response.text());
+		// A missing page can answer 200 under `next start` once Next has cached it,
+		// so also look for the robots tag Next adds to not-found pages: exactly
+		// "noindex" (pages we hide on purpose, like /brand, say "noindex, nofollow").
+		const missing = response.status() >= 400 || /<meta name="robots" content="noindex"\/>/.test(await response.text());
 		if (missing) broken.push(`${path} (linked from ${from})`);
 	}
 

@@ -20,7 +20,7 @@ const Outcomes: FC<OutcomesProps> = ({ slice }) => {
 					<PrismicRichText field={heading} />
 				</div>
 			)}
-			<ul className={`grid gap-10 md:grid-cols-3 md:gap-6 ${isFilled.richText(heading) ? "mt-10" : ""}`}>
+			<ul className={`grid gap-10 md:gap-6 ${columns(items.length)} ${isFilled.richText(heading) ? "mt-10" : ""}`}>
 				{items.map((item, index) => (
 					<li key={index} className="border-t-2 border-accent pt-5">
 						<h3 className="text-2xl font-semibold tracking-tight text-balance">{item.title}</h3>
@@ -35,3 +35,11 @@ const Outcomes: FC<OutcomesProps> = ({ slice }) => {
 };
 
 export default Outcomes;
+
+/** Fill the rows: two or four points sit in pairs (four in a row on wide screens), others in threes. */
+function columns(count: number) {
+	if (count === 1) return "";
+	if (count === 2) return "md:grid-cols-2";
+	if (count === 4) return "md:grid-cols-2 xl:grid-cols-4";
+	return "md:grid-cols-3";
+}
