@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Figtree, Lexend } from "next/font/google";
 import { getPreviewRef, PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/prismicio";
@@ -13,6 +13,15 @@ import "./globals.css";
 // site, so visitors' browsers never contact Google.
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 const lexend = Lexend({ subsets: ["latin"], variable: "--font-lexend" });
+
+// The site is designed in light colours only. Saying so stops browsers
+// that darken pages automatically (Chrome's auto dark theme) from
+// repainting it; a reader's own dark-mode extension or invert setting
+// still applies, as it should. The browser bar matches the white header.
+export const viewport: Viewport = {
+  colorScheme: "only light",
+  themeColor: "#ffffff",
+};
 
 export const metadata: Metadata = {
   // Absolute URLs for canonical links and social images. Vercel sets the
