@@ -43,3 +43,9 @@ next-env.d.ts
 # reference material (internal brief, unapproved figures)
 _reference/
 Claude Brief/
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
