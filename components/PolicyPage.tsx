@@ -45,7 +45,7 @@ export async function PolicyPage({ uid, children }: { uid: string; children?: Re
 
 	return (
 		<article className="mx-auto max-w-7xl px-5 pt-16 pb-20 md:px-6 md:pt-24">
-			<h1 className="max-w-4xl text-[2.5rem] leading-[1.1] font-bold tracking-tight text-balance md:text-6xl">
+			<h1 className="max-w-4xl type-title">
 				<PrismicText field={data.title} />
 			</h1>
 			{details.length > 0 && <p className="mt-4 text-ink/70">{details.join(" · ")}</p>}

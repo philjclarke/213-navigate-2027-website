@@ -21,7 +21,7 @@ export default function BookPage({ searchParams }: PageProps<"/book">) {
 	const mode = getAdapter().mode;
 	return (
 		<div className="mx-auto max-w-7xl px-5 pt-16 pb-20 md:px-6 md:pt-24">
-			<h1 className="max-w-3xl text-[2.5rem] leading-[1.1] font-bold tracking-tight text-balance md:text-6xl">
+			<h1 className="max-w-3xl type-title">
 				Choose your setting and a time that suits you.
 			</h1>
 			<div className="mt-12 max-w-2xl">

@@ -49,6 +49,114 @@
                   "label": "Link"
                 },
                 "type": "Link"
+              },
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "constraint": {
+                    "width": 960,
+                    "height": 1200
+                  },
+                  "thumbnails": []
+                }
+              },
+              "photo_brief": {
+                "type": "Text",
+                "config": {
+                  "label": "Photo brief",
+                  "placeholder": "What the photo should show, until it's supplied"
+                }
+              }
+            },
+            "label": "Routes"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    },
+    {
+      "description": "An introduction beside the three panels. With a level-one heading it can open the page.",
+      "docURL": "",
+      "id": "intro",
+      "imageUrl": "",
+      "name": "With introduction",
+      "primary": {
+        "heading": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Heading",
+            "single": "heading1,heading2",
+            "allowTargetBlank": false
+          }
+        },
+        "text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,strong,em,hyperlink",
+            "allowTargetBlank": false
+          }
+        },
+        "action": {
+          "type": "Link",
+          "config": {
+            "label": "Action",
+            "allowText": true,
+            "allowTargetBlank": false
+          }
+        },
+        "routes": {
+          "config": {
+            "fields": {
+              "audience": {
+                "config": {
+                  "label": "Audience",
+                  "options": [
+                    "colleges",
+                    "schools",
+                    "councils"
+                  ]
+                },
+                "type": "Select"
+              },
+              "label": {
+                "config": {
+                  "label": "Label"
+                },
+                "type": "Text"
+              },
+              "description": {
+                "config": {
+                  "label": "Description"
+                },
+                "type": "Text"
+              },
+              "link": {
+                "config": {
+                  "allowTargetBlank": true,
+                  "label": "Link"
+                },
+                "type": "Link"
+              },
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "constraint": {
+                    "width": 960,
+                    "height": 1200
+                  },
+                  "thumbnails": []
+                }
+              },
+              "photo_brief": {
+                "type": "Text",
+                "config": {
+                  "label": "Photo brief",
+                  "placeholder": "What the photo should show, until it's supplied"
+                }
               }
             },
             "label": "Routes"

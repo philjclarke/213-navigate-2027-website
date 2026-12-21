@@ -59,7 +59,7 @@ export default async function ResourcePage({ params }: PageProps<"/resources/[ui
 				<p className="mt-10 text-sm leading-[1.3125rem] font-semibold text-accent md:mt-16">
 					{[data.format, jurisdiction].filter(Boolean).join(" · ")}
 				</p>
-				<h1 className="mt-3 max-w-[24ch] text-[2.5rem] leading-[1.1] font-bold tracking-tight text-balance md:text-6xl">
+				<h1 className="mt-3 max-w-[24ch] type-title">
 					<PrismicText field={data.title} />
 				</h1>
 				{isFilled.richText(data.summary) && (
@@ -86,7 +86,7 @@ export default async function ResourcePage({ params }: PageProps<"/resources/[ui
 
 			{related.length > 0 && (
 				<section aria-labelledby="related-title" className="mx-auto mt-20 max-w-7xl px-5 md:px-6 print:hidden">
-					<h2 id="related-title" className="text-3xl font-semibold tracking-tight md:text-4xl">
+					<h2 id="related-title" className="type-heading">
 						Related insights
 					</h2>
 					<ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

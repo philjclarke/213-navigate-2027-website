@@ -17,7 +17,7 @@ import {
 
 /**
  * Everything the header and footer need, from the site settings singleton
- * and the three hubs (whose section menus form the audience bar). Plain
+ * and the three hubs (whose section menus fill the audience menus). Plain
  * hrefs and labels, so it can be passed to a Client Component. Works with
  * either missing: without settings the audiences come from the hubs alone.
  */
@@ -63,6 +63,7 @@ export async function getSiteNav(ref?: string): Promise<SiteNav> {
 				audience,
 				label: link.label,
 				name: hub?.data.audience_name || link.label,
+				description: hub?.data.meta_description || null,
 				hubHref: link.href,
 				sections: (hub?.data.local_menu ?? []).flatMap((item) =>
 					toNavLinks(item.link),

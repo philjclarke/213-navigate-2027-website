@@ -23,7 +23,7 @@ const Outcomes: FC<OutcomesProps> = ({ slice }) => {
 			<ul className={`grid gap-10 md:gap-6 ${columns(items.length)} ${isFilled.richText(heading) ? "mt-10" : ""}`}>
 				{items.map((item, index) => (
 					<li key={index} className="border-t-2 border-accent pt-5">
-						<h3 className="text-2xl font-semibold tracking-tight text-balance">{item.title}</h3>
+						<h3 className="type-subheading text-balance">{item.title}</h3>
 						<div className="mt-3 max-w-[65ch] space-y-4 text-ink/80">
 							<PrismicRichText field={item.text} />
 						</div>

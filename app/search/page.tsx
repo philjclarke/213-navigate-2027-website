@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
 	return (
 		<div className="mx-auto max-w-7xl px-5 pt-16 pb-20 md:px-6 md:pt-24">
-			<h1 className="text-[2.75rem] leading-[1.05] font-bold tracking-tight md:text-7xl">Search</h1>
+			<h1 className="type-display">Search</h1>
 			<Suspense fallback={<SearchForm />}>
 				<Results searchParams={searchParams} />
 			</Suspense>

@@ -112,6 +112,70 @@
         }
       },
       "version": ""
+    },
+    {
+      "description": "Heading and actions beside a large photograph, for audience hubs.",
+      "docURL": "",
+      "id": "photo",
+      "imageUrl": "",
+      "name": "Photo",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Text",
+            "single": "paragraph"
+          },
+          "type": "StructuredText"
+        },
+        "primary_action": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Primary Action"
+          },
+          "type": "Link"
+        },
+        "secondary_action": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Secondary Action"
+          },
+          "type": "Link"
+        },
+        "image": {
+          "config": {
+            "constraint": {
+              "width": 1800,
+              "height": 1200
+            },
+            "label": "Photo",
+            "thumbnails": []
+          },
+          "type": "Image"
+        },
+        "photo_brief": {
+          "config": {
+            "label": "Photo brief",
+            "placeholder": "What the photo should show, until it's supplied"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
     }
   ]
 }

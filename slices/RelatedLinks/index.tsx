@@ -2,10 +2,11 @@ import { FC } from "react";
 import { Content, isFilled } from "@prismicio/client";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextLink } from "@prismicio/next";
+import { ArrowMark } from "@/components/ArrowMark";
 
 export type RelatedLinksProps = SliceComponentProps<Content.RelatedLinksSlice>;
 
-/** Related modules and next actions, each a plain text link. */
+/** Related modules and next actions: a row of panels, each one link. */
 const RelatedLinks: FC<RelatedLinksProps> = ({ slice }) => {
 	const { heading, links } = slice.primary;
 
@@ -18,23 +19,26 @@ const RelatedLinks: FC<RelatedLinksProps> = ({ slice }) => {
 			<div className="prose-navigate">
 				<PrismicRichText field={heading} />
 			</div>
-			<ul className={`mt-6 grid gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 ${columns(links.filter((item) => isFilled.link(item.link)).length)}`}>
+			<ul className={`mt-8 grid gap-4 lg:gap-6 ${columns(links.filter((item) => isFilled.link(item.link)).length)}`}>
 				{links.map(
 					(item, index) =>
 						isFilled.link(item.link) && (
-							<li key={index} className="bg-white">
+							<li key={index}>
 								<PrismicNextLink
 									field={item.link}
-									className="group flex h-full flex-col gap-2 p-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
+									className="group flex h-full flex-col rounded-lg border border-ink/10 bg-white p-6 transition-colors duration-200 hover:border-ink/30 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none"
 								>
-									<span className="font-medium text-accent underline decoration-1 underline-offset-4 group-hover:decoration-2">
+									<span className="font-display text-xl leading-snug font-semibold tracking-tight decoration-1 underline-offset-4 group-hover:underline">
 										{item.link.text}
 									</span>
 									{isFilled.keyText(item.description) && (
-										<span className="text-[0.9375rem] leading-6 text-ink/80">
+										<span className="mt-2 text-[0.9375rem] leading-6 text-ink/80">
 											{item.description}
 										</span>
 									)}
+									<span className="mt-auto pt-6 text-accent">
+										<ArrowMark className="h-3.5!" />
+									</span>
 								</PrismicNextLink>
 							</li>
 						),

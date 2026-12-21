@@ -17,7 +17,7 @@ export default function BusinessCasePage() {
 	return (
 		<div className="mx-auto max-w-7xl px-5 pt-16 pb-20 md:px-6 md:pt-24 print:pt-0">
 			<header className="print:hidden">
-				<h1 className="max-w-4xl text-[2.75rem] leading-[1.05] font-bold tracking-tight text-balance md:text-7xl">
+				<h1 className="max-w-4xl type-display">
 					What could your team do with the time?
 				</h1>
 				<p className="mt-6 max-w-[65ch] text-ink/80">

@@ -31,7 +31,7 @@ export default async function AcademyPage() {
 	return (
 		<>
 			<header className="mx-auto max-w-7xl px-5 pt-16 pb-10 md:px-6 md:pt-28 md:pb-14">
-				<h1 className="max-w-4xl text-[2.75rem] leading-[1.05] font-bold tracking-tight text-balance md:text-7xl">
+				<h1 className="max-w-4xl type-display">
 					What do you need to do today?
 				</h1>
 				<p className="mt-6 max-w-[65ch] text-ink/80">
@@ -84,7 +84,7 @@ export default async function AcademyPage() {
 			</section>
 
 			<section id="dates" aria-labelledby="dates-title" className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-20 md:px-6">
-				<h2 id="dates-title" className="mb-8 text-4xl font-semibold tracking-tight md:text-5xl">
+				<h2 id="dates-title" className="mb-8 type-heading">
 					Live dates
 				</h2>
 				<SessionList sessions={sessions} />
