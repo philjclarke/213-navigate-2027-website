@@ -38,11 +38,18 @@ type Props = {
 	brief?: string | null;
 	/** Load early: for the first image on a page. */
 	priority?: boolean;
+	/**
+	 * The image adds nothing a screen reader needs, e.g. inside a link whose
+	 * text already says where it goes. Renders alt="". Otherwise the field's
+	 * alt text is used, and an image without any is treated as decorative
+	 * rather than left with no alt attribute.
+	 */
+	decorative?: boolean;
 	sizes?: string;
 	className?: string;
 };
 
-export function Photo({ field, ratio = "landscape", brief, priority = false, sizes = "(min-width: 1280px) 1232px, 100vw", className = "" }: Props) {
+export function Photo({ field, ratio = "landscape", brief, priority = false, decorative = false, sizes = "(min-width: 1280px) 1232px, 100vw", className = "" }: Props) {
 	const frame = `relative overflow-hidden rounded-lg ${aspect[ratio]} ${className}`;
 
 	if (field && isFilled.image(field)) {
@@ -50,6 +57,7 @@ export function Photo({ field, ratio = "landscape", brief, priority = false, siz
 			<div className={`${frame} bg-ink/5`}>
 				<PrismicNextImage
 					field={field}
+					{...(decorative ? { alt: "" as const } : { fallbackAlt: "" as const })}
 					imgixParams={{ ar: imgixRatio[ratio], fit: "crop" }}
 					fill
 					sizes={sizes}
