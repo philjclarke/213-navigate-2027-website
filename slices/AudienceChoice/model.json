@@ -49,6 +49,24 @@
                   "label": "Link"
                 },
                 "type": "Link"
+              },
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "constraint": {
+                    "width": 960,
+                    "height": 1200
+                  },
+                  "thumbnails": []
+                }
+              },
+              "photo_brief": {
+                "type": "Text",
+                "config": {
+                  "label": "Photo brief",
+                  "placeholder": "What the photo should show, until it's supplied"
+                }
               }
             },
             "label": "Routes"
