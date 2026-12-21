@@ -47,7 +47,7 @@ export async function getHub(uid: string, ref?: string) {
  * and rejects a UID query with "unexpected field". Any other parsing error is
  * a real fault and still throws.
  */
-function isMissing(error: unknown): boolean {
+export function isMissing(error: unknown): boolean {
 	if (error instanceof NotFoundError) return true;
 	return error instanceof ParsingError && error.message.includes("unexpected field");
 }

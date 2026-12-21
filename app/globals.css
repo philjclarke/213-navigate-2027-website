@@ -1,19 +1,25 @@
 @import "tailwindcss";
 
 /*
- * Placeholder design tokens from Jason's brief (01-Start, Art direction).
- * The designer owns the final tokens; replace these when they're approved.
+ * Design tokens. Brand teal is the 2027 logo's (work in progress); ink,
+ * paper, schools and councils come from Jason's brief (01-Start, Art
+ * direction). Colleges take the brand teal, darkened to pass WCAG AA for
+ * text and white-on-teal buttons. Contrast on paper is noted for each.
  */
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #101c32;
+  --color-ink: #101c32; /* 16.4:1 */
   --color-paper: #fafbf8;
 
+  /* The logo's teal: 3.2:1, so for the logo, graphics and large display
+     type only, never for text or behind white text. */
+  --color-brand-teal: #009ca3;
+
   /* Audience accents: use sparingly, on actions and pathways. */
-  --color-colleges: #006554;
-  --color-schools: #2146b7;
-  --color-councils: #643497;
+  --color-colleges: #007f85; /* brand teal, darkened: 4.6:1 */
+  --color-schools: #2146b7; /* 7.7:1 */
+  --color-councils: #643497; /* 8.2:1 */
 
   /* Reserved for labelled statuses only, never decoration (brief). */
   --color-status-red: #b42318;

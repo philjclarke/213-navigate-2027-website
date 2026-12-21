@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { PrismicPreview } from "@prismicio/next";
+import { Figtree } from "next/font/google";
+import { getPreviewRef, PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/prismicio";
+import { getSiteNav } from "@/lib/get-site-nav";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
-// The brief asks for a self-hosted humanist grotesk such as Inter.
-// next/font downloads it at build time and serves it from this site.
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// Figtree, as on the Navigate product and other EdCo sites. next/font
+// downloads it at build time and serves it from this site, so visitors'
+// browsers never contact Google. It has tabular figures (see globals.css).
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
 export const metadata: Metadata = {
   title: "Navigate | Preparing every young person for what comes next",
@@ -14,11 +18,23 @@ export const metadata: Metadata = {
     "Navigate helps schools, colleges and councils give young people practical experience, show what they’ve achieved and take their next step into university, training or work.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const nav = await getSiteNav(await getPreviewRef());
+
   return (
-    <html lang="en-GB" className={inter.variable}>
+    <html lang="en-GB" className={figtree.variable}>
       <body className="font-sans antialiased">
-        <main>{children}</main>
+        <a
+          href="#main"
+          className="sr-only rounded-md bg-ink px-4 py-2 font-semibold text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+        >
+          Skip to content
+        </a>
+        <SiteHeader nav={nav} />
+        <main id="main" tabIndex={-1} className="focus:outline-none">
+          {children}
+        </main>
+        <SiteFooter nav={nav} />
       </body>
       <PrismicPreview repositoryName={repositoryName} />
     </html>
