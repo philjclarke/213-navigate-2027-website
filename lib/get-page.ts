@@ -107,6 +107,22 @@ export async function getCourse(uid: string, ref?: string) {
 	}
 }
 
+/** An assessment by UID, such as the health check's questions. */
+export async function getAssessment(uid: string, ref?: string) {
+	"use cache";
+	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
+
+	try {
+		const assessment = await createClient().getByUID("assessment", uid, { ref });
+		cacheTagPrismicPages([assessment]);
+		return assessment;
+	} catch (error) {
+		if (isMissing(error)) return null;
+		throw error;
+	}
+}
+
 /** Every published course, in the editors' order, then by name. */
 export async function getCourses(ref?: string) {
 	"use cache";
