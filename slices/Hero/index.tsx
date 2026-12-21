@@ -27,6 +27,8 @@ const Hero: FC<HeroProps> = ({ slice }) => {
 
 	const opening = (
 		<>
+			{/* The audience's colour, as a short rule, on pages that belong to one. */}
+			<span aria-hidden className="mb-6 hidden h-1 w-10 bg-accent in-[[data-audience]]:block" />
 			{isFilled.keyText(eyebrow) && (
 				<p className="mb-6 text-sm leading-[1.3125rem] font-medium">{eyebrow}</p>
 			)}
@@ -45,7 +47,7 @@ const Hero: FC<HeroProps> = ({ slice }) => {
 					{isFilled.link(primary_action) && (
 						<PrismicNextLink
 							field={primary_action}
-							className="inline-flex items-center rounded-md bg-accent px-6 py-3 font-medium text-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
+							className="inline-flex items-center rounded-md bg-ink px-6 py-3 font-medium text-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
 						/>
 					)}
 					{isFilled.link(secondary_action) && (
@@ -83,8 +85,8 @@ const Hero: FC<HeroProps> = ({ slice }) => {
 		<section
 			data-slice-type={slice.slice_type}
 			data-slice-variation={slice.variation}
-			className={`mx-auto max-w-7xl px-5 pt-16 md:px-6 md:pt-28 ${
-				headingOnly ? "pb-4 md:pb-8" : "pb-16 md:pb-28"
+			className={`mx-auto max-w-7xl px-5 pt-12 md:px-6 md:pt-20 ${
+				headingOnly ? "pb-4 md:pb-8" : "pb-12 md:pb-16"
 			}`}
 		>
 			{opening}

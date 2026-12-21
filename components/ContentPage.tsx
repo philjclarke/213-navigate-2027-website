@@ -8,6 +8,7 @@ import { getPage } from "@/lib/get-page";
 import { getSiteNav } from "@/lib/get-site-nav";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { AudienceCrumb } from "@/components/AudienceCrumb";
+import { AudienceAccent } from "@/components/AudienceAccent";
 import { components } from "@/slices";
 import type { SliceContext } from "@/lib/slice-context";
 
@@ -34,6 +35,7 @@ export async function ContentPage({ path }: { path: string[] }) {
 
 	return (
 		<div data-audience={parent?.audience}>
+			{shared && <AudienceAccent />}
 			<Breadcrumbs
 				trail={trailOf(page)}
 				current={labelOf(page)}

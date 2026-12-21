@@ -143,7 +143,7 @@ function Header({
 						{nav.demo && demoHref && (
 							<Link
 								href={demoHref}
-								className="whitespace-nowrap rounded-md bg-accent px-3 py-2 max-[359px]:hidden text-[0.9375rem] font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink lg:px-4"
+								className="whitespace-nowrap rounded-md bg-ink px-3 py-2 max-[359px]:hidden text-[0.9375rem] font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink lg:px-4"
 							>
 								{nav.demo.label}
 							</Link>
@@ -333,7 +333,7 @@ function MobileMenu({
 					<Link
 						href={demoHref}
 						onClick={onNavigate}
-						className="mt-4 hidden w-full justify-center rounded-md bg-accent px-4 py-3 font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink max-[359px]:flex"
+						className="mt-4 hidden w-full justify-center rounded-md bg-ink px-4 py-3 font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink max-[359px]:flex"
 					>
 						{nav.demo.label}
 					</Link>
