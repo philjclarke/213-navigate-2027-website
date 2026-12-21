@@ -47,7 +47,7 @@ export default async function AcademyPage() {
 							Watch a recording
 						</Link>
 					)}
-					<Link href="/contact" className={buttonSecondary}>
+					<Link href="/book?intent=webinar" className={buttonSecondary}>
 						Ask about staff certification
 					</Link>
 				</div>

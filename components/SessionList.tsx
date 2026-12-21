@@ -14,7 +14,7 @@ export function SessionList({ sessions, showCourse = true }: { sessions: Upcomin
 		return (
 			<p className="text-ink/80">
 				No dates are available yet.{" "}
-				<Link href="/contact" className={textLink}>
+				<Link href="/book?intent=webinar" className={textLink}>
 					Ask us about the next session.
 				</Link>
 			</p>

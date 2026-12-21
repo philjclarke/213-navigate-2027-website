@@ -42,7 +42,7 @@ export default async function InsightsPage({ searchParams }: PageProps<"/insight
 					written.
 				</p>
 				<div className="mt-8 flex flex-wrap gap-3">
-					<Link href="/contact" className={buttonPrimary}>
+					<Link href="/book?intent=policy-subscription" className={buttonPrimary}>
 						Subscribe to policy updates
 					</Link>
 					<Link href="/resources" className={buttonSecondary}>
