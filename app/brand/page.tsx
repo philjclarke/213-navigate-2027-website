@@ -5,7 +5,7 @@ import { NavigateLogo } from "@/components/NavigateLogo";
 /*
  * Brand reference for the 2027 site. Lives in code, not Prismic, and is
  * kept out of search engines. Colours here mirror app/globals.css; the
- * concept logo files come from scripts/build-concept-logo.py.
+ * logo files live in public/brand/logo.
  */
 
 export const metadata: Metadata = {
@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 
 const sections = [
 	["logo", "Logo"],
-	["concept", "Logo concept"],
 	["colour", "Colour"],
 	["type", "Type"],
 	["layout", "Layout"],
@@ -35,9 +34,7 @@ export default function BrandPage() {
 				</h1>
 				<p className="mt-6 max-w-[65ch] text-ink/80">
 					The working reference for the 2027 website: logo, colour, type, layout,
-					components, imagery and voice. Most of it comes from the brief. The
-					logo is still in progress, and the concept below is a proposal, not an
-					approved mark.
+					components, imagery and voice. Most of it comes from the brief.
 				</p>
 				<nav aria-label="On this page" className="mt-8">
 					<ul className="flex flex-wrap gap-x-5 gap-y-2 text-base">
@@ -55,139 +52,73 @@ export default function BrandPage() {
 				</nav>
 			</header>
 
-			<Section id="logo" title="Logo" intro="The logo in use on the site now. It’s a work in progress, still being refined.">
+			<Section
+				id="logo"
+				title="Logo"
+				intro="A lowercase wordmark whose i is dotted with a teal arrow pointing forward, and an N icon whose right stem rises to the same point. The SVG files are the masters."
+			>
 				<div className="grid gap-4 md:grid-cols-2">
-					<Panel label="Colour, on light backgrounds">
-						<NavigateLogo className="h-14 w-auto" />
+					<Panel label="Wordmark, black, for light backgrounds">
+						<NavigateLogo className="h-12 w-auto md:h-16" />
 					</Panel>
-					<Panel label="Reversed, on ink" dark>
-						<NavigateLogo tone="reverse" className="h-14 w-auto" />
+					<Panel label="Wordmark, white, for ink and photography" dark>
+						<NavigateLogo tone="reverse" className="h-12 w-auto md:h-16" />
 					</Panel>
 				</div>
-			</Section>
 
-			<Section
-				id="concept"
-				title="Logo concept"
-				intro="A proposal drawn from the brief: a bespoke lowercase wordmark and a standalone folded N. For discussion. Check originality before adopting it."
-			>
-				<Panel label="Lock-up">
-					{/* eslint-disable-next-line @next/next/no-img-element */}
-					<img src="/brand/concept/lockup.svg" alt="Navigate concept lock-up: folded N and lowercase navigate wordmark" className="h-20 w-auto md:h-28" />
-				</Panel>
+				<h3 className="mt-12 text-2xl font-semibold tracking-tight">Icon</h3>
+				<p className="mt-2 max-w-[65ch] text-ink/80">
+					For the favicon, app icon and social avatar, where the full name won’t fit.
+				</p>
+				<ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+					{icons.map((icon) => (
+						<li key={icon.file}>
+							<Panel label={icon.label} dark={icon.dark}>
+								{/* eslint-disable-next-line @next/next/no-img-element */}
+								<img src={`/brand/logo/${icon.file}.svg`} alt="" className="mx-auto h-20 w-auto" />
+							</Panel>
+						</li>
+					))}
+				</ul>
 
-				<div className="mt-4 grid gap-4 md:grid-cols-3">
-					<Panel label="Wordmark">
-						{/* eslint-disable-next-line @next/next/no-img-element */}
-						<img src="/brand/concept/wordmark.svg" alt="" className="h-12 w-auto" />
-					</Panel>
-					<Panel label="Folded N">
-						{/* eslint-disable-next-line @next/next/no-img-element */}
-						<img src="/brand/concept/mark.svg" alt="" className="h-16 w-auto" />
-					</Panel>
+				<div className="mt-4 grid gap-4 md:grid-cols-2">
 					<Panel label="Favicon, 32 and 16px">
 						<div className="flex items-end gap-4">
 							{/* eslint-disable-next-line @next/next/no-img-element */}
-							<img src="/brand/concept/favicon.svg" alt="" width={32} height={32} />
+							<img src="/brand/logo/navigate-icon-teal.svg" alt="" width={32} height={31} />
 							{/* eslint-disable-next-line @next/next/no-img-element */}
-							<img src="/brand/concept/favicon.svg" alt="" width={16} height={16} />
+							<img src="/brand/logo/navigate-icon-teal.svg" alt="" width={16} height={15} />
 						</div>
 					</Panel>
-					<Panel label="One ink">
-						{/* eslint-disable-next-line @next/next/no-img-element */}
-						<img src="/brand/concept/lockup-one-ink.svg" alt="" className="h-10 w-auto" />
-					</Panel>
-					<Panel label="Reversed" dark>
-						{/* eslint-disable-next-line @next/next/no-img-element */}
-						<img src="/brand/concept/lockup-reverse.svg" alt="" className="h-10 w-auto" />
-					</Panel>
-					<Panel label="Small-size lock-up, under 24px high">
-						<div className="flex items-end gap-4">
-							{/* eslint-disable-next-line @next/next/no-img-element */}
-							<img src="/brand/concept/lockup-small.svg" alt="" className="h-5 w-auto" />
-							{/* eslint-disable-next-line @next/next/no-img-element */}
-							<img src="/brand/concept/lockup-small.svg" alt="" className="h-4 w-auto" />
-						</div>
+					<Panel label="Wordmark at header size, 28px">
+						<NavigateLogo className="h-7 w-auto" />
 					</Panel>
 				</div>
 
-				<div className="mt-10 grid gap-10 lg:grid-cols-2">
-					<div>
-						<h3 className="text-2xl font-semibold tracking-tight">How it’s built</h3>
-						<ul className="mt-4 max-w-[65ch] list-disc space-y-3 pl-6 text-ink/80">
-							<li>
-								<strong className="font-semibold text-ink">Monoline lowercase.</strong>{" "}
-								One stroke weight, a fifth of the x-height, so the name holds up at
-								small sizes and matches Figtree’s geometry.
-							</li>
-							<li>
-								<strong className="font-semibold text-ink">Open a.</strong> The bowl
-								stops short of the stem at the top right, leaving an open aperture.
-								It reads as a way through rather than a closed loop.
-							</li>
-							<li>
-								<strong className="font-semibold text-ink">The t leads on.</strong>{" "}
-								Its crossbar runs on into the top of the e, aligned with the
-								x-height: one experience leading to the next.
-							</li>
-							<li>
-								<strong className="font-semibold text-ink">Folded N.</strong> Two
-								paths meeting at one point: the left stem folds into the diagonal,
-								and lands where the right stem rises. Two teals show the fold. In one
-								ink, a thin gap does the same job.
-							</li>
-						</ul>
-					</div>
-					<div>
-						<h3 className="text-2xl font-semibold tracking-tight">Clear space and size</h3>
-						<div className="mt-4 inline-block border border-dashed border-colleges/60 bg-white">
-							{/* eslint-disable-next-line @next/next/no-img-element */}
-							<img src="/brand/concept/lockup-clear-space.svg" alt="The lock-up with clear space equal to the wordmark’s x-height on every side" className="h-36 w-auto" />
-						</div>
-						<ul className="mt-4 max-w-[65ch] list-disc space-y-2 pl-6 text-ink/80">
-							<li>Keep clear space equal to the x-height on every side.</li>
-							<li>Use the lock-up from 24px high. Below that, use the small-size lock-up, which has a heavier stroke.</li>
-							<li>Use the folded N alone for the favicon, app icon and social avatar.</li>
-						</ul>
-					</div>
-				</div>
-
-				<div className="mt-10">
+				<div className="mt-12">
 					<h3 className="text-2xl font-semibold tracking-tight">Files</h3>
 					<p className="mt-2 max-w-[65ch] text-ink/80">
-						Editable SVG, generated from one set of measurements by{" "}
-						<code className="rounded bg-ink/5 px-1.5 py-0.5 text-[0.9375rem]">scripts/build-concept-logo.py</code>.
+						Use the SVG wherever you can. The PNGs are small, for slides and documents.
 					</p>
 					<ul className="mt-4 grid gap-x-6 gap-y-2 text-base sm:grid-cols-2 lg:grid-cols-3">
-						{[
-							["lockup", "Lock-up"],
-							["lockup-clear-space", "Lock-up with clear space"],
-							["lockup-small", "Small-size lock-up"],
-							["lockup-one-ink", "Lock-up, one ink"],
-							["lockup-reverse", "Lock-up, reversed"],
-							["wordmark", "Wordmark"],
-							["mark", "Folded N"],
-							["favicon", "Favicon"],
-							["social-tile", "Social tile, 1200 × 630"],
-						].map(([file, label]) => (
+						{logoFiles.map(([file, label]) => (
 							<li key={file}>
-								<a
-									href={`/brand/concept/${file}.svg`}
-									download
-									className="rounded-sm underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-								>
-									{label}
-								</a>{" "}
-								<span className="text-ink/60">SVG</span>
+								{label}:{" "}
+								{(["svg", "png"] as const).map((ext, i) => (
+									<span key={ext}>
+										{i > 0 && " · "}
+										<a
+											href={`/brand/logo/${file}.${ext}`}
+											download
+											className="rounded-sm underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+										>
+											{ext.toUpperCase()}
+										</a>
+									</span>
+								))}
 							</li>
 						))}
 					</ul>
-				</div>
-
-				<div className="mt-10">
-					<h3 className="text-2xl font-semibold tracking-tight">Social tile</h3>
-					{/* eslint-disable-next-line @next/next/no-img-element */}
-					<img src="/brand/concept/social-tile.svg" alt="Social tile: the reversed concept lock-up on ink" className="mt-4 w-full max-w-xl rounded-lg" />
 				</div>
 			</Section>
 
@@ -337,6 +268,20 @@ export default function BrandPage() {
 }
 
 /* ---------- Data ---------- */
+
+const icons = [
+	{ file: "navigate-icon-teal", label: "Teal" },
+	{ file: "navigate-icon-black", label: "Black" },
+	{ file: "navigate-icon-faded", label: "Faded" },
+	{ file: "navigate-icon-faded-bordered", label: "Faded, bordered" },
+	{ file: "navigate-icon-white", label: "White, on ink", dark: true },
+];
+
+const logoFiles: [string, string][] = [
+	["navigate-logo-black", "Wordmark, black"],
+	["navigate-logo-white", "Wordmark, white"],
+	...icons.map((i): [string, string] => [i.file, `Icon, ${i.label.split(",")[0].toLowerCase()}${i.file.endsWith("bordered") ? ", bordered" : ""}`]),
+];
 
 type Colour = { name: string; hex: string; role: string; token?: string };
 

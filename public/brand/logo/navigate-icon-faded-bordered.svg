@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 92.344 88.503">
+  <defs>
+    <style>
+      .f {
+        fill: #009ca3;
+      }
+
+      .g {
+        isolation: isolate;
+      }
+
+      .h {
+        fill: #fff;
+      }
+
+      .i {
+        fill: url(#d);
+      }
+
+      .i, .j {
+        mix-blend-mode: multiply;
+      }
+
+      .j {
+        fill: url(#e);
+      }
+    </style>
+    <linearGradient id="d" x1="-1631.249" y1="-38.956" x2="-1604.445" y2="-29.2" gradientTransform="translate(-1569.4368 17.5593) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity=".8"/>
+      <stop offset=".081" stop-color="#333" stop-opacity=".84"/>
+      <stop offset=".168" stop-color="#626262" stop-opacity=".877"/>
+      <stop offset=".261" stop-color="#8c8c8c" stop-opacity=".91"/>
+      <stop offset=".357" stop-color="#b0b0b0" stop-opacity=".938"/>
+      <stop offset=".457" stop-color="#ccc" stop-opacity=".961"/>
+      <stop offset=".565" stop-color="#e3e3e3" stop-opacity=".978"/>
+      <stop offset=".681" stop-color="#f2f2f2" stop-opacity=".99"/>
+      <stop offset=".814" stop-color="#fcfcfc" stop-opacity=".998"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="e" x1="-111.387" y1="-474.201" x2="-69.626" y2="-459.001" gradientTransform="translate(-199.719 464.241) rotate(39.156)" xlink:href="#d"/>
+  </defs>
+  <g class="g">
+    <g id="b" data-name="Layer 2">
+      <g id="c" data-name="Layer 3">
+        <image width="93" height="90" transform="translate(-.604 -.527)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF0AAABaCAYAAADadFp7AAAACXBIWXMAAAsSAAALEgHS3X78AAAEzElEQVR4nO3b/Y/URBgH8O8zNzEXVFTUQw8hl/B3qUR5O5VIiEYSSUgkEaMBFUFAz7fwh5lwceUlXsyKSKCdxx9mpi/b7m67nZlwd8/3l9lOp7PTTyfTdi9HSBD9w28MAFytJKpvuzTrqFa0twmYo2/S/EbDEu0Lnrn5Kxc4FeBtAe8T6QIE7XT5xi8WmgB2XW97eCA4fpDO9lz/mXkSeqfBA8HwB3Xy7Pc/cQ13N8ADg/EXPvj5axvl7N6N8MDC+L0PeuHqj8zuKAZB4PvDqz6NX/zuJgMMcmdH7jOBAV8CZR2cyeQ2ADAXn2ujrtRX06zjWtHeJkE2bvW+1p3RX7pyg4kBYobAT6QnfCf0l7+9zuRebwR+SnrAz0V/5etrTMwFrMDPSEf4megrl6/aeyYzBL5jOsBPRd9/6QqX2BD4PpkDPxXdAwv8gpkB34r++pffMFjgY6WBfuCLy/bGyQ5L4BfPlNnenOls4NEFPkBa4Gvob3z+lXtaEfiYqaGTMeXJCHy4TMz2Av3QZxftWi7w0VOgW1SHJ/BRowBg7fwF9rgCHymVJUYBdi23mAKfInZ5ccACHzluttuZ7pEFPsmMV4fPfsowRuATwisYBrGBwCMZvCJjIPCu00rR3iZMlAcWeNdppWhvMzAbt1gRGwh8rWGtaG8zLMoCC3w9ceHdmi7wKeHtTBf4Zhu4TitFe5v+UWCGwM9CDQ+vyOQQ+Hpiw7vlReAnExNewSMLfCOx4BXlOQQeSeHtG6nAN+qrCQ2v4JAFPh28Qm4g8Gnh7UwX+KTwGnk+cRmWQHle9EEAWC1ZWNc3KYChQMbYUhmwAUgpu98YQCkwDAiuDgCMASsFIgKz3VcOnSwI2etMAEAE9idPAJjAxCC2I2ECiMmWYLgKMBOI2PbJsHUg2wWj3OetmO2Y/NdU4Vv+B6rWphAnlCfa1qaCTsxggU8Kr2FykFoS+ITwxfIi8OngNed5eSMR+CTwGg5U4NPBazBD4NPCa+QZsKQFPiF8+Zwu8MngazdSgU8D37iRCnx8eA1jqtdB4BPAa84zELTAJ4TXHlHg08FrZFkFS+BTwBdPLwKfDl7DmMYBAh8XvriRCnw6eM1ZViALfHx4c+wt0ibPiyELfHx4wM10Awh8IniLbgwg8OngAejbmyM6dHCVBT4dvAYAzjP7UeCjwufH36YC3WSZG6LAx4T30QDwx70tOrCyjwU+LnwNHQDqTzECHxr+8YkjBVGBPtoa0+q+vSzwceCr0dUNv7YLfFj4xyeP1NRr6HfGD+m1vXtY4MPCT0ZPVrAxMuMDwv938p2GewP97oNHtP+5ZRb4QPAtaaADgMlyKC1r/FD4f9ffbVtd2tHvP3pCry6DBX5x+AfrR1vBp6IL/DD4f947NhV8JrrALw4/LzPRAYHvCz9+//hc9rnogMB3hf/71HxwJ9YtAj8bfuvDE53AnVb3CHw7/F+n1zuDO6l+EfgS/v6ZD3ph+/RGByw88AS7+c317plTC4E7ocWzG38y+PPj0wtj+wxCByw8AOz0XydHZz8ajO0zGN3nzvghAcBO+0PI5rlPgmH7BEP3GW2Ni0EeXF3h7Qh/+/y54NDVBEevZnN0rzb4tcNr/DTC/37xQlRkyVOQ/wGUfh8fjOcg5gAAAABJRU5ErkJggg=="/>
+        <rect class="h" x="8.444" y="8.093" width="75.456" height="72.318" rx="27.295" ry="27.295"/>
+        <path class="f" d="M55.712,20.5v15.768q0,2.305.108,4.249t.288,3.887.432,4.104c.03.255.062.522.094.788l-21.01-28.796h-12.744v50.4h13.752v-14.976q0-2.303-.035-4.104-.039-1.799-.145-3.384-.108-1.582-.252-3.312c-.061-.727-.141-1.533-.23-2.375l20.606,28.151h12.888V20.5l-6.876-6.696L55.712,20.5Z"/>
+        <polygon class="i" points="36.288 43.244 46.207 34.545 56.634 49.296 56.576 70.9 36.288 43.244"/>
+        <polygon class="j" points="36.632 64.05 22.88 64.05 22.88 20.5 35.97 42.23 36.54 49.522 36.632 64.05"/>
+      </g>
+    </g>
+  </g>
+</svg>
