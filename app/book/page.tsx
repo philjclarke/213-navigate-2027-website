@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function BookPage({ searchParams }: PageProps<"/book">) {
-	const sandbox = getAdapter().sandbox;
+	const mode = getAdapter().mode;
 	return (
 		<div className="mx-auto max-w-7xl px-5 pt-16 pb-20 md:px-6 md:pt-24">
 			<h1 className="max-w-3xl text-[2.5rem] leading-[1.1] font-bold tracking-tight text-balance md:text-6xl">
@@ -26,15 +26,15 @@ export default function BookPage({ searchParams }: PageProps<"/book">) {
 			</h1>
 			<div className="mt-12 max-w-2xl">
 				{/* Reading the query needs a Suspense boundary; until then, the form has nothing preselected. */}
-				<Suspense fallback={<EnquiryForm sandbox={sandbox} />}>
-					<PrefilledForm searchParams={searchParams} sandbox={sandbox} />
+				<Suspense fallback={<EnquiryForm mode={mode} />}>
+					<PrefilledForm searchParams={searchParams} mode={mode} />
 				</Suspense>
 			</div>
 		</div>
 	);
 }
 
-async function PrefilledForm({ searchParams, sandbox }: { searchParams: PageProps<"/book">["searchParams"]; sandbox: boolean }) {
+async function PrefilledForm({ searchParams, mode }: { searchParams: PageProps<"/book">["searchParams"]; mode: "sandbox" | "internal" }) {
 	const query = await searchParams;
 	const one = (value: string | string[] | undefined) => (typeof value === "string" ? value : undefined);
 
@@ -43,5 +43,5 @@ async function PrefilledForm({ searchParams, sandbox }: { searchParams: PageProp
 	const intent = INTENTS.find((i) => i.value === one(query.intent))?.value;
 	const campaign = one(query.campaign)?.replace(/[^a-z0-9-]/gi, "").slice(0, 80);
 
-	return <EnquiryForm sandbox={sandbox} sector={sector} intent={intent} campaign={campaign} />;
+	return <EnquiryForm mode={mode} sector={sector} intent={intent} campaign={campaign} />;
 }

@@ -17,7 +17,20 @@ import { buttonPrimary, textLink } from "@/components/styles";
  * is the brief's.
  */
 
-type Props = { sector?: string; intent?: string; campaign?: string; sandbox: boolean };
+type Mode = "sandbox" | "internal";
+type Props = { sector?: string; intent?: string; campaign?: string; mode: Mode };
+
+/** What test mode means, before and after sending, until providers are confirmed. */
+const TEST_NOTES: Record<Mode, { before: string; after: string }> = {
+	sandbox: {
+		before: "Test mode: this form doesn’t send anything yet.",
+		after: "This form is in test mode: nothing was sent and no email will arrive.",
+	},
+	internal: {
+		before: "Test mode: your request goes to the Navigate team, but you won’t get an email yet.",
+		after: "This form is in test mode: the Navigate team has your request, but no email will come to you yet.",
+	},
+};
 
 const field =
 	"mt-2 block w-full rounded-md border border-ink/40 bg-white px-4 py-3 text-base leading-6 focus-visible:border-ink focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-ink aria-invalid:border-status-red";
@@ -37,7 +50,7 @@ function referrer() {
 	}
 }
 
-export function EnquiryForm({ sector, intent, campaign, sandbox }: Props) {
+export function EnquiryForm({ sector, intent, campaign, mode }: Props) {
 	const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, { status: "idle" });
 	// One key for this visit to the form, so a resend or double click is the same request.
 	const key = useRef<string | null>(null);
@@ -68,11 +81,7 @@ export function EnquiryForm({ sector, intent, campaign, sandbox }: Props) {
 		return (
 			<div ref={done} tabIndex={-1} role="status" className="rounded-lg border-2 border-status-green p-6 focus:outline-none md:p-8">
 				<p className="text-xl leading-8 font-semibold">We’ve received your request. Check your inbox for the next step.</p>
-				{state.sandbox && (
-					<p className="mt-4 text-ink/80">
-						This form is in test mode: nothing was sent and no email will arrive.
-					</p>
-				)}
+				<p className="mt-4 text-ink/80">{TEST_NOTES[state.mode].after}</p>
 			</div>
 		);
 	}
@@ -242,11 +251,7 @@ export function EnquiryForm({ sector, intent, campaign, sandbox }: Props) {
 				</label>
 			</div>
 
-			{sandbox && (
-				<p className="rounded-md bg-ink/5 px-4 py-3 text-[0.9375rem] leading-6">
-					Test mode: this form doesn’t send anything yet.
-				</p>
-			)}
+			<p className="rounded-md bg-ink/5 px-4 py-3 text-[0.9375rem] leading-6">{TEST_NOTES[mode].before}</p>
 
 			<button type="submit" disabled={pending} className={`${buttonPrimary} disabled:opacity-60`}>
 				{pending ? "Sending…" : "Send request"}

@@ -48,5 +48,5 @@ export const SUBSCRIBE_WORDING = {
 export type EnquiryState =
 	| { status: "idle" }
 	| { status: "invalid"; errors: Partial<Record<string, string>>; values: Record<string, string> }
-	| { status: "sent"; sandbox: boolean }
+	| { status: "sent"; mode: "sandbox" | "internal" }
 	| { status: "failed" };
