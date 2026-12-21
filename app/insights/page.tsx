@@ -7,6 +7,7 @@ import { getArticles } from "@/lib/get-page";
 import { CATEGORIES, NATIONS, filterArticles, fromSlug, toSlug, type Category, type Nation } from "@/lib/articles";
 import { ArticleCard } from "@/components/ArticleCard";
 import { buttonPrimary, buttonSecondary } from "@/components/styles";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 /*
  * The Insights listing. Copy is from the brief's /insights section. Filters
@@ -32,7 +33,8 @@ export default async function InsightsPage({ searchParams }: PageProps<"/insight
 
 	return (
 		<>
-			<header className="mx-auto max-w-7xl px-5 pt-16 pb-10 md:px-6 md:pt-28 md:pb-14">
+			<Breadcrumbs current="Insights" />
+			<header className="mx-auto max-w-7xl px-5 pt-12 pb-10 md:px-6 md:pt-20 md:pb-14">
 				<h1 className="max-w-4xl type-display">
 					What’s changing for young people?
 				</h1>

@@ -3,12 +3,13 @@ import { notFound } from "next/navigation";
 import { SliceZone } from "@prismicio/react";
 import { getPreviewRef } from "@prismicio/next";
 import { getHub } from "@/lib/get-page";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { components } from "@/slices";
 import type { SliceContext } from "@/lib/slice-context";
 
 /**
  * One audience hub. Its section menu is drawn by the site header's
- * audience bar (components/SiteHeader.tsx). The wrapper's data-audience
+ * audience menu (components/SiteHeader.tsx). The wrapper's data-audience
  * sets the accent colour that slices use for actions and pathways.
  */
 export async function HubPage({ uid }: { uid: string }) {
@@ -18,6 +19,7 @@ export async function HubPage({ uid }: { uid: string }) {
 
 	return (
 		<div data-audience={hub.data.audience ?? undefined}>
+			<Breadcrumbs current={hub.data.audience_name || hub.uid} />
 			<SliceZone slices={hub.data.slices} components={components} context={{ preview: Boolean(ref) } satisfies SliceContext} />
 		</div>
 	);

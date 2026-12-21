@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getPreviewRef } from "@prismicio/next";
 import { getResources } from "@/lib/get-page";
 import { ResourceCard } from "@/components/ResourceCard";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 /*
  * The resources library. The brief lists the guides but gives this page no
@@ -19,7 +20,8 @@ export default async function ResourcesPage() {
 	const resources = await getResources(ref);
 
 	return (
-		<div className="mx-auto max-w-7xl px-5 pt-16 pb-20 md:px-6 md:pt-28">
+		<div className="mx-auto max-w-7xl px-5 pt-6 pb-20 md:px-6">
+			<Breadcrumbs current="Resources" contained={false} className="mb-12 md:mb-20" />
 			<h1 className="type-display">Resources</h1>
 			{resources.length > 0 ? (
 				<ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -7,6 +7,7 @@ import { getCourses } from "@/lib/get-page";
 import { duration, upcomingSessions } from "@/lib/sessions";
 import { SessionList } from "@/components/SessionList";
 import { buttonPrimary, buttonSecondary } from "@/components/styles";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 /*
  * The Academy. Copy is from the brief's /academy section; the courses and
@@ -30,7 +31,8 @@ export default async function AcademyPage() {
 
 	return (
 		<>
-			<header className="mx-auto max-w-7xl px-5 pt-16 pb-10 md:px-6 md:pt-28 md:pb-14">
+			<Breadcrumbs current="Academy" />
+			<header className="mx-auto max-w-7xl px-5 pt-12 pb-10 md:px-6 md:pt-20 md:pb-14">
 				<h1 className="max-w-4xl type-display">
 					What do you need to do today?
 				</h1>

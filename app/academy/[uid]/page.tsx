@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asText, isFilled } from "@prismicio/client";
 import { PrismicNextLink, getPreviewRef } from "@prismicio/next";
@@ -9,6 +8,7 @@ import { getCourse } from "@/lib/get-page";
 import { duration, upcomingSessions } from "@/lib/sessions";
 import { SessionList } from "@/components/SessionList";
 import { buttonSecondary, textLink } from "@/components/styles";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 /*
  * An Academy course: what it covers, its upcoming sessions (or the brief's
@@ -28,20 +28,9 @@ export default async function CoursePage({ params }: PageProps<"/academy/[uid]">
 
 	return (
 		<article className="pb-20">
-			<header className="mx-auto max-w-7xl px-5 pt-6 pb-10 md:px-6 md:pb-14">
-				<nav aria-label="Breadcrumb">
-					<ol className="text-sm leading-[1.3125rem] text-ink/70">
-						<li>
-							<Link
-								href="/academy"
-								className="underline decoration-1 underline-offset-4 hover:text-ink hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-							>
-								Academy
-							</Link>
-						</li>
-					</ol>
-				</nav>
-				{details.length > 0 && <p className="mt-10 text-sm leading-[1.3125rem] font-semibold md:mt-16">{details.join(" · ")}</p>}
+			<Breadcrumbs trail={[{ href: "/academy", label: "Academy" }]} current={asText(data.title)} />
+			<header className="mx-auto max-w-7xl px-5 pt-10 pb-10 md:px-6 md:pt-16 md:pb-14">
+				{details.length > 0 && <p className="text-sm leading-[1.3125rem] font-semibold">{details.join(" · ")}</p>}
 				<h1 className="mt-3 max-w-[24ch] type-title">
 					<PrismicText field={data.title} />
 				</h1>

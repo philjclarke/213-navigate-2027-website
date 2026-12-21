@@ -5,6 +5,7 @@ import { repositoryName } from "@/prismicio";
 import { getSiteNav } from "@/lib/get-site-nav";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 // Figtree for text, as on the Navigate product and other EdCo sites; it has
@@ -26,11 +27,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   // Absolute URLs for canonical links and social images. Vercel sets the
   // production domain; locally this falls back to the dev server.
-  metadataBase: new URL(
-    process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3003",
-  ),
+  metadataBase: siteUrl,
   title: "Navigate | Preparing every young person for what comes next",
   description:
     "Navigate helps schools, colleges and councils give young people practical experience, show what they’ve achieved and take their next step into university, training or work.",

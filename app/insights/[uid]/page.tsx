@@ -10,6 +10,7 @@ import { readingTime } from "@/lib/articles";
 import type { SliceContext } from "@/lib/slice-context";
 import { Photo } from "@/components/Photo";
 import { components } from "@/slices";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 /*
  * An Insights article. The brief asks articles to show jurisdiction, date,
@@ -33,7 +34,8 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[uid]
 
 	return (
 		<article className="pb-8">
-			<header className="mx-auto max-w-7xl px-5 pt-14 pb-10 md:px-6 md:pt-20">
+			<Breadcrumbs trail={[{ href: "/insights", label: "Insights" }]} current={asText(data.title)} />
+			<header className="mx-auto max-w-7xl px-5 pt-10 pb-10 md:px-6 md:pt-16">
 				<p className="text-sm leading-[1.3125rem] text-ink/70">
 					{[data.category, data.jurisdiction].filter(Boolean).join(" · ")}
 				</p>
