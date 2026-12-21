@@ -15,6 +15,13 @@ const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 const lexend = Lexend({ subsets: ["latin"], variable: "--font-lexend" });
 
 export const metadata: Metadata = {
+  // Absolute URLs for canonical links and social images. Vercel sets the
+  // production domain; locally this falls back to the dev server.
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3003",
+  ),
   title: "Navigate | Preparing every young person for what comes next",
   description:
     "Navigate helps schools, colleges and councils give young people practical experience, show what they’ve achieved and take their next step into university, training or work.",
