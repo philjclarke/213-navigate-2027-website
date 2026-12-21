@@ -62,10 +62,10 @@ export default function BrandPage() {
 			>
 				<div className="grid gap-4 md:grid-cols-2">
 					<Panel label="Wordmark, black, for light backgrounds">
-						<NavigateLogo className="h-12 w-auto md:h-16" />
+						<NavigateLogo className="h-14 w-auto md:h-18" />
 					</Panel>
 					<Panel label="Wordmark, white, for ink and photography" dark>
-						<NavigateLogo tone="reverse" className="h-12 w-auto md:h-16" />
+						<NavigateLogo tone="reverse" className="h-14 w-auto md:h-18" />
 					</Panel>
 				</div>
 
@@ -88,13 +88,13 @@ export default function BrandPage() {
 					<Panel label="Favicon, 32 and 16px">
 						<div className="flex items-end gap-4">
 							{/* eslint-disable-next-line @next/next/no-img-element */}
-							<img src="/brand/logo/navigate-icon-teal.svg" alt="" width={32} height={31} />
+							<img src="/brand/logo/navigate-icon-teal.svg" alt="" width={32} height={32} />
 							{/* eslint-disable-next-line @next/next/no-img-element */}
-							<img src="/brand/logo/navigate-icon-teal.svg" alt="" width={16} height={15} />
+							<img src="/brand/logo/navigate-icon-teal.svg" alt="" width={16} height={16} />
 						</div>
 					</Panel>
 					<Panel label="Wordmark at header size, 28px">
-						<NavigateLogo className="h-7 w-auto" />
+						<NavigateLogo className="h-8 w-auto" />
 					</Panel>
 				</div>
 

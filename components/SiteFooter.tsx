@@ -18,7 +18,7 @@ export function SiteFooter({ nav }: { nav: SiteNav }) {
 			<div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-12 md:px-6">
 				<div className="md:col-span-4">
 					<Link href="/" className={`inline-block ${link}`}>
-						<NavigateLogo tone="reverse" className="h-8 w-auto" title="Navigate home" />
+						<NavigateLogo tone="reverse" className="h-9 w-auto" title="Navigate home" />
 					</Link>
 				</div>
 

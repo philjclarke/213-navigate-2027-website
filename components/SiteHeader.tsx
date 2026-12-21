@@ -71,7 +71,7 @@ function Header({
 			<div className="border-b border-ink/10 bg-white">
 				<div className="mx-auto flex max-w-7xl items-center gap-4 lg:gap-6 px-5 py-3 md:px-6 lg:py-4">
 					<Link href="/" className={`shrink-0 ${focusRing}`}>
-						<NavigateLogo className="h-7 w-auto lg:h-8" title="Navigate home" />
+						<NavigateLogo className="h-8 w-auto lg:h-9" title="Navigate home" />
 					</Link>
 
 					<nav aria-label="Main" className="hidden lg:block">
