@@ -1,68 +1,63 @@
 {
   "format": "page",
   "id": "campaign",
-  "label": "Campaign",
-  "repeatable": true,
-  "status": true,
   "json": {
     "Main": {
       "uid": {
-        "type": "UID",
         "config": {
           "label": "UID"
-        }
+        },
+        "type": "UID"
       },
       "title": {
-        "type": "StructuredText",
         "config": {
           "label": "Proposition (the page heading)",
           "single": "heading1"
-        }
+        },
+        "type": "StructuredText"
       },
       "problem": {
-        "type": "StructuredText",
         "config": {
           "label": "Problem (shown under the heading)",
           "multi": "paragraph,strong,em,hyperlink"
-        }
+        },
+        "type": "StructuredText"
       },
       "worked_example": {
-        "type": "StructuredText",
         "config": {
           "label": "Worked example",
           "multi": "paragraph,strong,em,hyperlink,list-item"
-        }
+        },
+        "type": "StructuredText"
       },
       "action": {
-        "type": "Link",
         "config": {
-          "label": "Primary action",
-          "allowText": true,
           "allowTargetBlank": false,
+          "allowText": true,
+          "label": "Primary action",
           "placeholder": "Button text and destination"
-        }
+        },
+        "type": "Link"
       },
       "hub": {
-        "type": "Link",
         "config": {
-          "label": "Audience hub (sets the colour and the link back)",
-          "select": "document",
           "customtypes": [
             {
-              "id": "hub",
               "fields": [
                 "audience",
                 "audience_name"
-              ]
+              ],
+              "id": "hub"
             }
-          ]
-        }
+          ],
+          "label": "Audience hub (sets the colour and the link back)",
+          "select": "document"
+        },
+        "type": "Link"
       },
       "jurisdiction": {
-        "type": "Select",
         "config": {
           "label": "Jurisdiction (shown when it isn't UK-wide)",
-          "placeholder": "UK-wide",
           "options": [
             "UK-wide",
             "England",
@@ -70,37 +65,37 @@
             "Wales",
             "Northern Ireland",
             "International"
-          ]
-        }
+          ],
+          "placeholder": "UK-wide"
+        },
+        "type": "Select"
       },
       "campaign_key": {
-        "type": "Text",
         "config": {
           "label": "Campaign key (for reporting; leave empty to use the UID)"
-        }
+        },
+        "type": "Text"
       },
       "launch": {
-        "type": "Date",
         "config": {
           "label": "Launch date (hidden before this)"
-        }
+        },
+        "type": "Date"
       },
       "expiry": {
-        "type": "Date",
         "config": {
           "label": "Expiry date (redirects from this date)"
-        }
+        },
+        "type": "Date"
       },
       "fallback": {
-        "type": "Link",
         "config": {
-          "label": "After expiry, send visitors to",
-          "allowText": false
-        }
+          "allowText": false,
+          "label": "After expiry, send visitors to"
+        },
+        "type": "Link"
       },
       "slices": {
-        "type": "Slices",
-        "fieldset": "Slice Zone",
         "config": {
           "choices": {
             "text": {
@@ -135,9 +130,14 @@
             },
             "call_to_action": {
               "type": "SharedSlice"
+            },
+            "resource_cards": {
+              "type": "SharedSlice"
             }
           }
-        }
+        },
+        "fieldset": "Slice Zone",
+        "type": "Slices"
       }
     },
     "SEO & Metadata": {
@@ -167,5 +167,8 @@
         "type": "Image"
       }
     }
-  }
+  },
+  "label": "Campaign",
+  "repeatable": true,
+  "status": true
 }

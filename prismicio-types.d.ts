@@ -265,7 +265,7 @@ interface ArticleDocumentData {
  */
 export type ArticleDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ArticleDocumentData>, "article", Lang>;
 
-type CampaignDocumentDataSlicesSlice = TextSlice | SampleTaskSlice | OutcomesSlice | StepsSlice | ProofStripSlice | FigureSlice | FaqListSlice | RelatedLinksSlice | InsightFeedSlice | NamedContactSlice | CallToActionSlice
+type CampaignDocumentDataSlicesSlice = TextSlice | SampleTaskSlice | OutcomesSlice | StepsSlice | ProofStripSlice | FigureSlice | FaqListSlice | RelatedLinksSlice | InsightFeedSlice | NamedContactSlice | CallToActionSlice | ResourceCardsSlice
 
 /**
  * Content for Campaign documents
@@ -324,7 +324,7 @@ interface CampaignDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
 	 */
-	hub: ContentRelationshipFieldWithData<[{"id":"hub","fields":["audience","audience_name"]}]>;
+	hub: ContentRelationshipFieldWithData<[{"fields":["audience","audience_name"],"id":"hub"}]>;
 	
 	/**
 	 * Jurisdiction (shown when it isn't UK-wide) field in *Campaign*
@@ -435,7 +435,7 @@ interface CampaignDocumentData {
  */
 export type CampaignDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CampaignDocumentData>, "campaign", Lang>;
 
-type HubDocumentDataSlicesSlice = HeroSlice | TextSlice | SampleTaskSlice | RelatedLinksSlice | FaqListSlice | OutcomesSlice | ProofStripSlice | NamedContactSlice | StepsSlice | CallToActionSlice | FigureSlice | InsightFeedSlice
+type HubDocumentDataSlicesSlice = HeroSlice | TextSlice | SampleTaskSlice | RelatedLinksSlice | FaqListSlice | OutcomesSlice | ProofStripSlice | NamedContactSlice | StepsSlice | CallToActionSlice | FigureSlice | InsightFeedSlice | ResourceCardsSlice
 
 /**
  * Item in *Hub → Local menu*
@@ -554,7 +554,7 @@ interface HubDocumentData {
  */
 export type HubDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<HubDocumentData>, "hub", Lang>;
 
-type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | AudienceChoiceSlice | RelatedLinksSlice | FaqListSlice | OutcomesSlice | ProofStripSlice | NamedContactSlice | StepsSlice | CallToActionSlice | FigureSlice | SampleTaskSlice | InsightFeedSlice
+type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | AudienceChoiceSlice | RelatedLinksSlice | FaqListSlice | OutcomesSlice | ProofStripSlice | NamedContactSlice | StepsSlice | CallToActionSlice | FigureSlice | SampleTaskSlice | InsightFeedSlice | ResourceCardsSlice
 
 /**
  * Content for Page documents
@@ -708,6 +708,179 @@ interface PersonDocumentData {
 export type PersonDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PersonDocumentData>, "person", Lang>;
 
 /**
+ * Item in *Resource → Related insights*
+ */
+export interface ResourceDocumentDataRelatedInsightsItem {
+	/**
+	 * Article field in *Resource → Related insights*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: resource.related_insights[].article
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	article: prismic.ContentRelationshipField<"article">;
+}
+
+/**
+ * Content for Resource documents
+ */
+interface ResourceDocumentData {
+	/**
+	 * Title field in *Resource*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: resource.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Summary (shown under the title and on cards) field in *Resource*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: resource.summary
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	summary: prismic.RichTextField;
+	
+	/**
+	 * Format field in *Resource*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: Field guide
+	 * - **API ID Path**: resource.format
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	format: prismic.SelectField<"Field guide" | "Checklist" | "Report" | "Research", "filled">;
+	
+	/**
+	 * Audience hub (sets the colour) field in *Resource*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: resource.hub
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	hub: ContentRelationshipFieldWithData<[{"id":"hub","fields":["audience","audience_name"]}]>;
+	
+	/**
+	 * Jurisdiction (shown when it isn't UK-wide) field in *Resource*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: UK-wide
+	 * - **API ID Path**: resource.jurisdiction
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	jurisdiction: prismic.SelectField<"UK-wide" | "England" | "Scotland" | "Wales" | "Northern Ireland" | "International">;
+	
+	/**
+	 * Body (the accessible HTML version) field in *Resource*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: resource.body
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	body: prismic.RichTextField;
+	
+	/**
+	 * Download (PDF or other file; hidden when empty) field in *Resource*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: resource.download
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	download: prismic.LinkToMediaField<prismic.FieldState, never>;
+	
+	/**
+	 * Version field in *Resource*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: resource.version
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	version: prismic.KeyTextField;
+	
+	/**
+	 * Last updated field in *Resource*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: resource.updated
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	updated: prismic.DateField;
+	
+	/**
+	 * Related insights field in *Resource*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: resource.related_insights[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	related_insights: prismic.GroupField<Simplify<ResourceDocumentDataRelatedInsightsItem>>;/**
+	 * Meta Title field in *Resource*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: resource.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Resource*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: resource.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Resource*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: resource.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Resource document from Prismic
+ *
+ * - **API ID**: `resource`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ResourceDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ResourceDocumentData>, "resource", Lang>;
+
+/**
  * Item in *Site settings → Audience routes (header and footer)*
  */
 export interface SiteSettingsDocumentDataAudienceRoutesItem {
@@ -844,7 +1017,7 @@ interface SiteSettingsDocumentData {
  */
 export type SiteSettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SiteSettingsDocumentData>, "site_settings", Lang>;
 
-export type AllDocumentTypes = ArticleDocument | CampaignDocument | HubDocument | PageDocument | PersonDocument | SiteSettingsDocument;
+export type AllDocumentTypes = ArticleDocument | CampaignDocument | HubDocument | PageDocument | PersonDocument | ResourceDocument | SiteSettingsDocument;
 
 /**
  * Item in *AudienceChoice → Default → Primary → Routes*
@@ -1712,6 +1885,69 @@ type RelatedLinksSliceVariation = RelatedLinksSliceDefault
 export type RelatedLinksSlice = prismic.SharedSlice<"related_links", RelatedLinksSliceVariation>;
 
 /**
+ * Item in *Resource cards → Default → Primary → Resources*
+ */
+export interface ResourceCardsSliceDefaultPrimaryResourcesItem {
+	/**
+	 * Resource field in *Resource cards → Default → Primary → Resources*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: resource_cards.default.primary.resources[].resource
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	resource: prismic.ContentRelationshipField<"resource">;
+}
+
+/**
+ * Primary content in *Resource cards → Default → Primary*
+ */
+export interface ResourceCardsSliceDefaultPrimary {
+	/**
+	 * Heading field in *Resource cards → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: resource_cards.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Resources field in *Resource cards → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: resource_cards.default.primary.resources[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	resources: prismic.GroupField<Simplify<ResourceCardsSliceDefaultPrimaryResourcesItem>>;
+}
+
+/**
+ * Default variation for Resource cards Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Chosen guides and other resources, each with its format and download
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ResourceCardsSliceDefault = prismic.SharedSliceVariation<"default", Simplify<ResourceCardsSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Resource cards*
+ */
+type ResourceCardsSliceVariation = ResourceCardsSliceDefault
+
+/**
+ * Resource cards Shared Slice
+ *
+ * - **API ID**: `resource_cards`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ResourceCardsSlice = prismic.SharedSlice<"resource_cards", ResourceCardsSliceVariation>;
+
+/**
  * Primary content in *SampleTask → Default → Primary*
  */
 export interface SampleTaskSliceDefaultPrimary {
@@ -1931,6 +2167,9 @@ declare module "@prismicio/client" {
 			PageDocumentDataSlicesSlice,
 			PersonDocument,
 			PersonDocumentData,
+			ResourceDocument,
+			ResourceDocumentData,
+			ResourceDocumentDataRelatedInsightsItem,
 			SiteSettingsDocument,
 			SiteSettingsDocumentData,
 			SiteSettingsDocumentDataAudienceRoutesItem,
@@ -1985,6 +2224,11 @@ declare module "@prismicio/client" {
 			RelatedLinksSliceDefaultPrimary,
 			RelatedLinksSliceVariation,
 			RelatedLinksSliceDefault,
+			ResourceCardsSlice,
+			ResourceCardsSliceDefaultPrimaryResourcesItem,
+			ResourceCardsSliceDefaultPrimary,
+			ResourceCardsSliceVariation,
+			ResourceCardsSliceDefault,
 			SampleTaskSlice,
 			SampleTaskSliceDefaultPrimary,
 			SampleTaskSliceVariation,

@@ -47,6 +47,9 @@
             },
             "insight_feed": {
               "type": "SharedSlice"
+            },
+            "resource_cards": {
+              "type": "SharedSlice"
             }
           }
         },
