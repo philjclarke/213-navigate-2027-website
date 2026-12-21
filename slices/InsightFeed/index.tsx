@@ -1,6 +1,7 @@
 import { FC } from "react";
 import Link from "next/link";
 import { Content, isFilled } from "@prismicio/client";
+import { getPreviewRef } from "@prismicio/next";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { getArticles } from "@/lib/get-page";
 import { filterArticles, toSlug, type Category } from "@/lib/articles";
@@ -16,7 +17,7 @@ export type InsightFeedProps = SliceComponentProps<Content.InsightFeedSlice>;
  */
 const InsightFeed: FC<InsightFeedProps> = async ({ slice }) => {
 	const { heading, category, limit, pins } = slice.primary;
-	const articles = await getArticles();
+	const articles = await getArticles(await getPreviewRef());
 
 	const pinnedIds = pins.map((pin) => (isFilled.contentRelationship(pin.article) ? pin.article.id : null));
 	const pinned = pinnedIds.flatMap((id) => articles.filter((article) => article.id === id));

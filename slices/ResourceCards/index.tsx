@@ -1,5 +1,6 @@
 import { FC } from "react";
 import { Content, isFilled } from "@prismicio/client";
+import { getPreviewRef } from "@prismicio/next";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { getResources } from "@/lib/get-page";
 import { ResourceCard } from "@/components/ResourceCard";
@@ -14,7 +15,7 @@ export type ResourceCardsProps = SliceComponentProps<Content.ResourceCardsSlice>
  */
 const ResourceCards: FC<ResourceCardsProps> = async ({ slice }) => {
 	const { heading, resources } = slice.primary;
-	const all = await getResources();
+	const all = await getResources(await getPreviewRef());
 	const chosen = resources.flatMap((item) =>
 		isFilled.contentRelationship(item.resource) ? all.filter((r) => r.id === (item.resource as { id: string }).id) : [],
 	);

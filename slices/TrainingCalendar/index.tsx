@@ -1,5 +1,6 @@
 import { FC } from "react";
 import { Content, isFilled } from "@prismicio/client";
+import { getPreviewRef } from "@prismicio/next";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { getCourses } from "@/lib/get-page";
 import { upcomingSessions } from "@/lib/sessions";
@@ -14,7 +15,7 @@ export type TrainingCalendarProps = SliceComponentProps<Content.TrainingCalendar
  */
 const TrainingCalendar: FC<TrainingCalendarProps> = async ({ slice }) => {
 	const { heading, course, limit } = slice.primary;
-	const courses = await getCourses();
+	const courses = await getCourses(await getPreviewRef());
 	const chosen = isFilled.contentRelationship(course) ? courses.filter((c) => c.id === course.id) : courses;
 	const sessions = (await upcomingSessions(chosen)).slice(0, limit && limit > 0 ? limit : 6);
 

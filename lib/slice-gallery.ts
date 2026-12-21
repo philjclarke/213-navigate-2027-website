@@ -38,6 +38,8 @@ export const sliceInfo: Record<string, { name: string; purpose: string }> = {
 	figure: { name: "Figure", purpose: "One image in a set shape, with a caption." },
 	insight_feed: { name: "Insight feed", purpose: "The latest Insights articles, optionally in one topic, with pinned articles first." },
 	resource_cards: { name: "Resource cards", purpose: "Chosen guides and other resources, each with its format and download." },
+	training_calendar: { name: "Training calendar", purpose: "Upcoming Academy sessions, for every course or one, with places and booking." },
+	team_grid: { name: "Team grid", purpose: "Chosen people with portrait, role and contact link." },
 	faq_list: { name: "FAQ list", purpose: "Questions and answers that open in place." },
 	related_links: { name: "Related links", purpose: "Where to go next. The grid fits the number of links." },
 	named_contact: { name: "Named contact", purpose: "A named person to talk to, with an action." },

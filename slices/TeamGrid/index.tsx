@@ -1,5 +1,6 @@
 import { FC } from "react";
 import { Content, isFilled } from "@prismicio/client";
+import { getPreviewRef } from "@prismicio/next";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { getPeople } from "@/lib/get-page";
 import { PersonCard } from "@/components/PersonCard";
@@ -13,7 +14,7 @@ export type TeamGridProps = SliceComponentProps<Content.TeamGridSlice>;
  */
 const TeamGrid: FC<TeamGridProps> = async ({ slice }) => {
 	const { heading, people } = slice.primary;
-	const all = await getPeople();
+	const all = await getPeople(await getPreviewRef());
 	const chosen = people.flatMap((item) =>
 		isFilled.contentRelationship(item.person) ? all.filter((p) => p.id === (item.person as { id: string }).id) : [],
 	);
