@@ -64,13 +64,13 @@ export function Photo({ field, ratio = "landscape", brief, priority = false, siz
 		<div
 			className={`${frame} flex flex-col justify-between border border-dashed border-ink/25 bg-[repeating-linear-gradient(135deg,transparent_0_11px,rgb(16_28_50/0.035)_11px_12px)] p-4 md:p-5`}
 		>
-			<p className="text-sm leading-[1.3125rem] font-semibold text-ink/70">{label[ratio]}</p>
+			<div className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm leading-[1.3125rem]">
+				<p className="font-semibold text-ink/70">{label[ratio]}</p>
+				<p aria-hidden className="text-ink/50 tabular-nums">{imgixRatio[ratio]}</p>
+			</div>
 			{brief && (
 				<p className="max-w-[44ch] text-sm leading-[1.3125rem] text-ink/70">{brief}</p>
 			)}
-			<p aria-hidden className="absolute top-4 right-4 text-sm leading-[1.3125rem] text-ink/50 tabular-nums md:top-5 md:right-5">
-				{imgixRatio[ratio]}
-			</p>
 		</div>
 	);
 }

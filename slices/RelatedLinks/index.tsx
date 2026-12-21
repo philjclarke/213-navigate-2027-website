@@ -18,7 +18,7 @@ const RelatedLinks: FC<RelatedLinksProps> = ({ slice }) => {
 			<div className="prose-navigate">
 				<PrismicRichText field={heading} />
 			</div>
-			<ul className="mt-6 grid gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
+			<ul className={`mt-6 grid gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 ${columns(links.filter((item) => isFilled.link(item.link)).length)}`}>
 				{links.map(
 					(item, index) =>
 						isFilled.link(item.link) && (
@@ -43,5 +43,14 @@ const RelatedLinks: FC<RelatedLinksProps> = ({ slice }) => {
 		</section>
 	);
 };
+
+/** Fill every row: three links sit in three columns, four in four. */
+function columns(count: number) {
+	if (count <= 1) return "";
+	if (count === 2) return "sm:grid-cols-2";
+	if (count === 4) return "sm:grid-cols-2 lg:grid-cols-4";
+	if (count % 3 === 0) return "sm:grid-cols-3";
+	return "sm:grid-cols-2 lg:grid-cols-4";
+}
 
 export default RelatedLinks;

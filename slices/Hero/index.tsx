@@ -14,12 +14,20 @@ export type HeroProps = SliceComponentProps<Content.HeroSlice>;
 const Hero: FC<HeroProps> = ({ slice }) => {
 	const { eyebrow, heading, text, primary_action, secondary_action } =
 		slice.primary;
+	// A heading on its own (a text page) sits closer to the text that follows.
+	const headingOnly =
+		slice.variation === "default" &&
+		!isFilled.richText(text) &&
+		!isFilled.link(primary_action) &&
+		!isFilled.link(secondary_action);
 
 	return (
 		<section
 			data-slice-type={slice.slice_type}
 			data-slice-variation={slice.variation}
-			className="mx-auto max-w-7xl px-5 py-16 md:px-6 md:py-28"
+			className={`mx-auto max-w-7xl px-5 pt-16 md:px-6 md:pt-28 ${
+				headingOnly ? "pb-4 md:pb-8" : "pb-16 md:pb-28"
+			}`}
 		>
 			{isFilled.keyText(eyebrow) && (
 				<p className="mb-6 text-sm leading-[1.3125rem] font-medium">{eyebrow}</p>

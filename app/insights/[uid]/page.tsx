@@ -50,7 +50,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[uid]
 
 			{(isFilled.image(data.image) || data.photo_brief) && (
 				<div className="mx-auto max-w-7xl px-5 md:px-6">
-					<Photo field={data.image} brief={data.photo_brief} priority />
+					<Photo field={data.image} brief={data.photo_brief} priority sizes="(min-width: 1024px) 896px, 100vw" className="max-w-4xl" />
 				</div>
 			)}
 
