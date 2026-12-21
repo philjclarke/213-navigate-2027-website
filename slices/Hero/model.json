@@ -7,7 +7,7 @@
       "description": "Default",
       "docURL": "",
       "id": "default",
-      "imageUrl": "https://images.prismic.io/navigate-2027/shared-slices/hero/default/1e50966f3374b2f992c822dc3ba9eb7cedb86725.png?auto=compress%2Cformat",
+      "imageUrl": "https://images.prismic.io/navigate-2027/shared-slices/hero/default/9ff81872721b7645216ac305801afae2ec41411d.png?auto=compress%2Cformat",
       "name": "Default",
       "primary": {
         "eyebrow": {
@@ -117,7 +117,7 @@
       "description": "Heading and actions beside a large photograph, for audience hubs.",
       "docURL": "",
       "id": "photo",
-      "imageUrl": "",
+      "imageUrl": "https://images.prismic.io/navigate-2027/shared-slices/hero/photo/d281feddaa4501ca5b6684d07fda4407efe30fc7.png?auto=compress%2Cformat",
       "name": "Photo",
       "primary": {
         "eyebrow": {
@@ -159,8 +159,8 @@
         "image": {
           "config": {
             "constraint": {
-              "width": 1800,
-              "height": 1200
+              "height": 1200,
+              "width": 1800
             },
             "label": "Photo",
             "thumbnails": []
