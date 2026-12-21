@@ -37,10 +37,10 @@ const ProofStrip: FC<ProofStripProps> = ({ slice, context }) => {
 						<div key={index} className="flex flex-col">
 							<dt className="order-2 mt-1 text-ink/80">
 								{item.label}
-								{item.period && <span className="block text-sm leading-[1.3125rem] text-ink/60">{item.period}</span>}
+								{item.period && <span className="block text-sm leading-[1.3125rem] text-ink/70">{item.period}</span>}
 							</dt>
 							<dd className="order-1 font-display text-4xl font-semibold tracking-tight md:text-5xl">{item.value}</dd>
-							<dd className="order-3 mt-2 text-sm leading-[1.3125rem] text-ink/60">
+							<dd className="order-3 mt-2 text-sm leading-[1.3125rem] text-ink/70">
 								{approved(item) ? (
 									<>
 										<PrismicNextLink field={item.source} className="underline decoration-1 underline-offset-4 hover:decoration-2">

@@ -385,7 +385,7 @@ function Swatches({ title, colours }: { title: string; colours: Colour[] }) {
 											}`}
 								</p>
 								{c.token && (
-									<p className="text-sm text-ink/60">
+									<p className="text-sm text-ink/70">
 										<code>--color-{c.token}</code>
 									</p>
 								)}
@@ -401,7 +401,7 @@ function Swatches({ title, colours }: { title: string; colours: Colour[] }) {
 function TypeRow({ spec, children }: { spec: string; children: ReactNode }) {
 	return (
 		<div className="grid gap-3 py-6 md:grid-cols-12 md:gap-6">
-			<p className="text-sm leading-[1.3125rem] text-ink/60 md:col-span-3 md:pt-2">{spec}</p>
+			<p className="text-sm leading-[1.3125rem] text-ink/70 md:col-span-3 md:pt-2">{spec}</p>
 			<div className="md:col-span-9">{children}</div>
 		</div>
 	);

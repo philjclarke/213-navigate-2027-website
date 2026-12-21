@@ -9,6 +9,8 @@ npm install
 npm run dev
 ```
 
+Before committing, run `npm run lint`, `npx tsc --noEmit` and `npm run build`. `npm run test:e2e` builds the site and runs the Playwright checks in `e2e/`: no sideways scrolling at 320, 375, 768 and 1440px, one H1, no console errors, WCAG 2.1 AA (axe), keyboard navigation, and a report of internal links to pages that don't exist yet. GitHub Actions runs all of these on every pull request. Working rules for Claude Code are in `CLAUDE.md`.
+
 The dev server runs on [http://localhost:3003](http://localhost:3003), the port the Prismic preview and slice simulator are configured for. Ports 3000–3002 are used by other local projects, including the Ignite Talent site on 3002.
 
 ## Services
