@@ -29,3 +29,10 @@ for (const path of ["/", "/contact", "/health-check"]) {
 		await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toHaveCount(0);
 	});
 }
+
+test("a shared page takes the visitor's audience colour for its actions", async ({ page }) => {
+	await page.goto("/placements?audience=colleges");
+	await expect(page.locator("main [data-audience=colleges]").first()).toBeAttached();
+	await page.goto("/placements");
+	await expect(page.locator("main [data-audience]")).toHaveCount(0);
+});
