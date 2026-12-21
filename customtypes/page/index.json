@@ -9,6 +9,44 @@
         },
         "type": "UID"
       },
+      "nav_label": {
+        "type": "Text",
+        "config": {
+          "label": "Navigation label",
+          "placeholder": "Short name for breadcrumbs and links, e.g. Industry placements"
+        }
+      },
+      "hub": {
+        "type": "Link",
+        "config": {
+          "label": "Audience hub",
+          "select": "document",
+          "customtypes": [
+            {
+              "id": "hub",
+              "fields": [
+                "audience",
+                "audience_name"
+              ]
+            }
+          ]
+        }
+      },
+      "parent": {
+        "type": "Link",
+        "config": {
+          "label": "Parent page",
+          "select": "document",
+          "customtypes": [
+            {
+              "id": "page",
+              "fields": [
+                "nav_label"
+              ]
+            }
+          ]
+        }
+      },
       "slices": {
         "config": {
           "choices": {

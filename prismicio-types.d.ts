@@ -391,6 +391,39 @@ type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | AudienceChoiceSlice |
  */
 interface PageDocumentData {
 	/**
+	 * Navigation label field in *Page*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Short name for breadcrumbs and links, e.g. Industry placements
+	 * - **API ID Path**: page.nav_label
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	nav_label: prismic.KeyTextField;
+	
+	/**
+	 * Audience hub field in *Page*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page.hub
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	hub: ContentRelationshipFieldWithData<[{"id":"hub","fields":["audience","audience_name"]}]>;
+	
+	/**
+	 * Parent page field in *Page*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page.parent
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	parent: ContentRelationshipFieldWithData<[{"id":"page","fields":["nav_label"]}]>;
+	
+	/**
 	 * Slice Zone field in *Page*
 	 *
 	 * - **Field Type**: Slice Zone

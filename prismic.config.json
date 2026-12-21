@@ -16,7 +16,11 @@
     },
     {
       "type": "page",
-      "path": "/:uid"
+      "path": "/:hub?/:parent?/:uid",
+      "resolvers": {
+        "hub": "hub",
+        "parent": "parent"
+      }
     }
   ]
 }
