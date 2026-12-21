@@ -265,7 +265,7 @@ interface ArticleDocumentData {
  */
 export type ArticleDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ArticleDocumentData>, "article", Lang>;
 
-type CampaignDocumentDataSlicesSlice = TextSlice | SampleTaskSlice | OutcomesSlice | StepsSlice | ProofStripSlice | FigureSlice | FaqListSlice | RelatedLinksSlice | InsightFeedSlice | NamedContactSlice | CallToActionSlice | ResourceCardsSlice
+type CampaignDocumentDataSlicesSlice = TextSlice | SampleTaskSlice | OutcomesSlice | StepsSlice | ProofStripSlice | FigureSlice | FaqListSlice | RelatedLinksSlice | InsightFeedSlice | NamedContactSlice | CallToActionSlice | ResourceCardsSlice | TrainingCalendarSlice
 
 /**
  * Content for Campaign documents
@@ -435,7 +435,213 @@ interface CampaignDocumentData {
  */
 export type CampaignDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CampaignDocumentData>, "campaign", Lang>;
 
-type HubDocumentDataSlicesSlice = HeroSlice | TextSlice | SampleTaskSlice | RelatedLinksSlice | FaqListSlice | OutcomesSlice | ProofStripSlice | NamedContactSlice | StepsSlice | CallToActionSlice | FigureSlice | InsightFeedSlice | ResourceCardsSlice
+/**
+ * Item in *Course → Live sessions (past sessions hide themselves)*
+ */
+export interface CourseDocumentDataSessionsItem {
+	/**
+	 * Starts field in *Course → Live sessions (past sessions hide themselves)*
+	 *
+	 * - **Field Type**: Timestamp
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: course.sessions[].start
+	 * - **Documentation**: https://prismic.io/docs/fields/timestamp
+	 */
+	start: prismic.TimestampField;
+	
+	/**
+	 * Time zone field in *Course → Live sessions (past sessions hide themselves)*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: Europe/London
+	 * - **API ID Path**: course.sessions[].time_zone
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	time_zone: prismic.SelectField<"Europe/London" | "Europe/Dublin" | "Asia/Dubai" | "Asia/Singapore" | "America/New_York", "filled">;
+	
+	/**
+	 * Places field in *Course → Live sessions (past sessions hide themselves)*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: Places available
+	 * - **API ID Path**: course.sessions[].capacity
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	capacity: prismic.SelectField<"Places available" | "Few places left" | "Full", "filled">;
+	
+	/**
+	 * Booking link (hidden when full) field in *Course → Live sessions (past sessions hide themselves)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: course.sessions[].booking
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	booking: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Content for Course documents
+ */
+interface CourseDocumentData {
+	/**
+	 * Course name field in *Course*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: course.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Duration (minutes) field in *Course*
+	 *
+	 * - **Field Type**: Number
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: course.duration
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/number
+	 */
+	duration: prismic.NumberField;
+	
+	/**
+	 * Summary (one sentence, shown on the Academy page) field in *Course*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: course.summary
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	summary: prismic.RichTextField;
+	
+	/**
+	 * More about the course (optional) field in *Course*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: course.description
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+	
+	/**
+	 * Order on the Academy page (lowest first) field in *Course*
+	 *
+	 * - **Field Type**: Number
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: course.position
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/number
+	 */
+	position: prismic.NumberField;
+	
+	/**
+	 * Who can join field in *Course*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: Open to everyone
+	 * - **API ID Path**: course.access_level
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	access_level: prismic.SelectField<"Open to everyone" | "Navigate customers", "filled">;
+	
+	/**
+	 * Live sessions (past sessions hide themselves) field in *Course*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: course.sessions[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	sessions: prismic.GroupField<Simplify<CourseDocumentDataSessionsItem>>;
+	
+	/**
+	 * Recording field in *Course*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: course.recording
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	recording: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * The recording has captions field in *Course*
+	 *
+	 * - **Field Type**: Boolean
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: false
+	 * - **API ID Path**: course.recording_captions
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 */
+	recording_captions: prismic.BooleanField;
+	
+	/**
+	 * Transcript field in *Course*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: course.transcript
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	transcript: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;/**
+	 * Meta Title field in *Course*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: course.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Course*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: course.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Course*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: course.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Course document from Prismic
+ *
+ * - **API ID**: `course`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type CourseDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CourseDocumentData>, "course", Lang>;
+
+type HubDocumentDataSlicesSlice = HeroSlice | TextSlice | SampleTaskSlice | RelatedLinksSlice | FaqListSlice | OutcomesSlice | ProofStripSlice | NamedContactSlice | StepsSlice | CallToActionSlice | FigureSlice | InsightFeedSlice | ResourceCardsSlice | TrainingCalendarSlice | TeamGridSlice
 
 /**
  * Item in *Hub → Local menu*
@@ -554,7 +760,7 @@ interface HubDocumentData {
  */
 export type HubDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<HubDocumentData>, "hub", Lang>;
 
-type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | AudienceChoiceSlice | RelatedLinksSlice | FaqListSlice | OutcomesSlice | ProofStripSlice | NamedContactSlice | StepsSlice | CallToActionSlice | FigureSlice | SampleTaskSlice | InsightFeedSlice | ResourceCardsSlice
+type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | AudienceChoiceSlice | RelatedLinksSlice | FaqListSlice | OutcomesSlice | ProofStripSlice | NamedContactSlice | StepsSlice | CallToActionSlice | FigureSlice | SampleTaskSlice | InsightFeedSlice | ResourceCardsSlice | TrainingCalendarSlice | TeamGridSlice
 
 /**
  * Content for Page documents
@@ -694,6 +900,17 @@ interface PersonDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	bio: prismic.RichTextField;
+	
+	/**
+	 * Contact link (email, booking page or profile) field in *Person*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: person.contact
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	contact: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
 
 /**
@@ -1017,7 +1234,7 @@ interface SiteSettingsDocumentData {
  */
 export type SiteSettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SiteSettingsDocumentData>, "site_settings", Lang>;
 
-export type AllDocumentTypes = ArticleDocument | CampaignDocument | HubDocument | PageDocument | PersonDocument | ResourceDocument | SiteSettingsDocument;
+export type AllDocumentTypes = ArticleDocument | CampaignDocument | CourseDocument | HubDocument | PageDocument | PersonDocument | ResourceDocument | SiteSettingsDocument;
 
 /**
  * Item in *AudienceChoice → Default → Primary → Routes*
@@ -2099,6 +2316,69 @@ type StepsSliceVariation = StepsSliceDefault
 export type StepsSlice = prismic.SharedSlice<"steps", StepsSliceVariation>;
 
 /**
+ * Item in *Team grid → Default → Primary → People*
+ */
+export interface TeamGridSliceDefaultPrimaryPeopleItem {
+	/**
+	 * Person field in *Team grid → Default → Primary → People*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: team_grid.default.primary.people[].person
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	person: prismic.ContentRelationshipField<"person">;
+}
+
+/**
+ * Primary content in *Team grid → Default → Primary*
+ */
+export interface TeamGridSliceDefaultPrimary {
+	/**
+	 * Heading field in *Team grid → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: team_grid.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * People field in *Team grid → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: team_grid.default.primary.people[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	people: prismic.GroupField<Simplify<TeamGridSliceDefaultPrimaryPeopleItem>>;
+}
+
+/**
+ * Default variation for Team grid Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Chosen people with role, portrait and contact link
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TeamGridSliceDefault = prismic.SharedSliceVariation<"default", Simplify<TeamGridSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Team grid*
+ */
+type TeamGridSliceVariation = TeamGridSliceDefault
+
+/**
+ * Team grid Shared Slice
+ *
+ * - **API ID**: `team_grid`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TeamGridSlice = prismic.SharedSlice<"team_grid", TeamGridSliceVariation>;
+
+/**
  * Primary content in *Text → Default → Primary*
  */
 export interface TextSliceDefaultPrimary {
@@ -2136,6 +2416,64 @@ type TextSliceVariation = TextSliceDefault
  */
 export type TextSlice = prismic.SharedSlice<"text", TextSliceVariation>;
 
+/**
+ * Primary content in *Training calendar → Default → Primary*
+ */
+export interface TrainingCalendarSliceDefaultPrimary {
+	/**
+	 * Heading field in *Training calendar → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: training_calendar.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Only this course (leave empty for all) field in *Training calendar → Default → Primary*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: training_calendar.default.primary.course
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	course: prismic.ContentRelationshipField<"course">;
+	
+	/**
+	 * Number of sessions field in *Training calendar → Default → Primary*
+	 *
+	 * - **Field Type**: Number
+	 * - **Placeholder**: 6
+	 * - **API ID Path**: training_calendar.default.primary.limit
+	 * - **Documentation**: https://prismic.io/docs/fields/number
+	 */
+	limit: prismic.NumberField;
+}
+
+/**
+ * Default variation for Training calendar Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Upcoming Academy sessions, for every course or one
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TrainingCalendarSliceDefault = prismic.SharedSliceVariation<"default", Simplify<TrainingCalendarSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Training calendar*
+ */
+type TrainingCalendarSliceVariation = TrainingCalendarSliceDefault
+
+/**
+ * Training calendar Shared Slice
+ *
+ * - **API ID**: `training_calendar`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TrainingCalendarSlice = prismic.SharedSlice<"training_calendar", TrainingCalendarSliceVariation>;
+
 declare module "@prismicio/client" {
 	interface CreateClient {
 		(repositoryNameOrEndpoint: string, options?: prismic.ClientConfig): prismic.Client<AllDocumentTypes>;
@@ -2158,6 +2496,9 @@ declare module "@prismicio/client" {
 			CampaignDocument,
 			CampaignDocumentData,
 			CampaignDocumentDataSlicesSlice,
+			CourseDocument,
+			CourseDocumentData,
+			CourseDocumentDataSessionsItem,
 			HubDocument,
 			HubDocumentData,
 			HubDocumentDataSlicesSlice,
@@ -2238,10 +2579,19 @@ declare module "@prismicio/client" {
 			StepsSliceDefaultPrimary,
 			StepsSliceVariation,
 			StepsSliceDefault,
+			TeamGridSlice,
+			TeamGridSliceDefaultPrimaryPeopleItem,
+			TeamGridSliceDefaultPrimary,
+			TeamGridSliceVariation,
+			TeamGridSliceDefault,
 			TextSlice,
 			TextSliceDefaultPrimary,
 			TextSliceVariation,
-			TextSliceDefault
+			TextSliceDefault,
+			TrainingCalendarSlice,
+			TrainingCalendarSliceDefaultPrimary,
+			TrainingCalendarSliceVariation,
+			TrainingCalendarSliceDefault
 		}
 	}
 }

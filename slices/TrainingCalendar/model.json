@@ -1,0 +1,41 @@
+{
+  "id": "training_calendar",
+  "name": "Training calendar",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Upcoming Academy sessions, for every course or one",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          }
+        },
+        "course": {
+          "type": "Link",
+          "config": {
+            "label": "Only this course (leave empty for all)",
+            "select": "document",
+            "customtypes": [
+              "course"
+            ]
+          }
+        },
+        "limit": {
+          "type": "Number",
+          "config": {
+            "label": "Number of sessions",
+            "placeholder": "6"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "team_grid",
+  "name": "Team grid",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Chosen people with role, portrait and contact link",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          }
+        },
+        "people": {
+          "type": "Group",
+          "config": {
+            "label": "People",
+            "fields": {
+              "person": {
+                "type": "Link",
+                "config": {
+                  "label": "Person",
+                  "select": "document",
+                  "customtypes": [
+                    "person"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
