@@ -91,6 +91,12 @@
             },
             "resource_cards": {
               "type": "SharedSlice"
+            },
+            "training_calendar": {
+              "type": "SharedSlice"
+            },
+            "team_grid": {
+              "type": "SharedSlice"
             }
           }
         },

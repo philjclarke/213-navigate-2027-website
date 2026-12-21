@@ -1,0 +1,157 @@
+{
+  "format": "page",
+  "id": "course",
+  "label": "Course",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "UID"
+        }
+      },
+      "title": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Course name",
+          "single": "heading1"
+        }
+      },
+      "duration": {
+        "type": "Number",
+        "config": {
+          "label": "Duration (minutes)",
+          "min": 5
+        }
+      },
+      "summary": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Summary (one sentence, shown on the Academy page)",
+          "multi": "paragraph,strong,em"
+        }
+      },
+      "description": {
+        "type": "StructuredText",
+        "config": {
+          "label": "More about the course (optional)",
+          "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item"
+        }
+      },
+      "position": {
+        "type": "Number",
+        "config": {
+          "label": "Order on the Academy page (lowest first)"
+        }
+      },
+      "access_level": {
+        "type": "Select",
+        "config": {
+          "label": "Who can join",
+          "default_value": "Open to everyone",
+          "options": [
+            "Open to everyone",
+            "Navigate customers"
+          ]
+        }
+      },
+      "sessions": {
+        "type": "Group",
+        "config": {
+          "label": "Live sessions (past sessions hide themselves)",
+          "fields": {
+            "start": {
+              "type": "Timestamp",
+              "config": {
+                "label": "Starts"
+              }
+            },
+            "time_zone": {
+              "type": "Select",
+              "config": {
+                "label": "Time zone",
+                "default_value": "Europe/London",
+                "options": [
+                  "Europe/London",
+                  "Europe/Dublin",
+                  "Asia/Dubai",
+                  "Asia/Singapore",
+                  "America/New_York"
+                ]
+              }
+            },
+            "capacity": {
+              "type": "Select",
+              "config": {
+                "label": "Places",
+                "default_value": "Places available",
+                "options": [
+                  "Places available",
+                  "Few places left",
+                  "Full"
+                ]
+              }
+            },
+            "booking": {
+              "type": "Link",
+              "config": {
+                "label": "Booking link (hidden when full)",
+                "allowTargetBlank": true
+              }
+            }
+          }
+        }
+      },
+      "recording": {
+        "type": "Link",
+        "config": {
+          "label": "Recording",
+          "allowTargetBlank": true
+        }
+      },
+      "recording_captions": {
+        "type": "Boolean",
+        "config": {
+          "label": "The recording has captions",
+          "default_value": false
+        }
+      },
+      "transcript": {
+        "type": "Link",
+        "config": {
+          "label": "Transcript",
+          "allowTargetBlank": true
+        }
+      }
+    },
+    "SEO & Metadata": {
+      "meta_title": {
+        "config": {
+          "label": "Meta Title",
+          "placeholder": "A title of the page used for social media and search engines"
+        },
+        "type": "Text"
+      },
+      "meta_description": {
+        "config": {
+          "label": "Meta Description",
+          "placeholder": "A brief summary of the page"
+        },
+        "type": "Text"
+      },
+      "meta_image": {
+        "config": {
+          "constraint": {
+            "height": 1260,
+            "width": 2400
+          },
+          "label": "Meta Image",
+          "thumbnails": []
+        },
+        "type": "Image"
+      }
+    }
+  }
+}

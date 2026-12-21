@@ -38,6 +38,14 @@
           "multi": "paragraph,strong,em,hyperlink"
         },
         "type": "StructuredText"
+      },
+      "contact": {
+        "type": "Link",
+        "config": {
+          "label": "Contact link (email, booking page or profile)",
+          "allowText": true,
+          "allowTargetBlank": true
+        }
       }
     }
   },

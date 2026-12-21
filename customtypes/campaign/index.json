@@ -133,6 +133,9 @@
             },
             "resource_cards": {
               "type": "SharedSlice"
+            },
+            "training_calendar": {
+              "type": "SharedSlice"
             }
           }
         },

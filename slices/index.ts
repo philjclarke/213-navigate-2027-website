@@ -13,7 +13,9 @@ import RelatedLinks from "./RelatedLinks";
 import ResourceCards from "./ResourceCards";
 import SampleTask from "./SampleTask";
 import Steps from "./Steps";
+import TeamGrid from "./TeamGrid";
 import Text from "./Text";
+import TrainingCalendar from "./TrainingCalendar";
 
 export const components = {
 	audience_choice: AudienceChoice,
@@ -29,5 +31,7 @@ export const components = {
 	resource_cards: ResourceCards,
 	sample_task: SampleTask,
 	steps: Steps,
-	text: Text
+	team_grid: TeamGrid,
+	text: Text,
+	training_calendar: TrainingCalendar
 };

@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { NotFoundError, ParsingError } from "@prismicio/client";
+import { NotFoundError, ParsingError, asText } from "@prismicio/client";
 import { cacheTagPrismicPages } from "@prismicio/next";
 import { createClient, PRISMIC_CACHE_TAG } from "@/prismicio";
 
@@ -86,6 +86,55 @@ export async function getResources(ref?: string) {
 		});
 	} catch (error) {
 		// No resource published yet reads as "unexpected field".
+		if (isMissing(error)) return [];
+		throw error;
+	}
+}
+
+/** As getPage, for Academy courses. */
+export async function getCourse(uid: string, ref?: string) {
+	"use cache";
+	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
+
+	try {
+		const course = await createClient().getByUID("course", uid, { ref });
+		cacheTagPrismicPages([course]);
+		return course;
+	} catch (error) {
+		if (isMissing(error)) return null;
+		throw error;
+	}
+}
+
+/** Every published course, in the editors' order, then by name. */
+export async function getCourses(ref?: string) {
+	"use cache";
+	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
+
+	try {
+		const courses = await createClient().getAllByType("course", { ref });
+		return courses.sort(
+			(a, b) =>
+				(a.data.position ?? Infinity) - (b.data.position ?? Infinity) ||
+				asText(a.data.title).localeCompare(asText(b.data.title)),
+		);
+	} catch (error) {
+		if (isMissing(error)) return [];
+		throw error;
+	}
+}
+
+/** Every published person, for team grids. */
+export async function getPeople(ref?: string) {
+	"use cache";
+	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
+
+	try {
+		return await createClient().getAllByType("person", { ref });
+	} catch (error) {
 		if (isMissing(error)) return [];
 		throw error;
 	}
