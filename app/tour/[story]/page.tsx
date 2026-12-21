@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TOURS, tourBySlug } from "@/lib/tours";
 import { TourPlayer } from "@/components/tours/TourPlayer";
+import { getSiteNav } from "@/lib/get-site-nav";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 /*
  * /tour/{story}: the brief's five interactive stories, with fictional
@@ -25,9 +27,16 @@ export async function generateMetadata({ params }: PageProps<"/tour/[story]">): 
 export default async function TourPage({ params }: PageProps<"/tour/[story]">) {
 	const tour = tourBySlug((await params).story);
 	if (!tour) notFound();
+	const hub = (await getSiteNav()).audiences.find((a) => a.audience === tour.audience);
 
 	return (
-		<div data-audience={tour.audience} className="mx-auto max-w-7xl px-5 pt-16 pb-20 md:px-6 md:pt-24">
+		<div data-audience={tour.audience} className="mx-auto max-w-7xl px-5 pt-6 pb-20 md:px-6">
+			<Breadcrumbs
+				trail={hub ? [{ href: hub.hubHref, label: hub.name }] : []}
+				current={`${tour.name} tour`}
+				contained={false}
+				className="mb-10 md:mb-16"
+			/>
 			<p className="font-semibold text-accent">Concept · Illustrative data</p>
 			<h1 className="mt-3 max-w-4xl type-title">
 				{tour.name} tour

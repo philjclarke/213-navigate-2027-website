@@ -7,6 +7,7 @@ import { getArticles } from "@/lib/get-page";
 import { CATEGORIES, NATIONS, filterArticles, fromSlug, toSlug, type Category, type Nation } from "@/lib/articles";
 import { ArticleCard } from "@/components/ArticleCard";
 import { buttonPrimary, buttonSecondary } from "@/components/styles";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 /*
  * The Insights listing. Copy is from the brief's /insights section. Filters
@@ -32,7 +33,8 @@ export default async function InsightsPage({ searchParams }: PageProps<"/insight
 
 	return (
 		<>
-			<header className="mx-auto max-w-7xl px-5 pt-16 pb-10 md:px-6 md:pt-28 md:pb-14">
+			<Breadcrumbs current="Insights" />
+			<header className="mx-auto max-w-7xl px-5 pt-12 pb-10 md:px-6 md:pt-20 md:pb-14">
 				<h1 className="max-w-4xl type-display">
 					What’s changing for young people?
 				</h1>
@@ -74,12 +76,13 @@ async function FilteredResults({
 
 function Results({ articles, category, nation }: { articles: ArticleDocument[]; category?: Category; nation?: Nation }) {
 	return (
-		<section aria-labelledby="results-title" className="mx-auto max-w-7xl px-5 pb-20 md:px-6">
+		<section aria-labelledby="results-title" className="bg-mist">
+			<div className="mx-auto max-w-7xl px-5 pt-8 pb-20 md:px-6 md:pt-10">
 			<h2 id="results-title" className="sr-only">
 				Articles
 			</h2>
 
-			<div className="grid gap-6 border-y border-ink/10 py-6 md:grid-cols-2">
+			<div className="grid gap-6 border-b border-ink/10 pb-8 md:grid-cols-2">
 				<Filter label="Topic" param="topic" options={CATEGORIES} current={category} other={nation && { nation: toSlug(nation) }} />
 				<Filter label="Nation" param="nation" options={NATIONS} current={nation} other={category && { topic: toSlug(category) }} />
 			</div>
@@ -90,7 +93,7 @@ function Results({ articles, category, nation }: { articles: ArticleDocument[]; 
 			</p>
 
 			{articles.length > 0 ? (
-				<ul className="mt-6 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+				<ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
 					{articles.map((article) => (
 						<li key={article.id}>
 							<ArticleCard article={article} />
@@ -106,6 +109,7 @@ function Results({ articles, category, nation }: { articles: ArticleDocument[]; 
 					.
 				</p>
 			)}
+			</div>
 		</section>
 	);
 }

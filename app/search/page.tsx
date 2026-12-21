@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { search } from "@/lib/search";
 import { buttonPrimary, textLink } from "@/components/styles";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 /*
  * /search?q=…: a plain GET form, so it works without JavaScript and the
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
 
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
 	return (
-		<div className="mx-auto max-w-7xl px-5 pt-16 pb-20 md:px-6 md:pt-24">
+		<div className="mx-auto max-w-7xl px-5 pt-6 pb-20 md:px-6">
+			<Breadcrumbs current="Search" contained={false} className="mb-12 md:mb-16" />
 			<h1 className="type-display">Search</h1>
 			<Suspense fallback={<SearchForm />}>
 				<Results searchParams={searchParams} />

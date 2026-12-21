@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { asText, isFilled } from "@prismicio/client";
 import { PrismicNextLink, getPreviewRef } from "@prismicio/next";
@@ -11,6 +10,7 @@ import { campaignState, type CampaignState } from "@/lib/campaign-dates";
 import type { SliceContext } from "@/lib/slice-context";
 import { buttonPrimary } from "@/components/styles";
 import { components } from "@/slices";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 /*
  * A campaign landing page, /campaigns/{slug}. The brief's order: a slim
@@ -42,22 +42,12 @@ export default async function CampaignPage({ params }: PageProps<"/campaigns/[ui
 		<div data-audience={hub?.data?.audience ?? undefined} data-campaign={data.campaign_key || campaign.uid}>
 			{ref && state !== "live" && <ScheduleNote campaign={campaign} state={state} />}
 
-			<header className="mx-auto max-w-7xl px-5 pt-6 pb-12 md:px-6 md:pb-16">
-				{hub?.url && (
-					<nav aria-label="Breadcrumb">
-						<ol className="text-sm leading-[1.3125rem] text-ink/70">
-							<li>
-								<Link
-									href={hub.url}
-									className="underline decoration-1 underline-offset-4 hover:text-ink hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-								>
-									{hub.data?.audience_name || hub.uid}
-								</Link>
-							</li>
-						</ol>
-					</nav>
-				)}
-				<div className="pt-10 md:pt-20">
+			<Breadcrumbs
+				trail={hub?.url ? [{ href: hub.url, label: hub.data?.audience_name || hub.uid || "" }] : []}
+				current={asText(data.title)}
+			/>
+			<header className="mx-auto max-w-7xl px-5 pt-10 pb-12 md:px-6 md:pt-16 md:pb-16">
+				<div>
 					{jurisdiction && (
 						<p className="text-sm leading-[1.3125rem] font-semibold text-accent">
 							<span className="sr-only">Applies in </span>

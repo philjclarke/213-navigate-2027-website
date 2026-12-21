@@ -2,6 +2,8 @@ import Link from "next/link";
 import { isFilled } from "@prismicio/client";
 import { PrismicText } from "@prismicio/react";
 import type { ResourceDocument } from "@/prismicio-types";
+import { ArrowMark } from "@/components/ArrowMark";
+import { card, cardLink, cardTitle } from "@/components/styles";
 
 /**
  * One resource in a list: format, title, summary, and the download's file
@@ -14,12 +16,12 @@ export function ResourceCard({ resource, headingLevel = "h2" }: { resource: Reso
 	const file = fileDetails(resource);
 
 	return (
-		<article className="group relative flex h-full flex-col rounded-lg border border-ink/15 bg-white p-6 transition-colors duration-200 hover:border-ink">
+		<article className={card}>
 			<p className="text-sm leading-[1.3125rem] font-semibold text-accent">{data.format}</p>
-			<Heading className="mt-2 text-xl leading-7 font-semibold text-balance">
+			<Heading className={`mt-2 ${cardTitle}`}>
 				<Link
 					href={resource.url ?? `/resources/${resource.uid}`}
-					className="after:absolute after:inset-0 after:rounded-lg group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ink"
+					className={cardLink}
 				>
 					<PrismicText field={data.title} />
 				</Link>
@@ -29,7 +31,10 @@ export function ResourceCard({ resource, headingLevel = "h2" }: { resource: Reso
 					<PrismicText field={data.summary} />
 				</p>
 			)}
-			{file && <p className="mt-auto pt-4 text-sm leading-[1.3125rem] text-ink/70">{file.label}</p>}
+			<p className="mt-auto flex items-center justify-between gap-4 pt-6 text-sm leading-[1.3125rem] text-ink/70">
+				{file?.label}
+				<ArrowMark className="h-3.5! text-accent" />
+			</p>
 		</article>
 	);
 }

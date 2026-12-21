@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { isFilled } from "@prismicio/client";
 import { SliceZone } from "@prismicio/react";
 import { getPreviewRef } from "@prismicio/next";
 import { createClient } from "@/prismicio";
 import { getPage } from "@/lib/get-page";
+import { getSiteNav } from "@/lib/get-site-nav";
+import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
+import { AudienceCrumb } from "@/components/AudienceCrumb";
 import { components } from "@/slices";
 import type { SliceContext } from "@/lib/slice-context";
 
@@ -14,7 +16,7 @@ import type { SliceContext } from "@/lib/slice-context";
  * page (/colleges/industry-placements, /compliance/dashboard). Its address
  * comes from the route resolver in prismic.config.json, so a page reached at
  * the wrong path redirects to its own. A hub parent sets the accent colour;
- * any parent gets a breadcrumb, so a shared page always shows the way back.
+ * every page gets a breadcrumb trail (components/Breadcrumbs.tsx).
  */
 export async function ContentPage({ path }: { path: string[] }) {
 	const uid = path[path.length - 1];
@@ -25,27 +27,18 @@ export async function ContentPage({ path }: { path: string[] }) {
 	if (page.url && page.url !== `/${path.join("/")}`) permanentRedirect(page.url);
 
 	const parent = parentOf(page);
+	// A page with no hub or parent is shared between audiences: its trail
+	// shows the audience the visitor came from, if any.
+	const shared = !isFilled.contentRelationship(page.data.hub) && !isFilled.contentRelationship(page.data.parent);
+	const nav = await getSiteNav(ref);
 
 	return (
 		<div data-audience={parent?.audience}>
-			{parent && (
-				<nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-5 pt-6 md:px-6">
-					<ol className="flex flex-wrap gap-x-2 text-sm leading-[1.3125rem] text-ink/70">
-						<li>
-							<Link
-								href={parent.href}
-								className="underline decoration-1 underline-offset-4 hover:text-ink hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-							>
-								{parent.label}
-							</Link>
-							<span aria-hidden="true" className="ml-2">
-								/
-							</span>
-						</li>
-						{page.data.nav_label && <li aria-current="page">{page.data.nav_label}</li>}
-					</ol>
-				</nav>
-			)}
+			<Breadcrumbs
+				trail={trailOf(page)}
+				current={labelOf(page)}
+				extra={shared && <AudienceCrumb hubs={nav.audiences.map(({ audience, name, hubHref }) => ({ audience, name, hubHref }))} />}
+			/>
 			<SliceZone
 				slices={page.data.slices}
 				components={components}
@@ -56,6 +49,25 @@ export async function ContentPage({ path }: { path: string[] }) {
 }
 
 type PageDocument = NonNullable<Awaited<ReturnType<typeof getPage>>>;
+
+/** The page's name in a trail: its menu label, else its SEO title without the site name. */
+function labelOf(page: PageDocument) {
+	const title = page.data.meta_title?.replace(/\s*[|–-]\s*Navigate\s*$/, "");
+	return page.data.nav_label || title || page.uid;
+}
+
+/** The levels above a page: its audience hub, then its parent page. */
+function trailOf(page: PageDocument): Crumb[] {
+	const { hub, parent } = page.data;
+	const trail: Crumb[] = [];
+	if (isFilled.contentRelationship(hub) && hub.url) {
+		trail.push({ href: hub.url, label: hub.data?.audience_name || hub.uid || "" });
+	}
+	if (isFilled.contentRelationship(parent) && parent.url) {
+		trail.push({ href: parent.url, label: parent.data?.nav_label || parent.uid || "" });
+	}
+	return trail;
+}
 
 /** The page one level up: a parent page if set, otherwise the audience hub. */
 function parentOf(page: PageDocument) {

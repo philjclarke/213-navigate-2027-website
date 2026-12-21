@@ -8,6 +8,7 @@ import { PrismicRichText, PrismicText } from "@prismicio/react";
 import { getPolicy } from "@/lib/get-page";
 import { dateHasPassed } from "@/lib/campaign-dates";
 import { textLink } from "@/components/styles";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 /*
  * A policy page (privacy, accessibility, cookies): the brief's policy
@@ -44,7 +45,8 @@ export async function PolicyPage({ uid, children }: { uid: string; children?: Re
 	].filter(Boolean);
 
 	return (
-		<article className="mx-auto max-w-7xl px-5 pt-16 pb-20 md:px-6 md:pt-24">
+		<article className="mx-auto max-w-7xl px-5 pt-6 pb-20 md:px-6">
+			<Breadcrumbs current={asText(data.title)} contained={false} className="mb-10 md:mb-16" />
 			<h1 className="max-w-4xl type-title">
 				<PrismicText field={data.title} />
 			</h1>

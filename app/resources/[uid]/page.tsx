@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asText, isFilled } from "@prismicio/client";
 import { getPreviewRef } from "@prismicio/next";
@@ -9,6 +8,7 @@ import { getArticles, getResource } from "@/lib/get-page";
 import { ArticleCard } from "@/components/ArticleCard";
 import { fileDetails } from "@/components/ResourceCard";
 import { buttonPrimary } from "@/components/styles";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 /*
  * A resource: the accessible HTML version on the page, with the download
@@ -43,20 +43,9 @@ export default async function ResourcePage({ params }: PageProps<"/resources/[ui
 
 	return (
 		<article data-audience={hub?.data?.audience ?? undefined} className="pb-16">
-			<header className="mx-auto max-w-7xl px-5 pt-6 pb-10 md:px-6 md:pb-14">
-				<nav aria-label="Breadcrumb" className="print:hidden">
-					<ol className="text-sm leading-[1.3125rem] text-ink/70">
-						<li>
-							<Link
-								href="/resources"
-								className="underline decoration-1 underline-offset-4 hover:text-ink hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-							>
-								Resources
-							</Link>
-						</li>
-					</ol>
-				</nav>
-				<p className="mt-10 text-sm leading-[1.3125rem] font-semibold text-accent md:mt-16">
+			<Breadcrumbs trail={[{ href: "/resources", label: "Resources" }]} current={asText(data.title)} />
+			<header className="mx-auto max-w-7xl px-5 pt-10 pb-10 md:px-6 md:pt-16 md:pb-14">
+				<p className="text-sm leading-[1.3125rem] font-semibold text-accent">
 					{[data.format, jurisdiction].filter(Boolean).join(" · ")}
 				</p>
 				<h1 className="mt-3 max-w-[24ch] type-title">

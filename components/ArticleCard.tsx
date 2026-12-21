@@ -3,6 +3,8 @@ import { isFilled } from "@prismicio/client";
 import { PrismicText } from "@prismicio/react";
 import type { ArticleDocument } from "@/prismicio-types";
 import { readingTime } from "@/lib/articles";
+import { ArrowMark } from "@/components/ArrowMark";
+import { card, cardLink, cardTitle } from "@/components/styles";
 
 const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
@@ -21,12 +23,12 @@ export function ArticleCard({ article, headingLevel = "h2" }: { article: Article
 	].filter(Boolean);
 
 	return (
-		<article className="group relative flex h-full flex-col border-t-2 border-ink/10 pt-5 transition-colors duration-200 hover:border-accent">
+		<article className={card}>
 			{meta && <p className="text-sm leading-[1.3125rem] font-semibold text-accent">{meta}</p>}
-			<Heading className="mt-2 text-xl leading-7 font-semibold text-balance">
+			<Heading className={`mt-2 ${cardTitle}`}>
 				<Link
 					href={article.url ?? `/insights/${article.uid}`}
-					className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ink"
+					className={cardLink}
 				>
 					<PrismicText field={data.title} />
 				</Link>
@@ -36,7 +38,10 @@ export function ArticleCard({ article, headingLevel = "h2" }: { article: Article
 					<PrismicText field={data.standfirst} />
 				</p>
 			)}
-			<p className="mt-auto pt-4 text-sm leading-[1.3125rem] text-ink/70">{details.join(" · ")}</p>
+			<p className="mt-auto flex items-center justify-between gap-4 pt-6 text-sm leading-[1.3125rem] text-ink/70">
+				{details.join(" · ")}
+				<ArrowMark className="h-3.5! text-accent" />
+			</p>
 		</article>
 	);
 }
