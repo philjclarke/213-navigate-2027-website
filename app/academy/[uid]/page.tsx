@@ -42,7 +42,7 @@ export default async function CoursePage({ params }: PageProps<"/academy/[uid]">
 					</ol>
 				</nav>
 				{details.length > 0 && <p className="mt-10 text-sm leading-[1.3125rem] font-semibold md:mt-16">{details.join(" · ")}</p>}
-				<h1 className="mt-3 max-w-[24ch] text-[2.5rem] leading-[1.1] font-bold tracking-tight text-balance md:text-6xl">
+				<h1 className="mt-3 max-w-[24ch] type-title">
 					<PrismicText field={data.title} />
 				</h1>
 				{isFilled.richText(data.summary) && (
@@ -59,7 +59,7 @@ export default async function CoursePage({ params }: PageProps<"/academy/[uid]">
 			)}
 
 			<section aria-labelledby="dates-title" className="mx-auto max-w-7xl px-5 md:px-6">
-				<h2 id="dates-title" className="mb-8 text-3xl font-semibold tracking-tight md:text-4xl">
+				<h2 id="dates-title" className="mb-8 type-heading">
 					Live dates
 				</h2>
 				<SessionList sessions={sessions} showCourse={false} />
@@ -67,7 +67,7 @@ export default async function CoursePage({ params }: PageProps<"/academy/[uid]">
 
 			{isFilled.link(data.recording) && (
 				<section aria-labelledby="recording-title" className="mx-auto mt-16 max-w-7xl px-5 md:px-6">
-					<h2 id="recording-title" className="text-3xl font-semibold tracking-tight md:text-4xl">
+					<h2 id="recording-title" className="type-heading">
 						Recording
 					</h2>
 					<div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">

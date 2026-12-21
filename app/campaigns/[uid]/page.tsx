@@ -64,7 +64,7 @@ export default async function CampaignPage({ params }: PageProps<"/campaigns/[ui
 							{jurisdiction}
 						</p>
 					)}
-					<h1 className="mt-3 max-w-4xl text-[2.5rem] leading-[1.08] font-bold tracking-tight text-balance md:text-6xl">
+					<h1 className="mt-3 max-w-4xl type-title">
 						<PrismicText field={data.title} />
 					</h1>
 					{isFilled.richText(data.problem) && (

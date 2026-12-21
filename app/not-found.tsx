@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <section className="mx-auto max-w-7xl px-5 py-20 md:px-6 md:py-28">
-      <h1 className="max-w-3xl text-[2.75rem] leading-[1.05] font-bold tracking-tight text-balance md:text-6xl">
+      <h1 className="max-w-3xl type-title">
         We can’t find that page
       </h1>
       <p className="mt-6 max-w-[65ch] text-ink/80">

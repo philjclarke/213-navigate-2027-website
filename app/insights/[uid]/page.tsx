@@ -37,7 +37,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[uid]
 				<p className="text-sm leading-[1.3125rem] text-ink/70">
 					{[data.category, data.jurisdiction].filter(Boolean).join(" · ")}
 				</p>
-				<h1 className="mt-4 max-w-[22ch] text-[2.5rem] leading-[1.1] font-semibold tracking-tight text-balance md:text-6xl">
+				<h1 className="mt-4 max-w-[22ch] type-title">
 					<PrismicText field={data.title} />
 				</h1>
 				{isFilled.richText(data.standfirst) && (

@@ -20,7 +20,7 @@ export default async function ResourcesPage() {
 
 	return (
 		<div className="mx-auto max-w-7xl px-5 pt-16 pb-20 md:px-6 md:pt-28">
-			<h1 className="text-[2.75rem] leading-[1.05] font-bold tracking-tight md:text-7xl">Resources</h1>
+			<h1 className="type-display">Resources</h1>
 			{resources.length > 0 ? (
 				<ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 					{resources.map((resource) => (

@@ -31,9 +31,7 @@ const Hero: FC<HeroProps> = ({ slice }) => {
 				<p className="mb-6 text-sm leading-[1.3125rem] font-medium">{eyebrow}</p>
 			)}
 			<h1
-				className={`max-w-[18ch] text-[2.75rem] leading-[1.05] font-semibold tracking-tight text-balance ${
-					photo ? "md:text-6xl xl:text-[4.25rem]" : "md:text-7xl lg:text-[5.25rem]"
-				}`}
+				className={`max-w-[18ch] ${photo ? "type-title xl:text-[4.25rem]" : "type-display"}`}
 			>
 				<PrismicText field={heading} />
 			</h1>

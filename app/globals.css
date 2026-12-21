@@ -72,6 +72,28 @@
   }
 }
 
+/*
+ * The type scale for headings (brief: H1 44–84px, H2 36–54px), so size
+ * and weight are set in one place. Lexend at medium weight: bold at these
+ * sizes crowds the counters.
+ *   type-display  landing pages: home, hubs, listings
+ *   type-title    long titles: articles, guides, courses, campaigns, forms
+ *   type-heading  section headings (h2)
+ *   type-subheading  (h3)
+ */
+@utility type-display {
+  @apply text-[2.75rem] leading-[1.05] font-medium tracking-tight text-balance md:text-7xl lg:text-[5.25rem];
+}
+@utility type-title {
+  @apply text-[2.5rem] leading-[1.08] font-medium tracking-tight text-balance md:text-6xl;
+}
+@utility type-heading {
+  @apply text-[2.25rem] leading-[1.1] font-medium tracking-tight text-balance md:text-5xl;
+}
+@utility type-subheading {
+  @apply text-2xl leading-tight font-semibold tracking-tight;
+}
+
 /* Menus open with a short fade and drop; reduced motion shows them at once. */
 @keyframes drop-in {
   from {
@@ -88,10 +110,10 @@
 
 @layer components {
   .prose-navigate h2 {
-    @apply text-4xl font-semibold tracking-tight text-balance md:text-5xl;
+    @apply type-heading;
   }
   .prose-navigate h3 {
-    @apply text-2xl font-semibold tracking-tight;
+    @apply type-subheading;
   }
   .prose-navigate a {
     @apply underline decoration-1 underline-offset-4;

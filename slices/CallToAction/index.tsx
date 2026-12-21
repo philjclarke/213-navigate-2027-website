@@ -13,7 +13,7 @@ const CallToAction: FC<CallToActionProps> = ({ slice }) => {
 	return (
 		<section data-slice-type={slice.slice_type} data-slice-variation={slice.variation} className={section}>
 			<div className="rounded-lg bg-ink px-6 py-12 text-white md:px-12 md:py-16">
-				<div className="max-w-[24ch] text-4xl font-semibold tracking-tight text-balance md:text-5xl [&_h2]:font-display">
+				<div className="max-w-[24ch] type-heading [&_h2]:font-display">
 					<PrismicRichText field={heading} />
 				</div>
 				{isFilled.richText(text) && (
