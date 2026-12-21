@@ -37,6 +37,7 @@ export const sliceInfo: Record<string, { name: string; purpose: string }> = {
 	text: { name: "Text", purpose: "Body copy: headings, paragraphs and lists." },
 	figure: { name: "Figure", purpose: "One image in a set shape, with a caption." },
 	insight_feed: { name: "Insight feed", purpose: "The latest Insights articles, optionally in one topic, with pinned articles first." },
+	resource_cards: { name: "Resource cards", purpose: "Chosen guides and other resources, each with its format and download." },
 	faq_list: { name: "FAQ list", purpose: "Questions and answers that open in place." },
 	related_links: { name: "Related links", purpose: "Where to go next. The grid fits the number of links." },
 	named_contact: { name: "Named contact", purpose: "A named person to talk to, with an action." },

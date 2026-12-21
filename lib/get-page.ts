@@ -57,6 +57,40 @@ export async function getCampaign(uid: string, ref?: string) {
 	}
 }
 
+/** As getPage, for resources (field guides and reports). */
+export async function getResource(uid: string, ref?: string) {
+	"use cache";
+	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
+
+	try {
+		const resource = await createClient().getByUID("resource", uid, { ref });
+		cacheTagPrismicPages([resource]);
+		return resource;
+	} catch (error) {
+		if (isMissing(error)) return null;
+		throw error;
+	}
+}
+
+/** Every published resource, in title order. */
+export async function getResources(ref?: string) {
+	"use cache";
+	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
+
+	try {
+		return await createClient().getAllByType("resource", {
+			ref,
+			orderings: [{ field: "my.resource.title" }],
+		});
+	} catch (error) {
+		// No resource published yet reads as "unexpected field".
+		if (isMissing(error)) return [];
+		throw error;
+	}
+}
+
 /** As getPage, for Insights articles, with the author's name, role and portrait. */
 export async function getArticle(uid: string, ref?: string) {
 	"use cache";

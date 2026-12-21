@@ -39,11 +39,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <SiteHeader nav={nav} />
+        <div className="print:hidden"><SiteHeader nav={nav} /></div>
         <main id="main" tabIndex={-1} className="focus:outline-none">
           {children}
         </main>
-        <SiteFooter nav={nav} />
+        <div className="print:hidden"><SiteFooter nav={nav} /></div>
       </body>
       <PrismicPreview repositoryName={repositoryName} />
     </html>
