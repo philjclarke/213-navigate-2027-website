@@ -2,16 +2,20 @@
   "repositoryName": "navigate-2027",
   "routes": [
     {
-      "type": "page",
-      "uid": "home",
-      "path": "/"
-    },
-    {
-      "type": "page",
-      "path": "/:uid"
+      "type": "article",
+      "path": "/insights/:uid"
     },
     {
       "type": "hub",
+      "path": "/:uid"
+    },
+    {
+      "type": "page",
+      "path": "/",
+      "uid": "home"
+    },
+    {
+      "type": "page",
       "path": "/:uid"
     }
   ]

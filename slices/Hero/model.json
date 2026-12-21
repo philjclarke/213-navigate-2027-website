@@ -48,6 +48,70 @@
         }
       },
       "version": ""
+    },
+    {
+      "description": "Product page: the problem, then one large interface crop",
+      "docURL": "",
+      "id": "interface",
+      "imageUrl": "",
+      "name": "Interface",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Text",
+            "single": "paragraph"
+          },
+          "type": "StructuredText"
+        },
+        "primary_action": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Primary Action"
+          },
+          "type": "Link"
+        },
+        "secondary_action": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Secondary Action"
+          },
+          "type": "Link"
+        },
+        "image": {
+          "type": "Image",
+          "config": {
+            "label": "Interface crop (16:10)",
+            "constraint": {
+              "width": 2400,
+              "height": 1500
+            },
+            "thumbnails": []
+          }
+        },
+        "photo_brief": {
+          "type": "Text",
+          "config": {
+            "label": "Image brief",
+            "placeholder": "The screen this needs, shown until one is added"
+          }
+        }
+      },
+      "version": ""
     }
   ]
 }

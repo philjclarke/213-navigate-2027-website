@@ -217,8 +217,42 @@ function CouncilOfferReach() {
 	);
 }
 
+// One fictional placement shift, following the brief's example of a learner
+// and an employer who remember the same shift differently (04-Articles).
+const history: { when: string; who: string; what: string; status?: Status }[] = [
+	{ when: "14 Oct, 17:42", who: "Learner", what: "Recorded 6 h 00 min for the shift" },
+	{ when: "15 Oct, 09:10", who: "Supervisor at host", what: "Confirmed 5 h 00 min" },
+	{ when: "15 Oct, 11:05", who: "Placement coordinator", what: "Marked as disputed. Both accounts kept", status: "review" },
+	{ when: "16 Oct, 14:30", who: "Placement coordinator", what: "Added reason: one hour of supervised work at a second site" },
+	{ when: "17 Oct, 10:02", who: "Programme lead", what: "Approved 6 h 00 min. Earlier entries kept", status: "reviewed" },
+];
+
+function PlacementAuditTrail() {
+	return (
+		<Panel title="Placement shift · record history">
+			<ol className="divide-y divide-ink/10">
+				{history.map((entry) => (
+					<li key={entry.when} className="grid gap-1 px-5 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
+						<p className="text-sm leading-[1.3125rem] text-ink/70 tabular-nums">{entry.when}</p>
+						<div>
+							<p className="text-[0.9375rem] leading-6">{entry.what}</p>
+							<p className="text-sm leading-[1.3125rem] text-ink/70">{entry.who}</p>
+							{entry.status && (
+								<div className="mt-2">
+									<StatusLabel status={entry.status} />
+								</div>
+							)}
+						</div>
+					</li>
+				))}
+			</ol>
+		</Panel>
+	);
+}
+
 export const samplePanels = {
 	college_exceptions: CollegeExceptions,
 	school_first_placements: SchoolFirstPlacements,
 	council_offer_reach: CouncilOfferReach,
+	placement_audit_trail: PlacementAuditTrail,
 } as const;

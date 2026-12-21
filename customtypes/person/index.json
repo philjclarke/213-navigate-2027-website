@@ -1,0 +1,47 @@
+{
+  "format": "custom",
+  "id": "person",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "name": {
+        "config": {
+          "label": "Name"
+        },
+        "type": "Text"
+      },
+      "role": {
+        "config": {
+          "label": "Role"
+        },
+        "type": "Text"
+      },
+      "portrait": {
+        "config": {
+          "label": "Portrait (4:5)",
+          "constraint": {
+            "width": 1000,
+            "height": 1250
+          },
+          "thumbnails": []
+        },
+        "type": "Image"
+      },
+      "bio": {
+        "config": {
+          "label": "Bio",
+          "multi": "paragraph,strong,em,hyperlink"
+        },
+        "type": "StructuredText"
+      }
+    }
+  },
+  "label": "Person",
+  "repeatable": true,
+  "status": true
+}

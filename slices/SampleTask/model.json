@@ -30,7 +30,8 @@
             "options": [
               "college_exceptions",
               "school_first_placements",
-              "council_offer_reach"
+              "council_offer_reach",
+              "placement_audit_trail"
             ]
           },
           "type": "Select"

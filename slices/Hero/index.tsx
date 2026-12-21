@@ -2,12 +2,14 @@ import { FC } from "react";
 import { Content, isFilled } from "@prismicio/client";
 import { PrismicText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextLink } from "@prismicio/next";
+import { Photo } from "@/components/Photo";
 
 export type HeroProps = SliceComponentProps<Content.HeroSlice>;
 
 /**
- * Placeholder styling until the designer's hero is approved.
- * The brief allows only one H1 per page, so use one Hero per page.
+ * The page opening. The brief allows only one H1 per page, so use one Hero
+ * per page. The "interface" variation is for product pages: the problem,
+ * then one large interface crop (16:10).
  */
 const Hero: FC<HeroProps> = ({ slice }) => {
 	const { eyebrow, heading, text, primary_action, secondary_action } =
@@ -45,6 +47,15 @@ const Hero: FC<HeroProps> = ({ slice }) => {
 						/>
 					)}
 				</div>
+			)}
+			{slice.variation === "interface" && (
+				<Photo
+					field={slice.primary.image}
+					ratio="interface"
+					brief={slice.primary.photo_brief}
+					priority
+					className="mt-14 border border-ink/10 bg-white md:mt-20"
+				/>
 			)}
 		</section>
 	);

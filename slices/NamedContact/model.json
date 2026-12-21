@@ -1,0 +1,56 @@
+{
+  "id": "named_contact",
+  "name": "Named Contact",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "person": {
+          "config": {
+            "customtypes": [
+              {
+                "fields": [
+                  "name",
+                  "role",
+                  "portrait"
+                ],
+                "id": "person"
+              }
+            ],
+            "label": "Person",
+            "select": "document"
+          },
+          "type": "Link"
+        },
+        "action": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Action"
+          },
+          "type": "Link"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

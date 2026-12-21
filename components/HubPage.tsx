@@ -4,6 +4,7 @@ import { SliceZone } from "@prismicio/react";
 import { getPreviewRef } from "@prismicio/next";
 import { getHub } from "@/lib/get-page";
 import { components } from "@/slices";
+import type { SliceContext } from "@/lib/slice-context";
 
 /**
  * One audience hub. Its section menu is drawn by the site header's
@@ -11,12 +12,13 @@ import { components } from "@/slices";
  * sets the accent colour that slices use for actions and pathways.
  */
 export async function HubPage({ uid }: { uid: string }) {
-	const hub = await getHub(uid, await getPreviewRef());
+	const ref = await getPreviewRef();
+	const hub = await getHub(uid, ref);
 	if (!hub) notFound();
 
 	return (
 		<div data-audience={hub.data.audience ?? undefined}>
-			<SliceZone slices={hub.data.slices} components={components} />
+			<SliceZone slices={hub.data.slices} components={components} context={{ preview: Boolean(ref) } satisfies SliceContext} />
 		</div>
 	);
 }

@@ -41,6 +41,25 @@ export async function getHub(uid: string, ref?: string) {
 	}
 }
 
+/** As getPage, for Insights articles, with the author's name, role and portrait. */
+export async function getArticle(uid: string, ref?: string) {
+	"use cache";
+	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
+
+	try {
+		const article = await createClient().getByUID("article", uid, {
+			ref,
+			fetchLinks: ["person.name", "person.role", "person.portrait"],
+		});
+		cacheTagPrismicPages([article]);
+		return article;
+	} catch (error) {
+		if (isMissing(error)) return null;
+		throw error;
+	}
+}
+
 /**
  * True when the document doesn't exist. That includes a type with no
  * published documents yet: Prismic's API doesn't know its fields until then,

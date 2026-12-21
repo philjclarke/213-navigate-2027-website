@@ -1,0 +1,193 @@
+{
+  "format": "page",
+  "id": "article",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "title": {
+        "config": {
+          "label": "Title",
+          "single": "heading1"
+        },
+        "type": "StructuredText"
+      },
+      "standfirst": {
+        "config": {
+          "label": "Standfirst",
+          "single": "paragraph"
+        },
+        "type": "StructuredText"
+      },
+      "category": {
+        "config": {
+          "label": "Category",
+          "options": [
+            "Compliance",
+            "Schools",
+            "Local authorities",
+            "Progression"
+          ]
+        },
+        "type": "Select"
+      },
+      "jurisdiction": {
+        "config": {
+          "label": "Jurisdiction",
+          "options": [
+            "UK-wide",
+            "England",
+            "Scotland",
+            "Wales",
+            "Northern Ireland"
+          ]
+        },
+        "type": "Select"
+      },
+      "published": {
+        "config": {
+          "label": "Published"
+        },
+        "type": "Date"
+      },
+      "updated": {
+        "config": {
+          "label": "Updated"
+        },
+        "type": "Date"
+      },
+      "author": {
+        "config": {
+          "customtypes": [
+            {
+              "fields": [
+                "name",
+                "role",
+                "portrait"
+              ],
+              "id": "person"
+            }
+          ],
+          "label": "Author",
+          "select": "document"
+        },
+        "type": "Link"
+      },
+      "review_status": {
+        "config": {
+          "default_value": "Current",
+          "label": "Review status",
+          "options": [
+            "Current",
+            "Under review",
+            "Historical"
+          ]
+        },
+        "type": "Select"
+      },
+      "reviewed": {
+        "config": {
+          "label": "Last reviewed"
+        },
+        "type": "Date"
+      },
+      "historical_note": {
+        "config": {
+          "label": "Historical note",
+          "placeholder": "Shown when the review status is Historical"
+        },
+        "type": "Text"
+      },
+      "image": {
+        "config": {
+          "label": "Image (3:2, with a 4:5 portrait crop)",
+          "constraint": {
+            "width": 1800,
+            "height": 1200
+          },
+          "thumbnails": [
+            {
+              "name": "portrait",
+              "width": 1000,
+              "height": 1250
+            }
+          ]
+        },
+        "type": "Image"
+      },
+      "photo_brief": {
+        "config": {
+          "label": "Photo brief",
+          "placeholder": "The photo this needs, shown until one is added"
+        },
+        "type": "Text"
+      },
+      "sources": {
+        "config": {
+          "fields": {
+            "link": {
+              "config": {
+                "allowText": true,
+                "label": "Source"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Sources"
+        },
+        "type": "Group"
+      },
+      "slices": {
+        "config": {
+          "choices": {
+            "text": {
+              "type": "SharedSlice"
+            },
+            "figure": {
+              "type": "SharedSlice"
+            },
+            "call_to_action": {
+              "type": "SharedSlice"
+            }
+          }
+        },
+        "fieldset": "Slice Zone",
+        "type": "Slices"
+      }
+    },
+    "SEO & Metadata": {
+      "meta_title": {
+        "config": {
+          "label": "Meta Title",
+          "placeholder": "A title of the page used for social media and search engines"
+        },
+        "type": "Text"
+      },
+      "meta_description": {
+        "config": {
+          "label": "Meta Description",
+          "placeholder": "A brief summary of the page"
+        },
+        "type": "Text"
+      },
+      "meta_image": {
+        "config": {
+          "constraint": {
+            "height": 1260,
+            "width": 2400
+          },
+          "label": "Meta Image",
+          "thumbnails": []
+        },
+        "type": "Image"
+      }
+    }
+  },
+  "label": "Article",
+  "repeatable": true,
+  "status": true
+}

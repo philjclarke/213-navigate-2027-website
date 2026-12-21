@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { NavigateLogo } from "@/components/NavigateLogo";
+import { Photo } from "@/components/Photo";
 
 /*
  * Brand reference for the 2027 site. Lives in code, not Prismic, and is
@@ -250,6 +251,27 @@ export default function BrandPage() {
 						<li>No auto-rotating banners and no scroll capture.</li>
 						<li>A single fine route line can run through the stages of a journey.</li>
 					</ul>
+				</div>
+
+				<h3 className="mt-12 text-2xl font-semibold tracking-tight">Image shapes</h3>
+				<p className="mt-2 max-w-[65ch] text-ink/80">
+					Three shapes only, so pages keep a steady rhythm and photographers know
+					what to supply. Until an image is added, a placeholder holds its space
+					and shows the brief for the shot.
+				</p>
+				<div className="mt-6 grid gap-6 md:grid-cols-12">
+					<div className="md:col-span-5">
+						<Photo ratio="landscape" brief="A learner checking a drawing with a supervisor" />
+						<p className="mt-3 text-sm leading-[1.3125rem] text-ink/70">Landscape 3:2 · photography in pages and articles</p>
+					</div>
+					<div className="md:col-span-3">
+						<Photo ratio="portrait" brief="A careers lead talking to a pupil" />
+						<p className="mt-3 text-sm leading-[1.3125rem] text-ink/70">Portrait 4:5 · people, and photos on small screens</p>
+					</div>
+					<div className="md:col-span-4">
+						<Photo ratio="interface" brief="The compliance dashboard, with illustrative data" />
+						<p className="mt-3 text-sm leading-[1.3125rem] text-ink/70">Interface 16:10 · product screens</p>
+					</div>
 				</div>
 			</Section>
 

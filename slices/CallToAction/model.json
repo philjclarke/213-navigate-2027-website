@@ -1,0 +1,47 @@
+{
+  "id": "call_to_action",
+  "name": "Call To Action",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "primary_action": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Primary action"
+          },
+          "type": "Link"
+        },
+        "secondary_action": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Secondary action"
+          },
+          "type": "Link"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

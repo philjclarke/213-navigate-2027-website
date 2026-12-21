@@ -26,6 +26,27 @@
             },
             "faq_list": {
               "type": "SharedSlice"
+            },
+            "outcomes": {
+              "type": "SharedSlice"
+            },
+            "proof_strip": {
+              "type": "SharedSlice"
+            },
+            "named_contact": {
+              "type": "SharedSlice"
+            },
+            "steps": {
+              "type": "SharedSlice"
+            },
+            "call_to_action": {
+              "type": "SharedSlice"
+            },
+            "figure": {
+              "type": "SharedSlice"
+            },
+            "sample_task": {
+              "type": "SharedSlice"
             }
           }
         },

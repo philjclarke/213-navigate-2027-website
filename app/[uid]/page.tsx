@@ -1,19 +1,34 @@
+import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SliceZone } from "@prismicio/react";
 import { getPreviewRef } from "@prismicio/next";
 import { createClient } from "@/prismicio";
 import { getPage } from "@/lib/get-page";
 import { components } from "@/slices";
+import type { SliceContext } from "@/lib/slice-context";
 
 export default async function Page({ params }: PageProps<"/[uid]">) {
 	const { uid } = await params;
 	// The home page lives at "/", so don't serve a duplicate at "/home".
 	if (uid === "home") permanentRedirect("/");
 
-	const page = await getPage(uid, await getPreviewRef());
+	const ref = await getPreviewRef();
+	const page = await getPage(uid, ref);
 	if (!page) notFound();
 
-	return <SliceZone slices={page.data.slices} components={components} />;
+	return <SliceZone slices={page.data.slices} components={components} context={{ preview: Boolean(ref) } satisfies SliceContext} />;
+}
+
+/** Title and description from the page's SEO tab, from its published version. */
+export async function generateMetadata({ params }: PageProps<"/[uid]">): Promise<Metadata> {
+	const { uid } = await params;
+	const page = await getPage(uid);
+	if (!page) return {};
+
+	return {
+		title: page.data.meta_title || undefined,
+		description: page.data.meta_description || undefined,
+	};
 }
 
 export async function generateStaticParams() {

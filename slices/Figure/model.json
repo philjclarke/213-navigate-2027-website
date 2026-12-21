@@ -1,0 +1,55 @@
+{
+  "id": "figure",
+  "name": "Figure",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "image": {
+          "config": {
+            "label": "Image",
+            "thumbnails": [
+              {
+                "name": "portrait",
+                "width": 1000,
+                "height": 1250
+              }
+            ]
+          },
+          "type": "Image"
+        },
+        "ratio": {
+          "config": {
+            "default_value": "landscape",
+            "label": "Shape",
+            "options": [
+              "landscape",
+              "portrait",
+              "interface"
+            ]
+          },
+          "type": "Select"
+        },
+        "photo_brief": {
+          "config": {
+            "label": "Photo brief",
+            "placeholder": "The photo this needs, shown until one is added"
+          },
+          "type": "Text"
+        },
+        "caption": {
+          "config": {
+            "label": "Caption"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

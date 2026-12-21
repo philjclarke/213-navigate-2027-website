@@ -1,0 +1,66 @@
+{
+  "id": "proof_strip",
+  "name": "Proof Strip",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "items": {
+          "config": {
+            "fields": {
+              "value": {
+                "config": {
+                  "label": "Value",
+                  "placeholder": "250,000+"
+                },
+                "type": "Text"
+              },
+              "label": {
+                "config": {
+                  "label": "Label",
+                  "placeholder": "students"
+                },
+                "type": "Text"
+              },
+              "period": {
+                "config": {
+                  "label": "Period",
+                  "placeholder": "Each year"
+                },
+                "type": "Text"
+              },
+              "source": {
+                "config": {
+                  "allowText": true,
+                  "label": "Source (required to show)"
+                },
+                "type": "Link"
+              },
+              "as_of": {
+                "config": {
+                  "label": "Signed off on (required to show)"
+                },
+                "type": "Date"
+              }
+            },
+            "label": "Claims"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}
