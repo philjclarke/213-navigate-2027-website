@@ -1,6 +1,9 @@
-/** Shared action styles. Accent follows the nearest data-audience; ink by default. */
+/**
+ * Shared action styles. Buttons are ink on every page; the audience accent
+ * (nearest data-audience) colours only text links, rules and arrows.
+ */
 export const buttonPrimary =
-	"inline-flex items-center rounded-md bg-accent px-6 py-3 font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink";
+	"inline-flex items-center rounded-md bg-ink px-6 py-3 font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink";
 
 export const buttonSecondary =
 	"inline-flex items-center rounded-md border border-ink px-6 py-3 font-semibold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink";

@@ -4,6 +4,7 @@ import { NavigateLogo } from "@/components/NavigateLogo";
 import { Photo } from "@/components/Photo";
 import { textLink } from "@/components/styles";
 import Link from "next/link";
+import { ArrowMark } from "@/components/ArrowMark";
 
 /*
  * Brand reference for the 2027 site. Lives in code, not Prismic, and is
@@ -128,7 +129,7 @@ export default function BrandPage() {
 			<Section
 				id="colour"
 				title="Colour"
-				intro="Mostly ink on paper, with white product panels. Accents mark actions and pathways, sparingly. Contrast is worked out against paper, the page background."
+				intro="Mostly ink on paper, with white product panels. Buttons are always ink; each audience’s accent marks its rules, arrows and links, sparingly. Contrast is worked out against paper, the page background."
 			>
 				<Swatches title="Core" colours={core} />
 				<Swatches title="Audiences" colours={audiences} />
@@ -203,13 +204,25 @@ export default function BrandPage() {
 					.
 				</p>
 				<div className="grid gap-4 md:grid-cols-2">
-					<Panel label="Primary action, by audience">
+					<Panel label="Primary action: ink everywhere">
 						<div className="flex flex-wrap gap-3">
 							<Button>Book a demo</Button>
-							<Button audience="colleges">Explore placements</Button>
-							<Button audience="schools">Plan a first placement</Button>
-							<Button audience="councils">Design a pilot</Button>
 						</div>
+					</Panel>
+					<Panel label="Audience accent: rules, arrows and links">
+						<ul className="space-y-3">
+							{(["colleges", "schools", "councils"] as const).map((audience) => (
+								<li key={audience} data-audience={audience} className="flex items-center gap-4">
+									<span aria-hidden className="block h-1 w-10 bg-accent" />
+									<span className="text-accent">
+										<ArrowMark className="h-3.5!" />
+									</span>
+									<a href="#components" className={textLink}>
+										{audience === "colleges" ? "FE colleges" : audience === "schools" ? "Schools" : "Local authorities"}
+									</a>
+								</li>
+							))}
+						</ul>
 					</Panel>
 					<Panel label="Links and focus">
 						<p>
@@ -416,16 +429,14 @@ function TypeRow({ spec, children }: { spec: string; children: ReactNode }) {
 	);
 }
 
-function Button({ audience, children }: { audience?: "colleges" | "schools" | "councils"; children: ReactNode }) {
+function Button({ children }: { children: ReactNode }) {
 	return (
-		<span data-audience={audience} className="inline-block">
-			<a
-				href="#components"
-				className="inline-flex rounded-md bg-accent px-5 py-2.5 font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
-			>
-				{children}
-			</a>
-		</span>
+		<a
+			href="#components"
+			className="inline-flex rounded-md bg-ink px-5 py-2.5 font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
+		>
+			{children}
+		</a>
 	);
 }
 

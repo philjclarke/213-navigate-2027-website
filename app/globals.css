@@ -21,7 +21,8 @@
      type only, never for text or behind white text. */
   --color-brand-teal: #009ca3;
 
-  /* Audience accents: use sparingly, on actions and pathways. */
+  /* Audience accents: use sparingly, on rules, arrows, links and the menu.
+     Buttons are always ink, so actions look the same on every page. */
   --color-colleges: #007f85; /* brand teal, darkened: 4.6:1 */
   --color-schools: #2146b7; /* 7.7:1 */
   --color-councils: #643497; /* 8.2:1 */

@@ -37,7 +37,7 @@ Run lint, type-check and build before every commit that touches code. Run the e2
 ## Design rules
 
 - Tokens are in `app/globals.css`. Use them: `ink`, `paper`, `brand-teal` (logo and graphics only, 3.2:1), the audience colours `colleges` / `schools` / `councils`, and `status-*`.
-- Accent (`bg-accent`, `text-accent`) follows the nearest `data-audience` and falls back to ink. Use it sparingly, on actions and pathways.
+- Accent (`bg-accent`, `text-accent`) follows the nearest `data-audience` and falls back to ink. Use it sparingly, on rules, arrows, text links and the menu. Buttons are always ink, whatever the audience (Phil's decision).
 - Red, amber and green are only for labelled statuses, always with a word beside the colour.
 - Type: Lexend for headings (`font-display`, applied to h1–h6), Figtree for everything else. Figtree has tabular figures; Lexend doesn't, so keep numbers that line up in Figtree. Body 18/28, captions 14/21, 65 characters per line.
 - Layout: 8px spacing, 12 columns within 1280px (`max-w-7xl`), 24px gutters; 4 columns and 20px margins below 768px. Test down to 320px.
