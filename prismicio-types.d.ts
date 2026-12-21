@@ -265,6 +265,176 @@ interface ArticleDocumentData {
  */
 export type ArticleDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ArticleDocumentData>, "article", Lang>;
 
+type CampaignDocumentDataSlicesSlice = TextSlice | SampleTaskSlice | OutcomesSlice | StepsSlice | ProofStripSlice | FigureSlice | FaqListSlice | RelatedLinksSlice | InsightFeedSlice | NamedContactSlice | CallToActionSlice
+
+/**
+ * Content for Campaign documents
+ */
+interface CampaignDocumentData {
+	/**
+	 * Proposition (the page heading) field in *Campaign*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Problem (shown under the heading) field in *Campaign*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign.problem
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	problem: prismic.RichTextField;
+	
+	/**
+	 * Worked example field in *Campaign*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign.worked_example
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	worked_example: prismic.RichTextField;
+	
+	/**
+	 * Primary action field in *Campaign*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: Button text and destination
+	 * - **API ID Path**: campaign.action
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	action: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Audience hub (sets the colour and the link back) field in *Campaign*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign.hub
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	hub: ContentRelationshipFieldWithData<[{"id":"hub","fields":["audience","audience_name"]}]>;
+	
+	/**
+	 * Jurisdiction (shown when it isn't UK-wide) field in *Campaign*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: UK-wide
+	 * - **API ID Path**: campaign.jurisdiction
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	jurisdiction: prismic.SelectField<"UK-wide" | "England" | "Scotland" | "Wales" | "Northern Ireland" | "International">;
+	
+	/**
+	 * Campaign key (for reporting; leave empty to use the UID) field in *Campaign*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign.campaign_key
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	campaign_key: prismic.KeyTextField;
+	
+	/**
+	 * Launch date (hidden before this) field in *Campaign*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign.launch
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	launch: prismic.DateField;
+	
+	/**
+	 * Expiry date (redirects from this date) field in *Campaign*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign.expiry
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	expiry: prismic.DateField;
+	
+	/**
+	 * After expiry, send visitors to field in *Campaign*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign.fallback
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	fallback: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Slice Zone field in *Campaign*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<CampaignDocumentDataSlicesSlice>;/**
+	 * Meta Title field in *Campaign*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: campaign.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Campaign*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: campaign.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Campaign*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Campaign document from Prismic
+ *
+ * - **API ID**: `campaign`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type CampaignDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CampaignDocumentData>, "campaign", Lang>;
+
 type HubDocumentDataSlicesSlice = HeroSlice | TextSlice | SampleTaskSlice | RelatedLinksSlice | FaqListSlice | OutcomesSlice | ProofStripSlice | NamedContactSlice | StepsSlice | CallToActionSlice | FigureSlice | InsightFeedSlice
 
 /**
@@ -674,7 +844,7 @@ interface SiteSettingsDocumentData {
  */
 export type SiteSettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SiteSettingsDocumentData>, "site_settings", Lang>;
 
-export type AllDocumentTypes = ArticleDocument | HubDocument | PageDocument | PersonDocument | SiteSettingsDocument;
+export type AllDocumentTypes = ArticleDocument | CampaignDocument | HubDocument | PageDocument | PersonDocument | SiteSettingsDocument;
 
 /**
  * Item in *AudienceChoice → Default → Primary → Routes*
@@ -1749,6 +1919,9 @@ declare module "@prismicio/client" {
 			ArticleDocumentData,
 			ArticleDocumentDataSourcesItem,
 			ArticleDocumentDataSlicesSlice,
+			CampaignDocument,
+			CampaignDocumentData,
+			CampaignDocumentDataSlicesSlice,
 			HubDocument,
 			HubDocumentData,
 			HubDocumentDataSlicesSlice,

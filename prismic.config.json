@@ -6,6 +6,10 @@
       "path": "/insights/:uid"
     },
     {
+      "type": "campaign",
+      "path": "/campaigns/:uid"
+    },
+    {
       "type": "hub",
       "path": "/:uid"
     },
