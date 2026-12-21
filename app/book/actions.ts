@@ -25,7 +25,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function submitEnquiry(_previous: EnquiryState, formData: FormData): Promise<EnquiryState> {
 	// A field people can't see: anything in it came from a bot. Pretend it worked.
-	if (text(formData, "website")) return { status: "sent", sandbox: getAdapter().sandbox };
+	if (text(formData, "website")) return { status: "sent", mode: getAdapter().mode };
 
 	const key = text(formData, "idempotency_key", 64);
 	const earlier = key ? seen.get(key) : undefined;
@@ -88,7 +88,7 @@ export async function submitEnquiry(_previous: EnquiryState, formData: FormData)
 	let result: EnquiryState;
 	try {
 		await sendWithRetry(adapter, enquiry);
-		result = { status: "sent", sandbox: adapter.sandbox };
+		result = { status: "sent", mode: adapter.mode };
 	} catch {
 		result = { status: "failed" };
 	}
