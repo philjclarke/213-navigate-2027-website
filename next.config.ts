@@ -6,7 +6,11 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     // The brief: /booking redirects to /book.
-    return [{ source: "/booking", destination: "/book", permanent: true }];
+    return [
+      { source: "/booking", destination: "/book", permanent: true },
+      // /placements links to a placement walkthrough; the brief's school story is the closest. Temporary until the owner decides.
+      { source: "/tour/placement", destination: "/tour/school", permanent: false },
+    ];
   },
   turbopack: {
     // A stray lockfile in the home folder otherwise makes Turbopack guess the wrong root.
