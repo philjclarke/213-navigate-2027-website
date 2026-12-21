@@ -66,7 +66,7 @@ export function Photo({ field, ratio = "landscape", brief, priority = false, siz
 		>
 			<div className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm leading-[1.3125rem]">
 				<p className="font-semibold text-ink/70">{label[ratio]}</p>
-				<p aria-hidden className="text-ink/50 tabular-nums">{imgixRatio[ratio]}</p>
+				<p aria-hidden className="text-ink/70 tabular-nums">{imgixRatio[ratio]}</p>
 			</div>
 			{brief && (
 				<p className="max-w-[44ch] text-sm leading-[1.3125rem] text-ink/70">{brief}</p>

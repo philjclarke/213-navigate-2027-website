@@ -32,7 +32,7 @@ const Steps: FC<StepsProps> = ({ slice }) => {
 								<span aria-hidden className="absolute top-4 bottom-0 left-[7px] w-px bg-ink/25" />
 							)}
 							<span aria-hidden className="absolute top-1.5 left-0 size-[15px] rounded-full border-2 border-accent bg-paper" />
-							<p className="text-sm leading-[1.3125rem] text-ink/60">Step {index + 1}</p>
+							<p className="text-sm leading-[1.3125rem] text-ink/70">Step {index + 1}</p>
 							<h3 className="mt-1 text-2xl font-semibold tracking-tight">{item.title}</h3>
 							<div className="mt-2 max-w-[65ch] space-y-4 text-ink/80">
 								<PrismicRichText field={item.text} />

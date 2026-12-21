@@ -124,7 +124,7 @@ function Header({
 						{nav.demo && demoHref && (
 							<Link
 								href={demoHref}
-								className="whitespace-nowrap rounded-md bg-accent px-3 py-2 text-[0.9375rem] font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink lg:px-4"
+								className="whitespace-nowrap rounded-md bg-accent px-3 py-2 max-[359px]:hidden text-[0.9375rem] font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink lg:px-4"
 							>
 								{nav.demo.label}
 							</Link>
@@ -148,6 +148,7 @@ function Header({
 						nav={nav}
 						pathname={pathname}
 						current={current}
+						demoHref={demoHref || undefined}
 						onNavigate={() => setMenuOpen(false)}
 					/>
 				)}
@@ -208,7 +209,7 @@ function AudienceBar({
 						{audience.name}
 					</Link>
 					{here && (
-						<span className="truncate text-ink/60 lg:hidden">· {here.label}</span>
+						<span className="truncate text-ink/70 lg:hidden">· {here.label}</span>
 					)}
 					<ul className="hidden flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] lg:flex">
 						{sectionLinks}
@@ -239,12 +240,15 @@ function MobileMenu({
 	nav,
 	pathname,
 	current,
+	demoHref,
 	onNavigate,
 }: {
 	id: string;
 	nav: SiteNav;
 	pathname: string;
 	current: AudienceNav | null;
+	/** Also shown in the menu, for screens under 360px where the header hides it. */
+	demoHref?: string;
 	onNavigate: () => void;
 }) {
 	const item = `block py-3 ${focusRing}`;
@@ -253,7 +257,7 @@ function MobileMenu({
 			<div className="mx-auto max-w-7xl px-5 pb-4 md:px-6">
 				{nav.audiences.length > 0 && (
 					<>
-						<p className="pt-4 text-sm font-semibold text-ink/60">Who it’s for</p>
+						<p className="pt-4 text-sm font-semibold text-ink/70">Who it’s for</p>
 						<ul className="divide-y divide-ink/10">
 							{nav.audiences.map((a) => (
 								<li key={a.audience}>
@@ -288,6 +292,15 @@ function MobileMenu({
 						</li>
 					)}
 				</ul>
+				{nav.demo && demoHref && (
+					<Link
+						href={demoHref}
+						onClick={onNavigate}
+						className="mt-4 hidden w-full justify-center rounded-md bg-accent px-4 py-3 font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink max-[359px]:flex"
+					>
+						{nav.demo.label}
+					</Link>
+				)}
 			</div>
 		</nav>
 	);
