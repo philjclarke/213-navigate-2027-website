@@ -83,8 +83,8 @@ const Hero: FC<HeroProps> = ({ slice }) => {
 		<section
 			data-slice-type={slice.slice_type}
 			data-slice-variation={slice.variation}
-			className={`mx-auto max-w-7xl px-5 pt-16 md:px-6 md:pt-28 ${
-				headingOnly ? "pb-4 md:pb-8" : "pb-16 md:pb-28"
+			className={`mx-auto max-w-7xl px-5 pt-12 md:px-6 md:pt-20 ${
+				headingOnly ? "pb-4 md:pb-8" : "pb-12 md:pb-16"
 			}`}
 		>
 			{opening}
