@@ -51,6 +51,7 @@ Run lint, type-check and build before every commit that touches code. Run the e2
 - Change models with the CLI or by editing `model.json`, then `npx prismic gen types` and `npx prismic gen slice-index`. Commit model files before `npx prismic push`. Never use `--force`.
 - Content changes go into a release, never straight to published. Only publish when the user asks.
 - Merge code to `main` before the user publishes content that depends on it. Otherwise production renders the new slices as missing.
+- `/brand/slices` shows every slice and variation with published content. After changing how a slice looks, run `node scripts/slice-screenshots.mjs` against the dev server and upload the changed images with `npx prismic slice edit-variation <variation> --from-slice <slice_id> --screenshot <file>`, so the editors' slice picker matches.
 - Slices get `context={{ preview }}` from every SliceZone (`lib/slice-context.ts`), so a slice can show editors what the public site hides.
 
 ## Next.js in this project
