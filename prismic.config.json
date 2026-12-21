@@ -10,6 +10,10 @@
       "path": "/campaigns/:uid"
     },
     {
+      "type": "resource",
+      "path": "/resources/:uid"
+    },
+    {
       "type": "hub",
       "path": "/:uid"
     },

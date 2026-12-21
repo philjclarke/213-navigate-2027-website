@@ -85,4 +85,16 @@
   .prose-navigate ol {
     @apply list-decimal pl-6;
   }
+
+  /* Guides are worked through on paper: lists are checklists with an empty box. */
+  .prose-checklist ul {
+    @apply list-none space-y-3 pl-0;
+  }
+  .prose-checklist ul > li {
+    @apply relative pl-9;
+  }
+  .prose-checklist ul > li::before {
+    content: "";
+    @apply absolute top-1 left-0 size-5 rounded-sm border-2 border-ink/60;
+  }
 }

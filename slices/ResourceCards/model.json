@@ -1,0 +1,42 @@
+{
+  "id": "resource_cards",
+  "name": "Resource cards",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Chosen guides and other resources, each with its format and download",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          }
+        },
+        "resources": {
+          "type": "Group",
+          "config": {
+            "label": "Resources",
+            "fields": {
+              "resource": {
+                "type": "Link",
+                "config": {
+                  "label": "Resource",
+                  "select": "document",
+                  "customtypes": [
+                    "resource"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

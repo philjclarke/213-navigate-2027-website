@@ -10,6 +10,7 @@ import NamedContact from "./NamedContact";
 import Outcomes from "./Outcomes";
 import ProofStrip from "./ProofStrip";
 import RelatedLinks from "./RelatedLinks";
+import ResourceCards from "./ResourceCards";
 import SampleTask from "./SampleTask";
 import Steps from "./Steps";
 import Text from "./Text";
@@ -25,6 +26,7 @@ export const components = {
 	outcomes: Outcomes,
 	proof_strip: ProofStrip,
 	related_links: RelatedLinks,
+	resource_cards: ResourceCards,
 	sample_task: SampleTask,
 	steps: Steps,
 	text: Text

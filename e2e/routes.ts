@@ -20,6 +20,8 @@ export const routes = [
 	"/brand",
 	"/brand/slices",
 	"/insights",
+	"/resources",
+	"/campaigns/t-level",
 	"/insights?topic=local-authorities&nation=scotland",
 	"/insights/the-last-shift-is-a-poor-time-to-discover-a-missing-objective",
 ];
