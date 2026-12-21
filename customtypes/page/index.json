@@ -20,6 +20,12 @@
             },
             "audience_choice": {
               "type": "SharedSlice"
+            },
+            "related_links": {
+              "type": "SharedSlice"
+            },
+            "faq_list": {
+              "type": "SharedSlice"
             }
           }
         },

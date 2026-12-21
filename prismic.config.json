@@ -9,6 +9,10 @@
     {
       "type": "page",
       "path": "/:uid"
+    },
+    {
+      "type": "hub",
+      "path": "/:uid"
     }
   ]
 }

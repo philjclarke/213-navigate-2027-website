@@ -24,3 +24,19 @@ export async function getPage(uid: string, ref?: string) {
 		throw error;
 	}
 }
+
+/** As getPage, for the audience hubs (/colleges, /schools, /councils). */
+export async function getHub(uid: string, ref?: string) {
+	"use cache";
+	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
+
+	try {
+		const hub = await createClient().getByUID("hub", uid, { ref });
+		cacheTagPrismicPages([hub]);
+		return hub;
+	} catch (error) {
+		if (error instanceof NotFoundError) return null;
+		throw error;
+	}
+}

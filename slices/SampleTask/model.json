@@ -1,0 +1,50 @@
+{
+  "id": "sample_task",
+  "name": "SampleTask",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "panel": {
+          "config": {
+            "label": "Illustrative panel",
+            "options": [
+              "college_exceptions",
+              "school_first_placements",
+              "council_offer_reach"
+            ]
+          },
+          "type": "Select"
+        },
+        "action": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Action"
+          },
+          "type": "Link"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

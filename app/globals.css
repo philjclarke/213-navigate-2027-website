@@ -14,9 +14,32 @@
   --color-colleges: #006554;
   --color-schools: #2146b7;
   --color-councils: #643497;
+
+  /* Reserved for labelled statuses only, never decoration (brief). */
+  --color-status-red: #b42318;
+  --color-status-amber: #a15c07;
+  --color-status-green: #067647;
+  --color-status-grey: #475467;
+}
+
+/* The current audience's accent: ink by default, set by data-audience. */
+@theme inline {
+  --color-accent: var(--accent);
 }
 
 @layer base {
+  :root {
+    --accent: var(--color-ink);
+  }
+  [data-audience="colleges"] {
+    --accent: var(--color-colleges);
+  }
+  [data-audience="schools"] {
+    --accent: var(--color-schools);
+  }
+  [data-audience="councils"] {
+    --accent: var(--color-councils);
+  }
   html {
     color: var(--color-ink);
     background: var(--color-paper);

@@ -1,0 +1,46 @@
+{
+  "id": "related_links",
+  "name": "RelatedLinks",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "links": {
+          "config": {
+            "fields": {
+              "link": {
+                "config": {
+                  "allowTargetBlank": true,
+                  "allowText": true,
+                  "label": "Link"
+                },
+                "type": "Link"
+              },
+              "description": {
+                "config": {
+                  "label": "Description (optional)"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Links"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

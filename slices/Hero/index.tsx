@@ -35,7 +35,7 @@ const Hero: FC<HeroProps> = ({ slice }) => {
 					{isFilled.link(primary_action) && (
 						<PrismicNextLink
 							field={primary_action}
-							className="inline-flex items-center rounded-md bg-ink px-6 py-3 font-medium text-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
+							className="inline-flex items-center rounded-md bg-accent px-6 py-3 font-medium text-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
 						/>
 					)}
 					{isFilled.link(secondary_action) && (
