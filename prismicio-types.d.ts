@@ -265,7 +265,7 @@ interface ArticleDocumentData {
  */
 export type ArticleDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ArticleDocumentData>, "article", Lang>;
 
-type HubDocumentDataSlicesSlice = HeroSlice | TextSlice | SampleTaskSlice | RelatedLinksSlice | FaqListSlice | OutcomesSlice | ProofStripSlice | NamedContactSlice | StepsSlice | CallToActionSlice | FigureSlice
+type HubDocumentDataSlicesSlice = HeroSlice | TextSlice | SampleTaskSlice | RelatedLinksSlice | FaqListSlice | OutcomesSlice | ProofStripSlice | NamedContactSlice | StepsSlice | CallToActionSlice | FigureSlice | InsightFeedSlice
 
 /**
  * Item in *Hub → Local menu*
@@ -384,7 +384,7 @@ interface HubDocumentData {
  */
 export type HubDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<HubDocumentData>, "hub", Lang>;
 
-type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | AudienceChoiceSlice | RelatedLinksSlice | FaqListSlice | OutcomesSlice | ProofStripSlice | NamedContactSlice | StepsSlice | CallToActionSlice | FigureSlice | SampleTaskSlice
+type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | AudienceChoiceSlice | RelatedLinksSlice | FaqListSlice | OutcomesSlice | ProofStripSlice | NamedContactSlice | StepsSlice | CallToActionSlice | FigureSlice | SampleTaskSlice | InsightFeedSlice
 
 /**
  * Content for Page documents
@@ -410,7 +410,7 @@ interface PageDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
 	 */
-	hub: ContentRelationshipFieldWithData<[{"id":"hub","fields":["audience","audience_name"]}]>;
+	hub: ContentRelationshipFieldWithData<[{"fields":["audience","audience_name"],"id":"hub"}]>;
 	
 	/**
 	 * Parent page field in *Page*
@@ -421,7 +421,7 @@ interface PageDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
 	 */
-	parent: ContentRelationshipFieldWithData<[{"id":"page","fields":["nav_label"]}]>;
+	parent: ContentRelationshipFieldWithData<[{"fields":["nav_label"],"id":"page"}]>;
 	
 	/**
 	 * Slice Zone field in *Page*
@@ -1142,6 +1142,89 @@ type HeroSliceVariation = HeroSliceDefault | HeroSliceInterface
 export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceVariation>;
 
 /**
+ * Item in *Insight feed → Default → Primary → Pinned articles (shown first)*
+ */
+export interface InsightFeedSliceDefaultPrimaryPinsItem {
+	/**
+	 * Article field in *Insight feed → Default → Primary → Pinned articles (shown first)*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: insight_feed.default.primary.pins[].article
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	article: prismic.ContentRelationshipField<"article">;
+}
+
+/**
+ * Primary content in *Insight feed → Default → Primary*
+ */
+export interface InsightFeedSliceDefaultPrimary {
+	/**
+	 * Heading field in *Insight feed → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: insight_feed.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Topic field in *Insight feed → Default → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: Any topic
+	 * - **API ID Path**: insight_feed.default.primary.category
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	category: prismic.SelectField<"Compliance" | "Schools" | "Local authorities" | "Progression">;
+	
+	/**
+	 * Number of articles field in *Insight feed → Default → Primary*
+	 *
+	 * - **Field Type**: Number
+	 * - **Placeholder**: 3
+	 * - **API ID Path**: insight_feed.default.primary.limit
+	 * - **Documentation**: https://prismic.io/docs/fields/number
+	 */
+	limit: prismic.NumberField;
+	
+	/**
+	 * Pinned articles (shown first) field in *Insight feed → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: insight_feed.default.primary.pins[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	pins: prismic.GroupField<Simplify<InsightFeedSliceDefaultPrimaryPinsItem>>;
+}
+
+/**
+ * Default variation for Insight feed Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: The latest Insights articles, optionally in one topic, with pinned articles first
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type InsightFeedSliceDefault = prismic.SharedSliceVariation<"default", Simplify<InsightFeedSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Insight feed*
+ */
+type InsightFeedSliceVariation = InsightFeedSliceDefault
+
+/**
+ * Insight feed Shared Slice
+ *
+ * - **API ID**: `insight_feed`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type InsightFeedSlice = prismic.SharedSlice<"insight_feed", InsightFeedSliceVariation>;
+
+/**
  * Primary content in *Named Contact → Default → Primary*
  */
 export interface NamedContactSliceDefaultPrimary {
@@ -1705,6 +1788,11 @@ declare module "@prismicio/client" {
 			HeroSliceVariation,
 			HeroSliceDefault,
 			HeroSliceInterface,
+			InsightFeedSlice,
+			InsightFeedSliceDefaultPrimaryPinsItem,
+			InsightFeedSliceDefaultPrimary,
+			InsightFeedSliceVariation,
+			InsightFeedSliceDefault,
 			NamedContactSlice,
 			NamedContactSliceDefaultPrimary,
 			NamedContactSliceVariation,

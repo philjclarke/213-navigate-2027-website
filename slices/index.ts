@@ -5,6 +5,7 @@ import CallToAction from "./CallToAction";
 import FaqList from "./FaqList";
 import Figure from "./Figure";
 import Hero from "./Hero";
+import InsightFeed from "./InsightFeed";
 import NamedContact from "./NamedContact";
 import Outcomes from "./Outcomes";
 import ProofStrip from "./ProofStrip";
@@ -19,6 +20,7 @@ export const components = {
 	faq_list: FaqList,
 	figure: Figure,
 	hero: Hero,
+	insight_feed: InsightFeed,
 	named_contact: NamedContact,
 	outcomes: Outcomes,
 	proof_strip: ProofStrip,

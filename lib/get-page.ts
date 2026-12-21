@@ -70,3 +70,18 @@ export function isMissing(error: unknown): boolean {
 	if (error instanceof NotFoundError) return true;
 	return error instanceof ParsingError && error.message.includes("unexpected field");
 }
+
+/**
+ * Every published article, newest first: by the editor's published date,
+ * then by when Prismic first published it. Cached like the lookups above.
+ */
+export async function getArticles(ref?: string) {
+	"use cache";
+	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
+
+	const articles = await createClient().getAllByType("article", { ref });
+	const time = (a: (typeof articles)[number]) =>
+		Date.parse(a.data.published ?? "") || Date.parse(a.first_publication_date) || 0;
+	return articles.sort((a, b) => time(b) - time(a));
+}

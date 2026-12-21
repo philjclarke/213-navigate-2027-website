@@ -6,6 +6,7 @@ import { PrismicText, SliceZone } from "@prismicio/react";
 import { createClient } from "@/prismicio";
 import type { ArticleDocument, PersonDocument } from "@/prismicio-types";
 import { getArticle } from "@/lib/get-page";
+import { readingTime } from "@/lib/articles";
 import type { SliceContext } from "@/lib/slice-context";
 import { Photo } from "@/components/Photo";
 import { components } from "@/slices";
@@ -131,17 +132,6 @@ function ReviewNotice({ article }: { article: ArticleDocument["data"] }) {
 		);
 	}
 	return reviewed ? <p className="mt-4 text-[0.9375rem] leading-6 text-ink/70">Reviewed {reviewed}</p> : null;
-}
-
-/** About 200 words a minute, from the title, standfirst and text sections. */
-function readingTime(article: ArticleDocument["data"]) {
-	const text = [
-		asText(article.title),
-		asText(article.standfirst),
-		...article.slices.map((slice) => (slice.slice_type === "text" ? asText(slice.primary.text) : "")),
-	].join(" ");
-	const words = text.split(/\s+/).filter(Boolean).length;
-	return Math.max(1, Math.round(words / 200));
 }
 
 function hostname(link: LinkField) {
