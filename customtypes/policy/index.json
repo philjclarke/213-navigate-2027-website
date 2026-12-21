@@ -1,0 +1,115 @@
+{
+  "format": "page",
+  "id": "policy",
+  "label": "Policy",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "UID (privacy-policy, accessibility-statement or cookies)"
+        }
+      },
+      "title": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Title",
+          "single": "heading1"
+        }
+      },
+      "notice": {
+        "type": "Text",
+        "config": {
+          "label": "Notice above the text (for example, that this is a dated record awaiting review)"
+        }
+      },
+      "jurisdiction": {
+        "type": "Select",
+        "config": {
+          "label": "Jurisdiction",
+          "default_value": "United Kingdom",
+          "options": [
+            "United Kingdom",
+            "England",
+            "Scotland",
+            "Wales",
+            "Northern Ireland",
+            "International"
+          ]
+        }
+      },
+      "owner": {
+        "type": "Text",
+        "config": {
+          "label": "Policy owner (role)"
+        }
+      },
+      "effective_from": {
+        "type": "Date",
+        "config": {
+          "label": "In effect from"
+        }
+      },
+      "effective_to": {
+        "type": "Date",
+        "config": {
+          "label": "In effect until (leave empty while current)"
+        }
+      },
+      "body": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Approved text",
+          "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item"
+        }
+      },
+      "source": {
+        "type": "Link",
+        "config": {
+          "label": "Authoritative source",
+          "allowText": true,
+          "allowTargetBlank": true
+        }
+      },
+      "previous_version": {
+        "type": "Link",
+        "config": {
+          "label": "Previous version",
+          "select": "document",
+          "customtypes": [
+            "policy"
+          ]
+        }
+      }
+    },
+    "SEO & Metadata": {
+      "meta_title": {
+        "config": {
+          "label": "Meta Title",
+          "placeholder": "A title of the page used for social media and search engines"
+        },
+        "type": "Text"
+      },
+      "meta_description": {
+        "config": {
+          "label": "Meta Description",
+          "placeholder": "A brief summary of the page"
+        },
+        "type": "Text"
+      },
+      "meta_image": {
+        "config": {
+          "constraint": {
+            "height": 1260,
+            "width": 2400
+          },
+          "label": "Meta Image",
+          "thumbnails": []
+        },
+        "type": "Image"
+      }
+    }
+  }
+}
