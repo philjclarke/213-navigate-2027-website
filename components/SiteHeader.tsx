@@ -1,9 +1,18 @@
 "use client";
 
-import { Suspense, useId, useState, type KeyboardEvent } from "react";
+import {
+	Suspense,
+	useEffect,
+	useId,
+	useRef,
+	useState,
+	type FocusEvent,
+	type KeyboardEvent,
+} from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { NavigateLogo } from "@/components/NavigateLogo";
+import { ArrowMark } from "@/components/ArrowMark";
 import {
 	isAudience,
 	type Audience,
@@ -12,10 +21,11 @@ import {
 } from "@/lib/site-nav";
 
 /*
- * Two tiers, per the brief (01-Start, Shared components):
- * - The global bar on every page: logo, the three audiences, main links,
- *   Log in and Book a demo.
- * - The audience bar, only inside an audience: its name and section links.
+ * One bar on every page: logo, the three audiences, main links, Log in and
+ * Book a demo. Each audience opens a menu of its sections (a disclosure:
+ * click or Enter to open, Escape or a click elsewhere to close), so the
+ * audience's pages are one step from anywhere and there's no second bar.
+ * The current audience is underlined in its colour.
  *
  * The audience comes from the path (/colleges/...), or on a page shared
  * between audiences from ?audience= ("Preserve choice in URL"). Reading the
@@ -59,16 +69,28 @@ function Header({
 		null;
 
 	const [menuOpen, setMenuOpen] = useState(false);
+	const [openAudience, setOpenAudience] = useState<Audience | null>(null);
 	const menuId = useId();
 	const closeOnEscape = (event: KeyboardEvent) => {
 		if (event.key === "Escape") setMenuOpen(false);
 	};
 
+	// A click anywhere outside the header closes an open audience menu.
+	const headerRef = useRef<HTMLElement>(null);
+	useEffect(() => {
+		if (!openAudience) return;
+		const close = (event: PointerEvent) => {
+			if (!headerRef.current?.contains(event.target as Node)) setOpenAudience(null);
+		};
+		document.addEventListener("pointerdown", close);
+		return () => document.removeEventListener("pointerdown", close);
+	}, [openAudience]);
+
 	const demoHref = nav.demo && withAudience(nav.demo.href, current?.audience);
 
 	return (
-		<header data-audience={current?.audience} onKeyDown={closeOnEscape} className="text-ink">
-			<div className="border-b border-ink/10 bg-white">
+		<header ref={headerRef} data-audience={current?.audience} onKeyDown={closeOnEscape} className="text-ink">
+			<div className="relative border-b border-ink/10 bg-white">
 				<div className="mx-auto flex max-w-7xl items-center gap-4 lg:gap-6 px-5 py-3 md:px-6 lg:py-4">
 					<Link href="/" className={`shrink-0 ${focusRing}`}>
 						<NavigateLogo className="h-8 w-auto lg:h-9" title="Navigate home" />
@@ -83,17 +105,14 @@ function Header({
 										className="flex gap-5 border-l border-ink/15 pl-6"
 									>
 										{nav.audiences.map((a) => (
-											<li key={a.audience}>
-												<Link
-													href={a.hubHref}
-													aria-current={ariaCurrent(pathname, a, current)}
-													className={`block py-1 font-medium hover:text-ink/70 ${focusRing} ${
-														a === current ? routeStyle[a.audience] : ""
-													}`}
-												>
-													{a.label}
-												</Link>
-											</li>
+											<AudienceMenu
+												key={a.audience}
+												audience={a}
+												pathname={pathname}
+												current={current}
+												open={openAudience === a.audience}
+												onToggle={(open) => setOpenAudience(open ? a.audience : null)}
+											/>
 										))}
 									</ul>
 								</li>
@@ -153,85 +172,108 @@ function Header({
 					/>
 				)}
 			</div>
-
-			{current && current.sections.length > 0 && (
-				<AudienceBar audience={current} pathname={pathname} />
-			)}
 		</header>
 	);
 }
 
-/** The audience's name and section links; a disclosure below lg. */
-function AudienceBar({
+/**
+ * One audience in the bar: a button that opens a full-width menu with the
+ * audience's name, its one-line description, a link to its hub and its
+ * section pages. The menu follows its button in the page, so Tab moves
+ * into it; tabbing out of it closes it.
+ */
+function AudienceMenu({
 	audience,
 	pathname,
+	current,
+	open,
+	onToggle,
 }: {
 	audience: AudienceNav;
 	pathname: string;
+	current: AudienceNav | null;
+	open: boolean;
+	onToggle: (open: boolean) => void;
 }) {
-	const [open, setOpen] = useState(false);
-	const listId = useId();
+	const panelId = useId();
+	const buttonRef = useRef<HTMLButtonElement>(null);
 	const here = audience.sections.find((s) => isWithin(pathname, s.href));
 	const onHub = isWithin(pathname, audience.hubHref, true);
 
-	const sectionLinks = audience.sections.map((section) => (
-		<li key={section.href}>
-			<Link
-				href={withAudience(section.href, audience.audience, audience.hubHref)}
-				aria-current={section === here ? "page" : undefined}
-				onClick={() => setOpen(false)}
-				className={`block py-2 hover:text-ink lg:py-1 ${focusRing} ${
-					section === here
-						? "font-semibold text-ink shadow-[inset_0_-2px] shadow-ink"
-						: "text-ink/75"
-				}`}
-			>
-				{section.label}
-			</Link>
-		</li>
-	));
+	const onKeyDown = (event: KeyboardEvent) => {
+		if (event.key === "Escape" && open) {
+			event.stopPropagation();
+			onToggle(false);
+			buttonRef.current?.focus();
+		}
+	};
+	const onBlur = (event: FocusEvent<HTMLLIElement>) => {
+		if (open && !event.currentTarget.contains(event.relatedTarget as Node | null)) onToggle(false);
+	};
 
 	return (
-		<nav
-			aria-label={audience.name}
-			onKeyDown={(event) => {
-				if (event.key === "Escape") setOpen(false);
-			}}
-			className="border-t-[3px] border-b border-t-accent border-b-ink/10 bg-white"
-		>
-			<div className="mx-auto max-w-7xl px-5 md:px-6">
-				<div className="flex items-center gap-8 py-2.5 lg:py-3">
-					<Link
-						href={audience.hubHref}
-						aria-current={onHub ? "page" : undefined}
-						className={`shrink-0 font-bold text-accent ${focusRing}`}
-					>
-						{audience.name}
-					</Link>
-					{here && (
-						<span className="truncate text-ink/70 lg:hidden">· {here.label}</span>
-					)}
-					<ul className="hidden flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] lg:flex">
-						{sectionLinks}
-					</ul>
-					<button
-						type="button"
-						aria-expanded={open}
-						aria-controls={listId}
-						onClick={() => setOpen((o) => !o)}
-						className={`ml-auto flex shrink-0 items-center gap-1 py-1 text-[0.9375rem] font-semibold lg:hidden ${focusRing}`}
-					>
-						Sections
-						<Chevron open={open} />
-					</button>
+		<li data-audience={audience.audience} onKeyDown={onKeyDown} onBlur={onBlur}>
+			<button
+				ref={buttonRef}
+				type="button"
+				aria-expanded={open}
+				aria-controls={panelId}
+				onClick={() => onToggle(!open)}
+				className={`flex items-center gap-1 py-1 font-medium hover:text-ink/70 ${focusRing} ${
+					audience === current || open ? routeStyle[audience.audience] : ""
+				}`}
+			>
+				{audience.label}
+				<Chevron open={open} />
+			</button>
+			{open && (
+				<div
+					id={panelId}
+					className="animate-drop-in absolute inset-x-0 top-full z-40 border-t-[3px] border-b border-t-accent border-b-ink/10 bg-white shadow-[0_24px_48px_-24px_rgb(16_28_50/0.25)]"
+				>
+					<div className="mx-auto grid max-w-7xl grid-cols-12 gap-6 px-6 pt-10 pb-12">
+						<div className="col-span-4 pr-6">
+							<p className="font-display text-3xl font-medium tracking-tight">{audience.name}</p>
+							{audience.description && (
+								<p className="mt-3 max-w-[38ch] text-base leading-7 text-ink/75">
+									{audience.description}
+								</p>
+							)}
+							<Link
+								href={audience.hubHref}
+								aria-current={onHub ? "page" : undefined}
+								onClick={() => onToggle(false)}
+								className={`group mt-6 inline-flex items-center gap-2 font-semibold text-accent ${focusRing}`}
+							>
+								{audience.name} overview
+								<ArrowMark />
+							</Link>
+						</div>
+						{audience.sections.length > 0 && (
+							<ul
+								aria-label={`${audience.name} sections`}
+								className="col-span-8 grid grid-cols-3 content-start gap-x-6 border-l border-ink/10 pl-10"
+							>
+								{audience.sections.map((section) => (
+									<li key={section.href}>
+										<Link
+											href={withAudience(section.href, audience.audience, audience.hubHref)}
+											aria-current={section === here ? "page" : undefined}
+											onClick={() => onToggle(false)}
+											className={`block py-2 text-base hover:text-accent ${focusRing} ${
+												section === here ? "font-semibold text-accent" : ""
+											}`}
+										>
+											{section.label}
+										</Link>
+									</li>
+								))}
+							</ul>
+						)}
+					</div>
 				</div>
-				{open && (
-					<ul id={listId} className="border-t border-ink/10 py-2 lg:hidden">
-						{sectionLinks}
-					</ul>
-				)}
-			</div>
-		</nav>
+			)}
+		</li>
 	);
 }
 
@@ -260,18 +302,13 @@ function MobileMenu({
 						<p className="pt-4 text-sm font-semibold text-ink/70">Who it’s for</p>
 						<ul className="divide-y divide-ink/10">
 							{nav.audiences.map((a) => (
-								<li key={a.audience}>
-									<Link
-										href={a.hubHref}
-										aria-current={ariaCurrent(pathname, a, current)}
-										onClick={onNavigate}
-										className={`${item} font-semibold ${
-											a === current ? routeStyle[a.audience].split(" ")[0] : ""
-										}`}
-									>
-										{a.name}
-									</Link>
-								</li>
+								<MobileAudience
+									key={a.audience}
+									audience={a}
+									pathname={pathname}
+									current={current}
+									onNavigate={onNavigate}
+								/>
 							))}
 						</ul>
 					</>
@@ -303,6 +340,68 @@ function MobileMenu({
 				)}
 			</div>
 		</nav>
+	);
+}
+
+/** An audience in the mobile menu: its name opens its hub and section links. */
+function MobileAudience({
+	audience,
+	pathname,
+	current,
+	onNavigate,
+}: {
+	audience: AudienceNav;
+	pathname: string;
+	current: AudienceNav | null;
+	onNavigate: () => void;
+}) {
+	const [open, setOpen] = useState(audience === current);
+	const listId = useId();
+	const here = audience.sections.find((s) => isWithin(pathname, s.href));
+	const link = `block py-2.5 ${focusRing}`;
+
+	return (
+		<li data-audience={audience.audience}>
+			<button
+				type="button"
+				aria-expanded={open}
+				aria-controls={listId}
+				onClick={() => setOpen((o) => !o)}
+				className={`flex w-full items-center justify-between py-3 text-left font-semibold ${focusRing} ${
+					audience === current ? "text-accent" : ""
+				}`}
+			>
+				{audience.name}
+				<Chevron open={open} />
+			</button>
+			{open && (
+				<ul id={listId} className="mb-3 border-l-[3px] border-accent pl-4">
+					<li>
+						<Link
+							href={audience.hubHref}
+							aria-current={ariaCurrent(pathname, audience, current) === "page" ? "page" : undefined}
+							onClick={onNavigate}
+							className={`group inline-flex items-center gap-2 font-semibold text-accent ${link}`}
+						>
+							{audience.name} overview
+							<ArrowMark />
+						</Link>
+					</li>
+					{audience.sections.map((section) => (
+						<li key={section.href}>
+							<Link
+								href={withAudience(section.href, audience.audience, audience.hubHref)}
+								aria-current={section === here ? "page" : undefined}
+								onClick={onNavigate}
+								className={`${link} ${section === here ? "font-semibold text-accent" : ""}`}
+							>
+								{section.label}
+							</Link>
+						</li>
+					))}
+				</ul>
+			)}
+		</li>
 	);
 }
 

@@ -13,6 +13,9 @@
 
   --color-ink: #101c32; /* 16.4:1 */
   --color-paper: #fafbf8;
+  /* A band one step darker than paper, for sections that hold white
+     panels (the audience row, product detail). Ink on mist: 15.0:1. */
+  --color-mist: #eef0eb;
 
   /* The logo's teal: 3.2:1, so for the logo, graphics and large display
      type only, never for text or behind white text. */
@@ -66,6 +69,20 @@
   h5,
   h6 {
     font-family: var(--font-display);
+  }
+}
+
+/* Menus open with a short fade and drop; reduced motion shows them at once. */
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@utility animate-drop-in {
+  animation: drop-in 200ms ease-out;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }
 

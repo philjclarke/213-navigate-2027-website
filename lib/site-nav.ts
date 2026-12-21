@@ -18,6 +18,8 @@ export type AudienceNav = {
 	label: string;
 	/** Full name for the audience bar, e.g. "FE colleges". */
 	name: string;
+	/** One line for the menu, from the hub's SEO description. */
+	description: string | null;
 	hubHref: string;
 	sections: NavLink[];
 };
