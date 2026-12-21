@@ -51,22 +51,22 @@
                 "type": "Link"
               },
               "image": {
-                "type": "Image",
                 "config": {
-                  "label": "Image",
                   "constraint": {
-                    "width": 960,
-                    "height": 1200
+                    "height": 1200,
+                    "width": 960
                   },
+                  "label": "Image",
                   "thumbnails": []
-                }
+                },
+                "type": "Image"
               },
               "photo_brief": {
-                "type": "Text",
                 "config": {
                   "label": "Photo brief",
                   "placeholder": "What the photo should show, until it's supplied"
-                }
+                },
+                "type": "Text"
               }
             },
             "label": "Routes"
@@ -80,32 +80,32 @@
       "description": "An introduction beside the three panels. With a level-one heading it can open the page.",
       "docURL": "",
       "id": "intro",
-      "imageUrl": "",
+      "imageUrl": "https://images.prismic.io/navigate-2027/shared-slices/audience_choice/intro/5b1e62b241f0a6423dfa587482fbcffc58b3a337.png?auto=compress%2Cformat",
       "name": "With introduction",
       "primary": {
         "heading": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": false,
             "label": "Heading",
-            "single": "heading1,heading2",
-            "allowTargetBlank": false
-          }
+            "single": "heading1,heading2"
+          },
+          "type": "StructuredText"
         },
         "text": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": false,
             "label": "Text",
-            "multi": "paragraph,strong,em,hyperlink",
-            "allowTargetBlank": false
-          }
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
         },
         "action": {
-          "type": "Link",
           "config": {
-            "label": "Action",
+            "allowTargetBlank": false,
             "allowText": true,
-            "allowTargetBlank": false
-          }
+            "label": "Action"
+          },
+          "type": "Link"
         },
         "routes": {
           "config": {
@@ -141,22 +141,22 @@
                 "type": "Link"
               },
               "image": {
-                "type": "Image",
                 "config": {
-                  "label": "Image",
                   "constraint": {
-                    "width": 960,
-                    "height": 1200
+                    "height": 1200,
+                    "width": 960
                   },
+                  "label": "Image",
                   "thumbnails": []
-                }
+                },
+                "type": "Image"
               },
               "photo_brief": {
-                "type": "Text",
                 "config": {
                   "label": "Photo brief",
                   "placeholder": "What the photo should show, until it's supplied"
-                }
+                },
+                "type": "Text"
               }
             },
             "label": "Routes"

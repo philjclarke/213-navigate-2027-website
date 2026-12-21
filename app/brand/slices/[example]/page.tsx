@@ -36,7 +36,14 @@ export default async function SliceExamplePage({ params }: PageProps<"/brand/sli
 	if (!example) notFound();
 
 	const label = exampleLabel(example);
-	const Label = example.sliceType === "hero" ? "p" : "h1";
+	// A slice that opens a page brings its own H1: the Hero, and the
+	// audience row's intro variation when its heading is level one.
+	const opensPage =
+		example.slice.slice_type === "hero" ||
+		(example.slice.slice_type === "audience_choice" &&
+			example.slice.variation === "intro" &&
+			example.slice.primary.heading[0]?.type === "heading1");
+	const Label = opensPage ? "p" : "h1";
 	const hiddenProof =
 		example.slice.slice_type === "proof_strip" &&
 		!showUnapproved &&

@@ -96,6 +96,7 @@ function Panels({ routes, compact = false }: { routes: Route[]; compact?: boolea
 							field={route.image}
 							ratio="portrait"
 							brief={route.photo_brief}
+							decorative
 							sizes={compact ? "(min-width: 1280px) 260px, (min-width: 768px) 33vw, 100vw" : "(min-width: 1280px) 395px, (min-width: 768px) 33vw, 100vw"}
 							className="rounded-none! border-0! border-b! border-ink/10"
 						/>
