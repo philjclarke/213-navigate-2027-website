@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
  * redesigned screen, and says never to infer availability from a visual.
  */
 
-type Status = "overdue" | "review" | "reviewed" | "unknown";
+export type Status = "overdue" | "review" | "reviewed" | "unknown";
 
 const statusStyle: Record<Status, { label: string; className: string }> = {
 	overdue: { label: "Overdue", className: "bg-status-red" },
@@ -16,7 +16,7 @@ const statusStyle: Record<Status, { label: string; className: string }> = {
 	unknown: { label: "Unknown", className: "bg-status-grey" },
 };
 
-function StatusLabel({ status, label }: { status: Status; label?: string }) {
+export function StatusLabel({ status, label }: { status: Status; label?: string }) {
 	const style = statusStyle[status];
 	return (
 		<span className="inline-flex items-center gap-2 text-sm font-medium">
@@ -26,7 +26,7 @@ function StatusLabel({ status, label }: { status: Status; label?: string }) {
 	);
 }
 
-function Panel({ title, children }: { title: string; children: ReactNode }) {
+export function Panel({ title, children }: { title: string; children: ReactNode }) {
 	return (
 		<figure className="overflow-hidden rounded-lg border border-ink/15 bg-white shadow-sm">
 			<div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/10 px-5 py-3">
@@ -41,7 +41,7 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
 }
 
 /** A labelled field, so rows stay readable as stacked rows on mobile. */
-function Field({ label, children }: { label: string; children: ReactNode }) {
+export function Field({ label, children }: { label: string; children: ReactNode }) {
 	return (
 		<div>
 			<dt className="text-sm leading-[1.3125rem] text-ink/70">{label}</dt>
