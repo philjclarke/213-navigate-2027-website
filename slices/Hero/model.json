@@ -7,7 +7,7 @@
       "description": "Default",
       "docURL": "",
       "id": "default",
-      "imageUrl": "",
+      "imageUrl": "https://images.prismic.io/navigate-2027/shared-slices/hero/default/1e50966f3374b2f992c822dc3ba9eb7cedb86725.png?auto=compress%2Cformat",
       "name": "Default",
       "primary": {
         "eyebrow": {
@@ -53,7 +53,7 @@
       "description": "Product page: the problem, then one large interface crop",
       "docURL": "",
       "id": "interface",
-      "imageUrl": "",
+      "imageUrl": "https://images.prismic.io/navigate-2027/shared-slices/hero/interface/85be4d218f963adec6fc478a3f0e67add36a787c.png?auto=compress%2Cformat",
       "name": "Interface",
       "primary": {
         "eyebrow": {
@@ -93,22 +93,22 @@
           "type": "Link"
         },
         "image": {
-          "type": "Image",
           "config": {
-            "label": "Interface crop (16:10)",
             "constraint": {
-              "width": 2400,
-              "height": 1500
+              "height": 1500,
+              "width": 2400
             },
+            "label": "Interface crop (16:10)",
             "thumbnails": []
-          }
+          },
+          "type": "Image"
         },
         "photo_brief": {
-          "type": "Text",
           "config": {
             "label": "Image brief",
             "placeholder": "The screen this needs, shown until one is added"
-          }
+          },
+          "type": "Text"
         }
       },
       "version": ""

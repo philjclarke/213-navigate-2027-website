@@ -49,3 +49,6 @@ Claude Brief/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# slice screenshots for Prismic (scripts/slice-screenshots.mjs)
+/.slice-screenshots/

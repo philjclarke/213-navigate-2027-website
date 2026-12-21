@@ -11,6 +11,7 @@ export const routes = [
 	"/trust",
 	"/about",
 	"/brand",
+	"/brand/slices",
 	"/insights/the-last-shift-is-a-poor-time-to-discover-a-missing-objective",
 ];
 
