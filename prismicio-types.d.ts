@@ -1587,6 +1587,71 @@ export interface AudienceChoiceSliceDefaultPrimaryRoutesItem {
 }
 
 /**
+ * Item in *AudienceChoice → With introduction → Primary → Routes*
+ */
+export interface AudienceChoiceSliceIntroPrimaryRoutesItem {
+	/**
+	 * Audience field in *AudienceChoice → With introduction → Primary → Routes*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.intro.primary.routes[].audience
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	audience: prismic.SelectField<"colleges" | "schools" | "councils">;
+	
+	/**
+	 * Label field in *AudienceChoice → With introduction → Primary → Routes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.intro.primary.routes[].label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
+	
+	/**
+	 * Description field in *AudienceChoice → With introduction → Primary → Routes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.intro.primary.routes[].description
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	description: prismic.KeyTextField;
+	
+	/**
+	 * Link field in *AudienceChoice → With introduction → Primary → Routes*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.intro.primary.routes[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Image field in *AudienceChoice → With introduction → Primary → Routes*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.intro.primary.routes[].image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Photo brief field in *AudienceChoice → With introduction → Primary → Routes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: What the photo should show, until it's supplied
+	 * - **API ID Path**: audience_choice.intro.primary.routes[].photo_brief
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	photo_brief: prismic.KeyTextField;
+}
+
+/**
  * Primary content in *AudienceChoice → Default → Primary*
  */
 export interface AudienceChoiceSliceDefaultPrimary {
@@ -1621,9 +1686,63 @@ export interface AudienceChoiceSliceDefaultPrimary {
 export type AudienceChoiceSliceDefault = prismic.SharedSliceVariation<"default", Simplify<AudienceChoiceSliceDefaultPrimary>, never>;
 
 /**
+ * Primary content in *AudienceChoice → With introduction → Primary*
+ */
+export interface AudienceChoiceSliceIntroPrimary {
+	/**
+	 * Heading field in *AudienceChoice → With introduction → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.intro.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Text field in *AudienceChoice → With introduction → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.intro.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Action field in *AudienceChoice → With introduction → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.intro.primary.action
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	action: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Routes field in *AudienceChoice → With introduction → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: audience_choice.intro.primary.routes[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	routes: prismic.GroupField<Simplify<AudienceChoiceSliceIntroPrimaryRoutesItem>>;
+}
+
+/**
+ * With introduction variation for AudienceChoice Slice
+ *
+ * - **API ID**: `intro`
+ * - **Description**: An introduction beside the three panels. With a level-one heading it can open the page.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AudienceChoiceSliceIntro = prismic.SharedSliceVariation<"intro", Simplify<AudienceChoiceSliceIntroPrimary>, never>;
+
+/**
  * Slice variation for *AudienceChoice*
  */
-type AudienceChoiceSliceVariation = AudienceChoiceSliceDefault
+type AudienceChoiceSliceVariation = AudienceChoiceSliceDefault | AudienceChoiceSliceIntro
 
 /**
  * AudienceChoice Shared Slice
@@ -2914,8 +3033,11 @@ declare module "@prismicio/client" {
 			AudienceChoiceSlice,
 			AudienceChoiceSliceDefaultPrimaryRoutesItem,
 			AudienceChoiceSliceDefaultPrimary,
+			AudienceChoiceSliceIntroPrimaryRoutesItem,
+			AudienceChoiceSliceIntroPrimary,
 			AudienceChoiceSliceVariation,
 			AudienceChoiceSliceDefault,
+			AudienceChoiceSliceIntro,
 			CallToActionSlice,
 			CallToActionSliceDefaultPrimary,
 			CallToActionSliceVariation,
