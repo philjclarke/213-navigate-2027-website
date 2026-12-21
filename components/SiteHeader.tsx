@@ -43,7 +43,7 @@ const routeStyle: Record<Audience, string> = {
 };
 
 const focusRing =
-	"rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+	"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 function Header({
 	nav,
@@ -179,7 +179,7 @@ function AudienceBar({
 				href={withAudience(section.href, audience.audience, audience.hubHref)}
 				aria-current={section === here ? "page" : undefined}
 				onClick={() => setOpen(false)}
-				className={`block py-2 hover:text-ink xl:py-1 ${focusRing} ${
+				className={`block py-2 hover:text-ink lg:py-1 ${focusRing} ${
 					section === here
 						? "font-semibold text-ink shadow-[inset_0_-2px] shadow-ink"
 						: "text-ink/75"
@@ -199,7 +199,7 @@ function AudienceBar({
 			className="border-t-[3px] border-b border-t-accent border-b-ink/10 bg-white"
 		>
 			<div className="mx-auto max-w-7xl px-5 md:px-6">
-				<div className="flex items-center gap-8 py-2.5 xl:py-3">
+				<div className="flex items-center gap-8 py-2.5 lg:py-3">
 					<Link
 						href={audience.hubHref}
 						aria-current={onHub ? "page" : undefined}
@@ -208,9 +208,9 @@ function AudienceBar({
 						{audience.name}
 					</Link>
 					{here && (
-						<span className="truncate text-ink/60 xl:hidden">· {here.label}</span>
+						<span className="truncate text-ink/60 lg:hidden">· {here.label}</span>
 					)}
-					<ul className="hidden flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] xl:flex">
+					<ul className="hidden flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] lg:flex">
 						{sectionLinks}
 					</ul>
 					<button
@@ -218,14 +218,14 @@ function AudienceBar({
 						aria-expanded={open}
 						aria-controls={listId}
 						onClick={() => setOpen((o) => !o)}
-						className={`ml-auto flex shrink-0 items-center gap-1 py-1 text-[0.9375rem] font-semibold xl:hidden ${focusRing}`}
+						className={`ml-auto flex shrink-0 items-center gap-1 py-1 text-[0.9375rem] font-semibold lg:hidden ${focusRing}`}
 					>
 						Sections
 						<Chevron open={open} />
 					</button>
 				</div>
 				{open && (
-					<ul id={listId} className="border-t border-ink/10 py-2 xl:hidden">
+					<ul id={listId} className="border-t border-ink/10 py-2 lg:hidden">
 						{sectionLinks}
 					</ul>
 				)}

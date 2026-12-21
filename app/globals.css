@@ -7,7 +7,9 @@
  * text and white-on-teal buttons. Contrast on paper is noted for each.
  */
 @theme {
-  --font-sans: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  /* Headings: Lexend, the wordmark's typeface. No tabular figures. */
+  --font-display: var(--font-lexend), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 
   --color-ink: #101c32; /* 16.4:1 */
   --color-paper: #fafbf8;
@@ -56,6 +58,14 @@
     font-size: 1.125rem;
     line-height: 1.75rem;
     font-variant-numeric: tabular-nums;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
   }
 }
 

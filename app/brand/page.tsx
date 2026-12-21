@@ -140,32 +140,32 @@ export default function BrandPage() {
 			<Section
 				id="type"
 				title="Type"
-				intro="Lexend, the typeface of the wordmark, served from this site. Lexend has no tabular figures, so numbers stacked in a column don’t line up exactly. Right-align them in tables and panels."
+				intro="Lexend, the typeface of the wordmark, for headings. Figtree, as in the Navigate product, for everything else, with tabular figures so numbers line up. Both are served from this site."
 			>
 				<div className="divide-y divide-ink/10 border-y border-ink/10">
-					<TypeRow spec="H1 · 44–84px · bold · 1.05">
-						<p className="text-[2.75rem] leading-[1.05] font-bold tracking-tight md:text-[5.25rem]">
+					<TypeRow spec="H1 · Lexend · 44–84px · bold · 1.05">
+						<p className="font-display text-[2.75rem] leading-[1.05] font-bold tracking-tight md:text-[5.25rem]">
 							Who still needs a place to start?
 						</p>
 					</TypeRow>
-					<TypeRow spec="H2 · 36–54px · semibold">
-						<p className="text-4xl font-semibold tracking-tight md:text-[3.375rem] md:leading-[1.1]">
+					<TypeRow spec="H2 · Lexend · 36–54px · semibold">
+						<p className="font-display text-4xl font-semibold tracking-tight md:text-[3.375rem] md:leading-[1.1]">
 							Start with the exceptions
 						</p>
 					</TypeRow>
-					<TypeRow spec="H3 · 24px · semibold">
-						<p className="text-2xl font-semibold tracking-tight">Make the experience count twice</p>
+					<TypeRow spec="H3 · Lexend · 24px · semibold">
+						<p className="font-display text-2xl font-semibold tracking-tight">Make the experience count twice</p>
 					</TypeRow>
-					<TypeRow spec="Body · 18/28 · regular · 65 characters a line">
+					<TypeRow spec="Body · Figtree · 18/28 · regular · 65 characters a line">
 						<p className="max-w-[65ch]">
 							A timetable tells you what you planned. When a principal asks what
 							happened, your team needs a clear answer for each learner.
 						</p>
 					</TypeRow>
-					<TypeRow spec="Caption · 14/21">
+					<TypeRow spec="Caption · Figtree · 14/21">
 						<p className="text-sm leading-[1.3125rem] text-ink/70">Concept · Illustrative data</p>
 					</TypeRow>
-					<TypeRow spec="Figures · proportional">
+					<TypeRow spec="Tabular figures · Figtree">
 						<p className="text-2xl font-semibold">
 							<span className="block">1,111 hours</span>
 							<span className="block">8,040 hours</span>

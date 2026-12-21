@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lexend } from "next/font/google";
+import { Figtree, Lexend } from "next/font/google";
 import { getPreviewRef, PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/prismicio";
 import { getSiteNav } from "@/lib/get-site-nav";
@@ -7,9 +7,11 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
-// Lexend, the typeface of the Navigate wordmark. next/font downloads it at
-// build time and serves it from this site, so visitors' browsers never
-// contact Google.
+// Figtree for text, as on the Navigate product and other EdCo sites; it has
+// tabular figures (see globals.css). Lexend, the wordmark's typeface, for
+// headings. next/font downloads both at build time and serves them from this
+// site, so visitors' browsers never contact Google.
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 const lexend = Lexend({ subsets: ["latin"], variable: "--font-lexend" });
 
 export const metadata: Metadata = {
@@ -22,7 +24,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const nav = await getSiteNav(await getPreviewRef());
 
   return (
-    <html lang="en-GB" className={lexend.variable}>
+    <html lang="en-GB" className={`${figtree.variable} ${lexend.variable}`}>
       <body className="font-sans antialiased">
         <a
           href="#main"
