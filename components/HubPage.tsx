@@ -26,7 +26,7 @@ export async function HubPage({ uid }: { uid: string }) {
 				<div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-5 py-4 md:px-6">
 					<p className="font-semibold text-accent">{label}</p>
 					{local_menu.length > 0 && (
-						<ul className="-mx-2 flex flex-1 gap-1 overflow-x-auto text-[0.9375rem]">
+						<ul className="order-last -mx-2 flex basis-full flex-wrap gap-1 text-[0.9375rem] xl:order-none xl:basis-0 xl:flex-1">
 							{local_menu.map(
 								(item, index) =>
 									isFilled.link(item.link) && (
@@ -43,7 +43,7 @@ export async function HubPage({ uid }: { uid: string }) {
 					{isFilled.link(primary_action) && (
 						<PrismicNextLink
 							field={primary_action}
-							className="rounded-md bg-accent px-4 py-2 text-[0.9375rem] font-medium text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
+							className="ml-auto rounded-md bg-accent px-4 py-2 text-[0.9375rem] font-medium text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
 						/>
 					)}
 				</div>

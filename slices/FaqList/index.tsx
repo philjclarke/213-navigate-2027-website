@@ -15,9 +15,11 @@ const FaqList: FC<FaqListProps> = ({ slice }) => {
 		<section
 			data-slice-type={slice.slice_type}
 			data-slice-variation={slice.variation}
-			className="prose-navigate mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20"
+			className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20"
 		>
-			<PrismicRichText field={heading} />
+			<div className="prose-navigate">
+				<PrismicRichText field={heading} />
+			</div>
 			<div className="mt-6 max-w-3xl divide-y divide-ink/15 border-y border-ink/15">
 				{items.map(
 					(item, index) =>
@@ -32,7 +34,7 @@ const FaqList: FC<FaqListProps> = ({ slice }) => {
 										+
 									</span>
 								</summary>
-								<div className="max-w-[65ch] space-y-4 pb-6 text-ink/80">
+								<div className="prose-navigate max-w-[65ch] space-y-4 pb-6 text-ink/80">
 									<PrismicRichText field={item.answer} />
 								</div>
 							</details>

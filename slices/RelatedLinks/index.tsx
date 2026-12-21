@@ -13,9 +13,11 @@ const RelatedLinks: FC<RelatedLinksProps> = ({ slice }) => {
 		<section
 			data-slice-type={slice.slice_type}
 			data-slice-variation={slice.variation}
-			className="prose-navigate mx-auto max-w-7xl px-5 py-12 md:px-6"
+			className="mx-auto max-w-7xl px-5 py-12 md:px-6"
 		>
-			<PrismicRichText field={heading} />
+			<div className="prose-navigate">
+				<PrismicRichText field={heading} />
+			</div>
 			<ul className="mt-6 grid gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
 				{links.map(
 					(item, index) =>
@@ -23,7 +25,7 @@ const RelatedLinks: FC<RelatedLinksProps> = ({ slice }) => {
 							<li key={index} className="bg-white">
 								<PrismicNextLink
 									field={item.link}
-									className="group flex h-full flex-col gap-2 p-5 no-underline! focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
+									className="group flex h-full flex-col gap-2 p-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
 								>
 									<span className="font-medium text-accent underline decoration-1 underline-offset-4 group-hover:decoration-2">
 										{item.link.text}
