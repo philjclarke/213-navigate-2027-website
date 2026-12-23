@@ -269,6 +269,7 @@ export default function BrandPage() {
 					</ul>
 					<ul className="max-w-[65ch] list-disc space-y-2 pl-6 text-ink/80">
 						<li>Subtle 160–240ms transitions, only when someone does something.</li>
+						<li>One exception: the logo’s triangle draws itself once above the home page headline.</li>
 						<li>With reduced motion, show the final state.</li>
 						<li>No auto-rotating banners and no scroll capture.</li>
 						<li>A single fine route line can run through the stages of a journey.</li>

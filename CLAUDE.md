@@ -42,7 +42,7 @@ Run lint, type-check and build before every commit that touches code. Run the e2
 - Type: Lexend for headings (`font-display`, applied to h1–h6), Figtree for everything else. Figtree has tabular figures; Lexend doesn't, so keep numbers that line up in Figtree. Body 18/28, captions 14/21, 65 characters per line.
 - Layout: 8px spacing, 12 columns within 1280px (`max-w-7xl`), 24px gutters; 4 columns and 20px margins below 768px. Test down to 320px.
 - Images: three shapes only, through `components/Photo.tsx`: landscape 3:2, portrait 4:5, interface 16:10. Empty images show a labelled placeholder with the photo brief; keep it.
-- No grids of identical icons, no auto-rotating banners, no scroll capture. Transitions 160–240ms on deliberate interaction only; respect reduced motion.
+- No grids of identical icons, no auto-rotating banners, no scroll capture. Transitions 160–240ms on deliberate interaction only; respect reduced motion. One exception (Phil's decision): the logo triangle that draws itself once above the home page headline (`components/TriangleRule.tsx`).
 - Every interactive element has a visible focus style. One H1 per page.
 
 ## Prismic

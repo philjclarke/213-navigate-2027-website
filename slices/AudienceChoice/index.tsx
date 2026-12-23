@@ -4,6 +4,7 @@ import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextLink } from "@prismicio/next";
 import { Photo } from "@/components/Photo";
 import { ArrowMark } from "@/components/ArrowMark";
+import { TriangleRule } from "@/components/TriangleRule";
 
 export type AudienceChoiceProps = SliceComponentProps<Content.AudienceChoiceSlice>;
 type Route = Content.AudienceChoiceSliceDefaultPrimaryRoutesItem;
@@ -30,6 +31,8 @@ const AudienceChoice: FC<AudienceChoiceProps> = ({ slice }) => {
 			>
 				<div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:px-6 md:py-20 lg:grid-cols-12 lg:gap-6">
 					<div className="flex flex-col justify-end lg:col-span-4 lg:pr-6 lg:pb-8">
+						{/* Stroke widths are in the triangle's own units: 4px at each size, doubled for the clip. */}
+						<TriangleRule className="mb-6 h-14 self-start [stroke-width:2.8] md:mb-8 md:h-20 md:[stroke-width:1.97] lg:mb-10 lg:h-28 lg:[stroke-width:1.41]" />
 						<PrismicRichText
 							field={heading}
 							components={{
