@@ -36,8 +36,14 @@ for (const href of hrefs) {
 	const key = `${type}/${variation}`;
 	if (done.has(key) || (preferred[key] && !href.endsWith(preferred[key]))) continue;
 
-	// Wait for fonts, and hide the Next.js dev indicator.
+	// Wait for fonts and photos, and hide the Next.js dev indicator.
 	await page.evaluate(() => document.fonts.ready);
+	await page.waitForFunction(() =>
+		[...document.querySelectorAll("[data-slice-example] img")].every((img) => {
+			img.loading = "eager";
+			return img.complete && img.naturalWidth > 0;
+		}),
+	);
 	await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
 	const file = `${out}/${type}--${variation}.png`;
 	await page.locator("[data-slice-example]").screenshot({ path: file, animations: "disabled" });
